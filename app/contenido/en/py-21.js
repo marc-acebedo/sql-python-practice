@@ -113,7 +113,7 @@ export default {
     ],
   },
   videos: [
-    { nota: "In Spanish. What the coefficient measures, with drawings. It doesn't use Python. The matrix and the VIF don't appear." },
+    { nota: "What the coefficient measures, with drawings. It doesn't use Python. The matrix and the VIF don't appear." },
   ],
   ejercicios: {
     e1: {

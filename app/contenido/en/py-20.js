@@ -111,7 +111,7 @@ export default {
     ],
   },
   videos: [
-    { duracion: "22 min (6 are enough, from 1:38)", nota: "In Spanish. From 1:38 to 7:48: nominal and ordinal, and `get_dummies`. `LabelEncoder` appears at 12:45. The rest is already a model, which comes later on." },
+    { duracion: "22 min (6 are enough, from 1:38)", nota: "From 1:38 to 7:48: nominal and ordinal, and `get_dummies`. `LabelEncoder` appears at 12:45. The rest is already a model, which comes later on." },
   ],
   ejercicios: {
     e1: {

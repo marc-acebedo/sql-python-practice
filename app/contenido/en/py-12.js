@@ -91,7 +91,7 @@ export default {
     ],
   },
   videos: [
-    { nota: "In Spanish. Only the part about grouping: `groupby` with one calculation and `agg` with several. Nulls and duplicates don't come up." },
+    { nota: "Only the part about grouping: `groupby` with one calculation and `agg` with several. Nulls and duplicates don't come up." },
   ],
   ejercicios: {
     e1: {

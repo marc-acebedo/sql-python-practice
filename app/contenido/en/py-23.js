@@ -122,7 +122,7 @@ export default {
     ],
   },
   videos: [
-    { nota: "In Spanish. The four cells, with drawings and without code. Careful: in the video the rows are what's **predicted**; in scikit-learn, what's **real**." },
+    { nota: "The four cells, with drawings and without code. Careful: in the video the rows are what's **predicted**; in scikit-learn, what's **real**." },
   ],
   ejercicios: {
     e1: {

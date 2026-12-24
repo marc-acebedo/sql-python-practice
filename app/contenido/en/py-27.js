@@ -1,0 +1,181 @@
+// Python 27 in English: only the texts. The rest (code, data, correct answers) comes from ../py-27.js.
+export default {
+  aviso: "A **theory** topic: there's no code. The companies and their data are made up, except for the Klarna case, which is real.",
+  paraQue: 'Your company has set up a chatbot and the director asks: "Is it working?". If you only look at what\'s being saved, you\'ll say yes, even if the customers are leaving. With this topic you\'ll know how to **choose what to measure, try it on a small scale and work out whether it\'s worth it**, before spending the money and not afterwards.',
+  explicacion: {
+    bullets: [
+      '**KPI** (key performance indicator): a number that tells you whether you\'re getting closer to one of the company\'s **goals**. "Orders that arrive on time" is a KPI. "We have 14 vans" is just a fact.',
+      "A good KPI does four things: it's **relevant** (it's tied to a goal), **measurable**, **actionable** (if it changes, someone does something) and **time-bound** (you look at it every week, every month…).",
+      "There are three types: **operational** (day to day: speed, quantity), **quality** (faults, satisfaction) and **strategic** (the whole company: cost, margin).",
+      "**Few and balanced.** One about speed or cost always goes with one about quality. If you only measure one, the other may get worse without anyone seeing it.",
+      "What **people think** is measured too, with surveys or interviews. It costs more and arrives later, but it warns of problems that the other numbers hide.",
+      "**Pilot:** try it on a small scale, measure, adjust and only then expand. You can fix a mistake in one shop; the same mistake in a hundred is a crisis.",
+      '**ROI** (return on investment): what you gain for every €100 you put in. You work it out like this, benefits ("beneficios") minus costs ("costes") over costs: `(beneficios − costes) / costes × 100`.',
+      "You work out the ROI with **assumptions**. It doesn't need to be exact, but people should see where each figure comes from.",
+    ],
+    diagrama: { titulo: "From the detail to the management", pie: "**Metrics** help the person who does the work. **KPIs**, the person who runs a team. **KSIs** (key strategic indicators), the management, who see the whole company without going into detail." },
+    operadoresTitulo: "What you measure and what you work out",
+    operadoresColumnas: ["Concept", "What it is", "Example"],
+    operadores: [
+      ["Doing what you promised the customer **without** the spending going through the roof.", "Deliveries on time, cost of each delivery, times a product is out of stock", "Logistics KPIs"],
+      ["They change slowly, but they hold the business up.", "Staff turnover (how many leave), absenteeism, days it takes to fill a job", "People KPIs"],
+      ["What gets seen **and** what gets sold.", "Website visits, conversion, users' rating", "Marketing KPIs"],
+      ["Out of every 100 who come in, how many do what you're after.", "30 purchases out of 1,000 visits: 3%", "Conversion"],
+      ["What it costs to **get** a new customer.", "€500 on adverts, 25 customers: €20", "CAC"],
+      ["What a customer **leaves** you in all the time they're one. It has to be more than the CAC.", "They leave €5 a month and stay 12 months: €60", "LTV"],
+      ["Creating the solution. You pay for it **once**.", "Two months of a data scientist", "Development costs"],
+      ["What you rent so that it works.", "The cloud, or paying for each text the AI generates", "Technology costs"],
+      ["Keeping it alive. They're the ones people **forget** most.", "Training the model again, and the hours of the person who checks it", "Operating costs"],
+      ["Spending less or earning more. The ones that aren't money count too: you write them down separately.", "Fewer hours and mistakes, more sales, a better image", "Benefits"],
+      ["Months until what you've saved pays for what you've invested.", "You put in €6,000, you save €1,000 a month: 6 months", "Payback"],
+    ],
+    erroresTipicos: [
+      "Measuring what's **easy** instead of what's important. The time comes out of the system by itself; to know whether the customer was happy you have to ask them.",
+      "Filling the dashboard with 30 indicators. If everything is key, nothing is.",
+      "Deciding **what** you measure when the trial is already over. There's always some number that has improved.",
+      "Working out the ROI without the hours of the people who **check** what the AI does.",
+      "Looking only at the **average**. It can come out well with one very happy group and another in despair.",
+    ],
+  },
+  ejercicios: {
+    e1: {
+      contexto: "A florist's that delivers to people's homes has a goal this year: for the bouquets to arrive at the promised time. On the wall there's a dashboard with four numbers.",
+      enunciado: "Which of the four is a **KPI** for that goal?",
+      opciones: [
+        ["Percentage of bouquets delivered on time, every week", "It does everything: it's tied to the goal, you can measure it, you look at it every week, and if it drops you have to do something, such as changing the routes."],
+        ["Number of vans the company has", "It's a **fact**. It says what you work with, not whether you're doing it well. With the same vans you can always arrive on time or always late."],
+        ["Bouquets delivered since the shop opened", "It can only go up, even in a disastrous month. A number that never gives bad news doesn't help you decide anything."],
+        ["New followers on Instagram, every week", "You can measure it well and every week, and it could be a **Marketing** KPI. But it says nothing about being on time: for this goal, it isn't relevant."],
+      ],
+    },
+    e2: {
+      contexto: 'A hotel wants its customers to recommend the breakfast. The director writes this indicator: "The breakfast rating in the check-out survey has to reach 4.5 out of 5. If it drops, the kitchen changes the menu".',
+      enunciado: "Which feature of a good KPI **is missing**?",
+      opciones: [
+        ["Time-bound", 'It doesn\'t say **how often** you look at the rating or **by when** it has to reach 4.5. You fix it with a few words: "the average rating each month, and 4.5 before June".'],
+        ["Measurable", "It is: a rating from 1 to 5, taken from a survey. Being an opinion doesn't stop you measuring it."],
+        ["Actionable", "It's written there: if it drops, the kitchen changes the menu. There's a decision behind the number."],
+        ["Relevant", "The goal is for people to recommend the breakfast, and the rating is about exactly that."],
+      ],
+    },
+    e3: {
+      contexto: "A yoghurt factory looks at three indicators. Notice which question each one answers: are we going fast?, are we doing it well?, is the company making money?",
+      enunciado: "What type is each KPI, **from top to bottom**?",
+      opciones: [
+        ["Operational, quality, strategic", "A measures the **day-to-day** pace. B, whether the product comes out well. C sums up how the **whole company** is doing, and it's what the management looks at."],
+        ["Quality, operational, strategic", "C is right, but A and B are the wrong way round. Packing a lot per hour is going **fast**, not doing it well. A return is about quality."],
+        ["Strategic, quality, operational", "B is right. But the pace of a packing line is useful to the person who runs the shift, not to the management. With the margin it's the opposite."],
+        ["Operational, strategic, quality", "A is right. A badly closed lid is a **fault**, which is quality. And the margin doesn't say whether the yoghurt is good, but whether the business is."],
+      ],
+    },
+    e4: {
+      contexto: "A chain of opticians wants an AI that sorts the lens orders. This is the estimate for the first year.",
+      enunciado: "What's the **ROI**?",
+      opciones: [
+        [null, "Costs: €40,000. Benefits: €52,000. The gain is €12,000, and 12,000 / 40,000 = 0.30. For every €100 you put in, you get back the 100 and **30 more**."],
+        [null, "You've done 52,000 / 40,000 without **subtracting** the costs first. That 130 includes the 100 that were already yours: the gain is only the 30."],
+        [null, "The €12,000 gain is right, but you've divided it by the benefits (52,000). You divide by what you **put in**: the costs."],
+        [null, "That's the gain in euros. The ROI compares it with what you invested, and that's why it's a **percentage**: gaining €12,000 by putting in 40,000 isn't the same as by putting in a million."],
+      ],
+    },
+    e5: {
+      contexto: "An estate agency will use generative AI to write the adverts for its flats. A person on the team will read each advert before publishing it. This is the budget for the first year.",
+      enunciado: "Which costs **are missing**?",
+      opciones: [
+        ["The operating ones", "The **hours of the person who checks** and the maintenance are missing. They're the ones people forget most, because no invoice arrives with their name on it. And they come back every year."],
+        ["The development ones", "That one is there: it's the €9,000 for programming the tool. You pay it once."],
+        ["The technology ones", "Both are there: using the AI and the cloud. It's what you rent so that it works."],
+        ["None: whoever checks is already on the staff", "Their salary is already being paid, yes, but those hours stop going to **something else**. If you don't count them, the ROI looks prettier than it is."],
+      ],
+    },
+    e6: {
+      contexto: "A real case. In February 2024, **Klarna** (payments in instalments) presented the results of its chatbot's first month:\n• It handled two out of every three chats, the work of about 700 people\n• It solved in less than 2 minutes what used to take 11\n• The average satisfaction was like the one for the human agents\n\nIn May 2025, its director admitted that cost had carried too much weight and that quality had suffered. Without giving up the AI, they started hiring people again.",
+      enunciado: "Your company is preparing a similar chatbot. The dashboard already has the cost per query, the minutes and the queries per hour. What do you add?",
+      opciones: [
+        ["Satisfaction by type of query, and how many customers end up asking for a person", "The three that are there are about **efficiency**: the quality ones are missing. And by type of query, because a good average can hide the ones who had a difficult problem. **What I'd say to the management:** both sides of the dashboard weigh the same, and there will always be a way out to talk to someone."],
+        ["The languages it speaks and the hours it's available", "They're advantages of the chatbot, but they don't change from one month to the next or say whether the customer left happy. They're **facts**, not KPIs."],
+        ["The saving in salaries each month", "It's another cost number, and you already have one. It's exactly the side of the scales that **weighed too much** at Klarna."],
+        ["Nothing: if it solves it in 2 minutes, the customer is happy", "Quick doesn't mean right. A generic answer arrives in 2 minutes too. To know whether it was any use, you have to **ask**."],
+      ],
+    },
+    e7: {
+      contexto: 'A household appliance shop has run a pilot: the team answered **1,000 queries**, and a chatbot, another 1,000 similar ones. In each group there were 600 of "where\'s my order?" and 400 about breakdowns. The team costs **€4** per query; the chatbot, **€0.50**.',
+      enunciado: "The table says how many customers were satisfied. What do you recommend?",
+      opciones: [
+        ["The chatbot for the orders, and the team for the breakdowns", "The 70% was hiding **two stories**. With this split: 540 + 332 = **872 satisfied** out of 1,000, more than today's 860. And it costs 300 + 1,600 = **€1,900**, instead of 4,000. **What I'd say to the manager:** expand only the part that has worked."],
+        ["The chatbot for everything: it costs eight times less", "It saves €3,500 out of every 4,000, it's true. But for breakdowns it leaves **240 out of 400** customers unhappy, and they're the ones who already had a problem."],
+        ["The team for everything: 86% is more than 70%", "You've only looked at the total. For the orders, people like the chatbot a little **more** than the team and it costs much less. Ruling it out altogether means throwing away the good part."],
+        ["Expanding the chatbot to all the shops and measuring again in a year", "The pilot has already warned that it fails with breakdowns. Expanding without fixing it means repeating that mistake **thousands of times** before looking again."],
+      ],
+    },
+    e8: {
+      contexto: "In a care home for older people, a lot of the team are leaving. The management wants them to stay. Human Resources has a dashboard with 34 indicators that nobody opens, and asks you to cut it down to what matters.",
+      enunciado: "Which do you keep?",
+      opciones: [
+        ["Staff turnover, absenteeism and team satisfaction", "All three are about the goal and they **complement** each other: turnover says how many have left, and the other two can warn you earlier. **What I'd say to the management:** look at the three together every quarter and decide who acts if one gets worse."],
+        ["Only the turnover, which is exactly the problem", "It's the most important one, but it arrives **late**: when it goes up, those people have already gone. You need something that warns you earlier, such as a team survey."],
+        ["Number of employees, average age and shifts for each day", "They're **facts** for getting organised. They can stay the same while half of the staff leave and another half come in."],
+        ["All 34, but with colours: green, amber and red", "It looks nicer and it still doesn't say where to start. Fewer indicators and more important ones: that way someone will open them."],
+      ],
+    },
+    e9: {
+      contexto: "Since January, a delivery company has been using an AI that plans the routes and orders urgent transport when it sees a risk of delay. For each parcel that arrives late, it gives the customer **€5** back.",
+      enunciado: "The head of logistics shows the first row and asks for congratulations. Do the calculation **for 100 deliveries**. What do you say?",
+      opciones: [
+        ["That it's more punctual, but every 100 deliveries cost €165 more, counting the refunds", "January: €510 + 18 late ones × €5 = **€600**. March: €740 + 5 × €5 = **€765**. The improvement exists and it's costing a lot. **What I'd say:** look at how many urgent ones were really needed, and whether the customers who got it on time buy more again."],
+        ["Congratulations: with fewer refunds, the improvement pays for itself", "The refunds go down from €90 to €25 per 100 deliveries: **€65 less**. But the transport goes up from €510 to €740: **€230 more**. It doesn't pay for itself."],
+        ["That they have to go back to January's way, which was the cheapest", "It was the cheapest and also the worst: 18 out of every 100 parcels, late. Cost is only **one side** of the scales. Before undoing it all, look for a middle way."],
+        ["To remove the cost row: logistics is measured by punctuality", "It's the opposite mistake to Klarna's: there cost weighed too much, and here nobody would look at it. With urgent transport for everything you get to 100%, and to ruin."],
+      ],
+    },
+    e10: {
+      contexto: "A shop that sells boxes of tea by subscription advertises in three places. The **LTV** in the table is what each customer leaves while they're subscribed, **without** taking off what it cost to get them.",
+      enunciado: "There's €3,000 more for adverts. Where do you put it?",
+      opciones: [
+        ["In the search engine", "Getting a customer (**CAC**) costs 6,000 / 150 = €40, and leaves €90: that's **€50** per customer. It's the one that leaves the most. **What I'd say to Marketing:** go up little by little, because the next customers may be more expensive than the first ones."],
+        ["In social media, which is where each customer costs the least", "The CAC is the lowest: €20. But each customer leaves only €15: you **lose €5** on each one. The more you bring in, the more you lose."],
+        ["In email, which is where the least is spent", "Spending little doesn't mean it's cheap: 1,000 / 20 = €50 per customer, the **highest** CAC. It leaves €70, so that's €20. It makes money, but less than the search engine."],
+        ["€1,000 in each one, so as not to take risks", "It looks careful, and it puts a third of the money into social media, where you already know that you lose. Sharing it out equally means **not using** the data you have."],
+      ],
+    },
+    e11: {
+      contexto: "A chair manufacturer can only pay for **one** AI project this year. Its rule: what it invests has to be paid back in **less than 12 months**. There are two candidates, one reads the invoices and the other forecasts the demand.",
+      enunciado: "Which one do you recommend?",
+      opciones: [
+        ["The invoices one: it pays for itself in 8 months", "Each month it leaves 2,000 − 500 = €1,500, and 12,000 / 1,500 = **8 months**. The demand one leaves €3,000, and 45,000 / 3,000 = **15 months**: it doesn't meet the rule. **What I'd say to the management:** start with this one and look at the other again next year."],
+        ["The invoices one: it pays for itself in 6 months", "That's the project, but the calculation isn't right: you've done 12,000 / 2,000 and you've forgotten the **€500 of spending** each month. With a slip like that, a project that doesn't meet the rule may look as if it does."],
+        ["The demand one: it saves double each month", "It saves double, and starting it costs **almost four times as much**. The saving, without what you have to put in first, says nothing."],
+        ["The demand one: over two years it makes more money", "It's true: €27,000 against €24,000. But it breaks the rule, and it risks €45,000 instead of €12,000 to gain a little more. If you think the rule is bad, you discuss it **before** choosing, not when you see the result."],
+      ],
+    },
+    e12: {
+      contexto: "An insurance company wants an AI that reads the accident reports. The supplier promises an **ROI of 200%**: it costs €20,000 a year and saves €60,000. You've asked for a two-month pilot in one office, and you've scaled up what came out to a year and to all the offices.",
+      enunciado: "In the pilot, a person checked everything the AI read. What do you say to the management?",
+      opciones: [
+        ["That the realistic ROI is 25%: it's worth it, and it's best to expand in stages", "Costs: 20,000 + 16,000 = €36,000. And (45,000 − 36,000) / 36,000 = **25%**. It's much less than what was promised and it's still positive. **What I'd say to the management:** it's an estimate with a single office; add three or four more and repeat the calculation before going on."],
+        ["That the ROI is 125%, less than what was promised but huge", "You've used the real saving, good, and you've forgotten the **checking hours**. (45,000 − 20,000) / 20,000 gives 125%, but someone spends the whole year reading reports, and that costs €16,000."],
+        ["That the ROI is 200%: the supplier knows its product", "It knows its product, not **your** reports. And it has something to sell you. When you have your own data, it counts for more than the promise."],
+        ["To rule it out: it has saved €15,000 less than promised", "An exaggerated promise doesn't make it a bad project. The question isn't whether it reaches €60,000, but whether it saves **more than it costs**, and it does, by €9,000."],
+      ],
+    },
+  },
+  chuleta: {
+    bullets: [
+      "**KPI** = number + goal. Relevant, measurable, actionable and time-bound. If nobody does anything when it changes, it's just a fact.",
+      "**Three floors**: metric (whoever does the work) → KPI (whoever runs the team) → KSI (the management).",
+      "**Three types**: operational (fast?) · quality (done well?) · strategic (is the company making money?).",
+      "**Choosing**: few, balanced, that everyone understands, and review them now and then. Each one about speed or cost, with one about quality.",
+      "**Klarna**: cost weighed too much and quality dropped. Look at satisfaction **by type of case**, not only at the average.",
+      "**Pilot**: choose the KPIs first, try it on a small scale, compare, adjust and expand what works.",
+      "**Customers**: CAC = spending / new customers. If the **LTV** isn't more than the CAC, each customer costs you money.",
+      "**ROI** = `(beneficios − costes) / costes × 100`. **Payback** = starting cost / (saving − spending each month). Don't forget the checking hours.",
+    ],
+  },
+  test: [
+    { pregunta: "A project cost **€10,000** and its ROI was **−20%**. How much money did it bring in?", opciones: [null, null, null, "Nothing: the ROI is negative"], explicacion: "An ROI of −20% means that 20% of what was invested was **lost**: €2,000. It brought in the other 8,000. Check it: (8,000 − 10,000) / 10,000 = −0.20. If it hadn't brought in anything, the ROI would be −100%." },
+    { pregunta: 'For ten years a garage has had the KPI "Invoices sent by fax without mistakes". Nobody has used the fax for three years, and it always comes out at 100%. What do you do?', opciones: ["Remove it: it no longer helps to decide anything", "Leave it: it's the only one that's always green", "Raise the target to 110%", "Measure it every day instead of every month"], explicacion: "KPIs **expire**. It's worth going over them now and then and asking whether they're still useful. An indicator that's always perfect takes the place of another one you'd need, such as the mistakes in the invoices sent by email." },
+    { pregunta: "Which of these Human Resources indicators is **qualitative**, that is, captures how people see things?", opciones: ["How the team describes the atmosphere at work, in interviews", "The days it takes to fill a vacancy", "The percentage of the staff who do the courses", "The hours of sick leave each month"], explicacion: "The other three are **counted** and come out of a record. You have to ask about the atmosphere: it's slower, and in exchange it explains why the others move." },
+    { pregunta: "A training academy's website goes from **20,000 visits and 400 enrolments** to **50,000 visits and 500 enrolments** after a campaign. Marketing is celebrating the traffic. What has happened to the conversion?", opciones: ["It has gone down from 2% to 1%", "It has gone up: there are 100 more enrolments", "It has gone up from 1% to 2%", "It hasn't changed: both things go up"], explicacion: "400 / 20,000 = 2% and 500 / 50,000 = 1%. Many more people arrive, and they're less keen to sign up. To know whether the campaign is worth it one figure is missing: how much each of those **100 extra enrolments** has cost." },
+    { pregunta: "A chain of **80 gyms** wants an AI that warns which members are about to leave. How do you start?", opciones: ["In 4 gyms, with the KPIs already chosen, and comparing with another 4 similar ones that don't use it", "In 4 gyms, and when it's over you choose which number to show", "In all 80 at once, to have more data", "In all 80 at once, if the ROI the supplier promises is over 100%"], explicacion: "A small **pilot**, with the KPIs decided beforehand, so that you don't keep whichever looks good. The other 4 are for comparing: if fewer people leave in all 8, it wasn't the AI, but something else, such as the time of year." },
+  ],
+};

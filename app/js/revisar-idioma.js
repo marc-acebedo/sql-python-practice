@@ -78,5 +78,11 @@ export function revisar(tema, en) {
     }
   };
   mirar(soloTextos(tema), en, '');
+  // La nota avisa de que el vídeo está en español, y solo cuando lo está.
+  tema.videos?.forEach((v, i) => {
+    const avisa = /^In Spanish\b/.test(en?.videos?.[i]?.nota ?? '');
+    if (avisa && v.idioma === 'Inglés') problemas.push(`videos[${i}].nota: dice que el vídeo está en español, y está en inglés`);
+    if (!avisa && v.idioma === 'Español' && v.nota) problemas.push(`videos[${i}].nota: falta avisar de que el vídeo está en español`);
+  });
   return problemas;
 }

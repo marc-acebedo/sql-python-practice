@@ -89,7 +89,7 @@ export default {
     ],
   },
   videos: [
-    { nota: "In Spanish. All about filtering: storing the condition, `&`, `|` and `loc`. It's the hardest part of this topic." },
+    { nota: "All about filtering: storing the condition, `&`, `|` and `loc`. It's the hardest part of this topic." },
   ],
   ejercicios: {
     e1: {
