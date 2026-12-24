@@ -5,9 +5,14 @@ import { distancia } from './sql.js';
 import { compararGraficos } from './graficos.js';
 
 const PESADAS = ['scipy', 'sklearn', 'statsmodels', 'seaborn']; // traen piezas que se cargan la primera vez que se usan, y en un ordenador lento eso tarda
-const LIMITE_PESADAS_MS = 25000;
-const LIMITE_MS = 10000; // un ejercicio tarda milisegundos: más de 10 s es casi seguro un bucle infinito
-const LIMITE_DESCARGA_MS = 60000; // la 1.ª vez que se usa una librería (pandas, por ejemplo) hay que descargarla
+// Límites de tiempo. Son generosos a propósito: un móvil puede ir muchas veces más lento que un ordenador.
+// El reloj de tu código empieza cuando se pone a correr: lo que tarden en descargarse las librerías va aparte.
+export const LIMITES = { // en milisegundos
+  codigo: 30000, // un ejercicio tarda milisegundos: más de 30 s es casi seguro un bucle infinito
+  pesadas: 60000, // con las librerías de PESADAS
+  estreno: 120000, // la 1.ª vez que se usa una librería (pandas, por ejemplo) hay que ponerla en marcha
+  descarga: 240000, // solo para no esperar para siempre si la conexión se queda colgada
+};
 let hilo, cargando, listo = false, siguienteId = 0;
 const librerias = new Set(); // las que este hilo ya tiene cargadas
 const pendientes = new Map();
@@ -17,6 +22,7 @@ function crearHilo() {
   hilo.onmessage = ({ data }) => {
     const p = pendientes.get(data.id);
     if (!p) return;
+    if (data.empieza) { p.alEmpezar(); return; } // ya está todo descargado: ahora corre el código
     pendientes.delete(data.id);
     clearTimeout(p.reloj);
     p.resolver(data);
@@ -35,14 +41,20 @@ function enviar(mensaje, limite) {
   const id = ++siguienteId;
   return new Promise((resolver) => {
     const p = { resolver };
-    if (limite) {
+    const cortarEn = (ms, motivo) => {
+      clearTimeout(p.reloj);
       p.reloj = setTimeout(() => {
         pendientes.delete(id);
         hilo.terminate(); // el bucle infinito se queda en el hilo viejo: se tira y se crea otro
         hilo = null;
-        resolver({ tiempoAgotado: true });
-      }, limite);
-    }
+        // Si había algo más esperando en ese hilo, tampoco va a contestar.
+        for (const otro of pendientes.values()) { clearTimeout(otro.reloj); otro.resolver({ tiempoAgotado: 'codigo' }); }
+        pendientes.clear();
+        resolver({ tiempoAgotado: motivo });
+      }, ms);
+    };
+    p.alEmpezar = () => { if (limite) cortarEn(limite, 'codigo'); };
+    if (limite) cortarEn(LIMITES.descarga, 'descarga');
     pendientes.set(id, p);
     hilo.postMessage({ id, ...mensaje });
   });
@@ -65,20 +77,27 @@ export const estaListo = () => listo;
 export const precargar = (lista) => ejecutar(lista.map((l) => `import ${l === 'statsmodels' ? 'statsmodels.stats.outliers_influence' : l}`).join('\n'));
 export const faltaLibreria = (lista = []) => lista.find((l) => !librerias.has(l));
 
+// Pasarse de tiempo no es un error del código: `deTiempo` sirve para no contarlo como fallo (tema.js).
+export function errorDeTiempo(motivo, codigo, limite) {
+  if (motivo === 'descarga') return { deTiempo: true, titulo: 'La descarga ha tardado demasiado',
+    texto: 'Python necesita descargar unas librerías y no han llegado a tiempo. **Tu código no tiene nada que ver.** Mira si tienes buena conexión a internet y vuelve a intentarlo.' };
+  const bucle = /^\s*while\b/m.test(codigo)
+    ? ' Si vuelve a pasar, mira tu `while`: puede que no acabe nunca. Comprueba que la condición llega a ser falsa (por ejemplo, que el contador se actualiza dentro del bucle, y que ningún `continue` se lo salta).'
+    : '';
+  return { deTiempo: true, titulo: 'Ha tardado demasiado',
+    texto: `Llevaba más de ${limite / 1000} segundos y la app lo ha parado. **No quiere decir que tu código esté mal**: a veces el móvil o el ordenador va lento. Vuelve a intentarlo.${bucle}` };
+}
+
 // pruebas: lista de expresiones de Python que deben dar True (por ejemplo "suma(2, 3) == 5").
 export async function ejecutar(codigo, { pruebas = [], archivos = [] } = {}) {
   await preparar();
   const usadas = [...codigo.matchAll(/\b(?:import|from)\s+(pandas|numpy|matplotlib|seaborn|scipy|sklearn|statsmodels)\b/g)].map((x) => x[1]);
   if (/['"](spearman|kendall)['"]/.test(codigo)) usadas.push('scipy'); // lo usa pandas por dentro (PY-21)
-  const limite = usadas.some((l) => !librerias.has(l)) ? LIMITE_DESCARGA_MS
-    : usadas.some((l) => PESADAS.includes(l)) ? LIMITE_PESADAS_MS : LIMITE_MS;
+  const limite = usadas.some((l) => !librerias.has(l)) ? LIMITES.estreno
+    : usadas.some((l) => PESADAS.includes(l)) ? LIMITES.pesadas : LIMITES.codigo;
   const r = await enviar({ codigo, pruebas, archivos }, limite);
   if (r.tiempoAgotado) {
-    return { salida: '', error: {
-      titulo: 'Tu código tarda demasiado',
-      texto: `Lleva más de ${limite / 1000} segundos sin terminar. Casi siempre es un \`while\` que no acaba nunca: comprueba que la condición llega a ser falsa (por ejemplo, que el contador se actualiza dentro del bucle, y que ningún \`continue\` se lo salta).`,
-      fuente: 'Python',
-    } };
+    return { salida: '', error: errorDeTiempo(r.tiempoAgotado, codigo, limite) };
   }
   if (r.fallo) throw new Error(r.fallo);
   if (!r.error) usadas.forEach((l) => librerias.add(l));

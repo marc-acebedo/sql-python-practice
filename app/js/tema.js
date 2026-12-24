@@ -399,6 +399,7 @@ function pintarHuecos(ctx) {
     let i = 0;
     const codigo = trozos.map((t, k) => (k % 2 ? huecos[i++].value.trim() : t)).join('');
     const ok = await corregir(ctx, codigo);
+    if (ok === null) return; // se ha acabado el tiempo: no se sabe si está bien
     // Marca cada hueco: verde si coincide con la solución, rojo si no (solo como ayuda: manda el resultado).
     huecos.forEach((h, k) => h.classList.add(ok || h.value.trim().toLowerCase() === respuestas[k].toLowerCase() ? 'ok' : 'mal'));
     if (ok) { huecos.forEach((h) => { h.readOnly = true; }); }
@@ -498,7 +499,12 @@ async function corregirPython({ tema, e, resultado, registrar, alAcertar }, codi
   const pruebas = (e.pruebas ?? []).map(([expr]) => expr);
   const r = await python.ejecutar(codigo, { pruebas, archivos: e.archivos });
   const clave = `${tema.id}/${e.id}`;
-  if (!esperados.has(clave)) esperados.set(clave, await python.ejecutar(e.solucion, { archivos: e.archivos }));
+  if (r.error?.deTiempo) { resultado.innerHTML = htmlError(r.error); return null; } // ni bien ni mal: no cuenta como fallo
+  if (!esperados.has(clave)) {
+    const esperado = await python.ejecutar(e.solucion, { archivos: e.archivos });
+    if (esperado.error?.deTiempo) { resultado.innerHTML = htmlError(esperado.error); return null; }
+    esperados.set(clave, esperado);
+  }
   const c = python.comparar(r, esperados.get(clave), e);
   if (c.ok) {
     registrar('bien');
@@ -690,8 +696,8 @@ const feedback = (tipo, titulo, texto) => `
   <div class="feedback ${tipo}" role="status"><div class="feedback-titulo">${md(titulo)}</div>${texto ? `<p>${md(texto)}</p>` : ''}</div>`;
 
 function htmlError(err) {
-  return `<div class="feedback mal" role="status">
-    <div class="feedback-titulo">${md(err.titulo)}</div>
+  return `<div class="feedback ${err.deTiempo ? 'info' : 'mal'}" role="status">
+    <div class="feedback-titulo">${err.deTiempo ? '⏱️ ' : ''}${md(err.titulo)}</div>
     <p>${md(err.texto)}</p>
     ${err.original ? `<p class="peq">${err.fuente ?? 'PostgreSQL'} dice: <code>${esc(err.original)}</code></p>` : ''}
   </div>`;

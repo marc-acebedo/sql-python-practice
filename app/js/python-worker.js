@@ -1,6 +1,6 @@
 // Ejecuta Python (Pyodide) en un hilo aparte, para que un bucle infinito no congele la página:
 // si tarda demasiado, python.js para este hilo y crea otro.
-// Mensajes: { id, codigo, pruebas, archivos } → { id, salida, valor, error, pruebas, nombres, graficos, ejes }
+// Mensajes: { id, codigo, pruebas, archivos } → { id, empieza } (ya está todo descargado) y, al acabar, { id, salida, valor, error, pruebas, nombres, graficos, ejes }
 // graficos: las imágenes, para enseñarlas. ejes: qué hay en cada gráfico (tipo, datos, título…), para corregirlo en graficos.js.
 
 // Es un "module worker": carga Pyodide con import (importScripts falla con algunos navegadores y CDN).
@@ -399,6 +399,7 @@ self.onmessage = async ({ data }) => {
     // corr(method="spearman") usa SciPy por dentro, aunque el código no lo importe (PY-21).
     if (/['"](spearman|kendall)['"]/.test(codigo)) await py.loadPackage('scipy', { messageCallback: () => {} });
     if (/^\s*(import|from)\b[^#\n]*\bseaborn\b/m.test(codigo)) await cargarSeaborn();
+    self.postMessage({ id, empieza: true }); // todo descargado: python.js pone en marcha el reloj
     let salida = '';
     const escribir = (t) => { if (salida.length < 100000) salida += t + '\n'; }; // un bucle con print no llena la memoria
     py.setStdout({ batched: escribir });

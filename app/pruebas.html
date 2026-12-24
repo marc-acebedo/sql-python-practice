@@ -25,7 +25,7 @@
   import * as python from './js/python.js';
   import * as progreso from './js/progreso.js';
   import { TEMAS } from './contenido/temas.js';
-  import { pintarTema } from './js/tema.js';
+  import { pintarTema, pintarEjercicio } from './js/tema.js';
 
   const lista = document.getElementById('lista');
   let ok = 0, mal = 0, grupo;
@@ -1151,8 +1151,31 @@
 
   if (toca(4)) {
   seccion('Motor de Python: un bucle infinito');
+  prueba('El límite de tiempo es generoso: 30 s o más para tu código', python.LIMITES.codigo >= 30000 && python.LIMITES.pesadas >= 60000 && python.LIMITES.estreno >= 120000);
+  await python.preparar();
+  const limiteNormal = python.LIMITES.codigo;
+  python.LIMITES.codigo = 3000; // para no esperar 30 s en cada prueba
   const bucle = await python.ejecutar("i = 0\nwhile i < 10:\n    print(i)");
-  prueba('Un bucle infinito se corta y avisa', /tarda demasiado/.test(bucle.error?.titulo ?? ''), JSON.stringify(bucle.error));
+  prueba('Un bucle infinito se corta y avisa', bucle.error?.deTiempo && /Ha tardado demasiado/.test(bucle.error.titulo), JSON.stringify(bucle.error));
+  prueba('… sin decir que el código esté mal, y pide volver a intentarlo', /No quiere decir que tu código esté mal/.test(bucle.error?.texto) && /Vuelve a intentarlo/.test(bucle.error?.texto) && /`while`/.test(bucle.error?.texto), bucle.error?.texto);
+  prueba('… y sin hablar de while si tu código no tiene ninguno', !/while/.test(python.errorDeTiempo('codigo', 'for x in lista:\n    print(x)', 30000).texto));
+  prueba('Si lo lento es la descarga, dice que tu código no tiene nada que ver', /no tiene nada que ver/.test(python.errorDeTiempo('descarga', '', 30000).texto));
+  {
+    const copiaProgreso = localStorage.getItem('progreso-v1');
+    const caja = document.createElement('div');
+    const lento = { id: 'e1', nivel: 2, tipo: 'huecos', titulo: 'Lento', enunciado: 'Prueba.', plantilla: 'while [[False]]:\n    pass\nprint(1)', solucion: 'while False:\n    pass\nprint(1)' };
+    try {
+      await pintarEjercicio(caja, { id: 'prueba', itinerario: 'python', tipo: 'practica', titulo: 'Prueba', origen: [], chuleta: { bullets: [] }, ejercicios: [lento] }, lento);
+      caja.querySelector('.hueco').value = 'True';
+      caja.querySelector('[data-comprobar]').click();
+      for (let i = 0; i < 300 && !caja.querySelector('#resultado').textContent.trim(); i++) await new Promise((r) => setTimeout(r, 200));
+      prueba('Un ejercicio que se pasa de tiempo avisa', /Ha tardado demasiado/.test(caja.textContent), caja.querySelector('#resultado').textContent);
+      prueba('… y no cuenta como fallo ni pinta el hueco en rojo', !progreso.cargar().ejercicios['prueba/e1'] && !caja.querySelector('.hueco.mal, .feedback.mal'));
+    } finally {
+      if (copiaProgreso === null) localStorage.removeItem('progreso-v1'); else localStorage.setItem('progreso-v1', copiaProgreso);
+    }
+  }
+  python.LIMITES.codigo = limiteNormal;
   const trasBucle = await python.ejecutar("print('sigo vivo')");
   prueba('Después de cortar un bucle, Python sigue funcionando', trasBucle.salida === 'sigo vivo\n');
   } // fin del trozo 4
