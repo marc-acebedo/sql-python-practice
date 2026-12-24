@@ -11,7 +11,11 @@ const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v314.0.8/full/';
 const AYUDANTE = `
 import ast, base64, contextlib, functools, io, math, re, sys, traceback, types, warnings
 
-def _ejecutar(codigo, pruebas):
+_en_ingles = False  # el idioma de la app, para los pocos avisos que se escriben aquí
+
+def _ejecutar(codigo, pruebas, en_ingles=False):
+    global _en_ingles
+    _en_ingles = en_ingles
     # _codigo: tu código como texto, para comprobaciones como "_codigo.count('#') >= 3" (comentarios).
     ns = {'__name__': '__main__', '_codigo': codigo}
     res = {'error': None, 'valor': None, 'valor_html': None, 'pruebas': [], 'nombres': [], 'funciones': [], 'graficos': [], 'ejes': []}
@@ -34,6 +38,9 @@ def _avisar(original, mensaje, categoria, archivo, linea, *a, **k):
     # df["x"].fillna(0, inplace=True) ya no cambia la tabla con pandas 3: se avisa en español (PY-19).
     if categoria.__name__ != 'ChainedAssignmentError':
         return original(mensaje, categoria, archivo, linea, *a, **k)
+    if _en_ingles:
+        print(f'Warning (line {linea}): with this version of pandas, this does NOT change the table. Save the result in the column: df["x"] = df["x"].fillna(value), without inplace=True.', file=sys.stderr)
+        return
     print(f'Aviso (línea {linea}): con esta versión de pandas, así la tabla NO cambia. Guarda el resultado en la columna: df["x"] = df["x"].fillna(valor), sin inplace=True.', file=sys.stderr)
 
 def _ejecutar_en(ns, codigo, pruebas, res):
@@ -348,7 +355,7 @@ def _resumir(e, codigo=''):
     return {'tipo': type(e).__name__, 'mensaje': mensaje, 'linea': linea, 'texto': texto}
 `;
 
-let py;
+let py, enIngles = false;
 const listo = (async () => {
   const { loadPyodide } = await import(PYODIDE + 'pyodide.mjs');
   py = await loadPyodide({ indexURL: PYODIDE });
@@ -372,8 +379,27 @@ const cargarSeaborn = () => (seaborn ??= (async () => {
   await py.runPythonAsync("import micropip\nawait micropip.install('seaborn==0.13.2')");
 })().catch(() => {
   seaborn = null; // para volver a intentarlo la próxima vez
-  throw new Error('No se ha podido descargar Seaborn. Comprueba tu conexión a internet y vuelve a ejecutar.');
+  throw new Error(enIngles ? "Couldn't download Seaborn. Check your internet connection and run it again." : 'No se ha podido descargar Seaborn. Comprueba tu conexión a internet y vuelve a ejecutar.');
 }));
+
+// Las librerías que importa el código. Si una no baja (un corte de internet), Pyodide no avisa y Python diría que no existe:
+// se intenta otra vez y, si tampoco, el mensaje dice que ha sido la descarga y no el código.
+const PAQUETES = { numpy: 'numpy', pandas: 'pandas', matplotlib: 'matplotlib', scipy: 'scipy', sklearn: 'scikit-learn', statsmodels: 'statsmodels' };
+async function cargarLibrerias(codigo) {
+  const usa = Object.keys(PAQUETES).filter((l) => new RegExp(`^\\s*(import|from)\\b[^#\\n]*\\b${l}\\b`, 'm').test(codigo));
+  // Cada librería necesita otras (scikit-learn, por ejemplo, joblib): se miran todas.
+  const piezas = new Set();
+  const apuntar = (p) => { if (!piezas.has(p)) { piezas.add(p); (py.lockfile?.packages?.[p]?.depends ?? []).forEach(apuntar); } };
+  usa.forEach((l) => apuntar(PAQUETES[l]));
+  // Pyodide apunta las cargadas con su nombre propio, que puede llevar mayúsculas (pillow → Pillow).
+  const faltan = () => [...piezas].filter((p) => !py.loadedPackages[py.lockfile?.packages?.[p]?.name ?? p]);
+  const callado = { messageCallback: () => {}, errorCallback: () => {} };
+  try { await py.loadPackagesFromImports(codigo, callado); } catch { /* se intenta otra vez aquí debajo */ }
+  if (faltan().length) try { await py.loadPackage(faltan(), callado); } catch { /* se avisa aquí debajo */ }
+  const cual = faltan()[0];
+  if (cual) throw new Error(enIngles ? `Couldn't download ${cual}. Your code has nothing to do with it: check your internet connection and run it again.`
+    : `No se ha podido descargar ${cual}. Tu código no tiene nada que ver: comprueba tu conexión a internet y vuelve a ejecutar.`);
+}
 
 // Cada ejecución empieza con la carpeta limpia y solo los archivos del ejercicio, recién puestos (PY-13).
 // Así, un to_csv() no estropea los datos para la próxima vez, ni un archivo guardado antes da por bueno un ejercicio.
@@ -381,7 +407,7 @@ async function prepararCarpeta(archivos) {
   for (const a of archivos) {
     if (descargados.has(a)) continue;
     const r = await fetch(new URL(`../datos/${a}`, self.location));
-    if (!r.ok) throw new Error(`No se ha podido cargar el archivo ${a}`);
+    if (!r.ok) throw new Error(enIngles ? `Couldn't load the file ${a}` : `No se ha podido cargar el archivo ${a}`);
     descargados.set(a, new Uint8Array(await r.arrayBuffer()));
   }
   for (const a of py.FS.readdir('.'))
@@ -391,11 +417,12 @@ async function prepararCarpeta(archivos) {
 
 self.onmessage = async ({ data }) => {
   const { id, codigo, pruebas = [], archivos = [] } = data;
+  enIngles = data.idioma === 'en';
   try {
     await listo;
     if (data.solo_cargar) { self.postMessage({ id, listo: true }); return; }
     await prepararCarpeta(archivos);
-    await py.loadPackagesFromImports(codigo, { messageCallback: () => {} });
+    await cargarLibrerias(codigo);
     // corr(method="spearman") usa SciPy por dentro, aunque el código no lo importe (PY-21).
     if (/['"](spearman|kendall)['"]/.test(codigo)) await py.loadPackage('scipy', { messageCallback: () => {} });
     if (/^\s*(import|from)\b[^#\n]*\bseaborn\b/m.test(codigo)) await cargarSeaborn();
@@ -404,7 +431,7 @@ self.onmessage = async ({ data }) => {
     const escribir = (t) => { if (salida.length < 100000) salida += t + '\n'; }; // un bucle con print no llena la memoria
     py.setStdout({ batched: escribir });
     py.setStderr({ batched: escribir });
-    const res = py.globals.get('_ejecutar')(codigo, py.toPy(pruebas)).toJs({ dict_converter: Object.fromEntries });
+    const res = py.globals.get('_ejecutar')(codigo, py.toPy(pruebas), enIngles).toJs({ dict_converter: Object.fromEntries });
     self.postMessage({ id, salida, ...res });
   } catch (err) {
     self.postMessage({ id, fallo: String(err?.message || err) });

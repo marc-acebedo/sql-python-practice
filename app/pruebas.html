@@ -27,7 +27,7 @@
   import { TEMAS } from './contenido/temas.js';
   import { pintarTema, pintarEjercicio } from './js/tema.js';
   import { idioma, ponerIdioma, tr, traducirTema } from './js/idioma.js';
-  import { revisar, soloTextos } from './js/revisar-idioma.js';
+  import { quedaEspanol, revisar, soloTextos } from './js/revisar-idioma.js';
 
   const idiomaElegido = idioma();
   ponerIdioma('es'); // las pruebas comparan mensajes en español; al acabar se deja el que tuvieras
@@ -514,6 +514,13 @@
     const r = await sql.ejecutar(consulta, 'peliculas');
     prueba(consulta, !!r.error && patron.test(r.error.titulo + ' ' + r.error.texto), r.error ? r.error.titulo : 'no dio error');
   }
+  ponerIdioma('en');
+  for (const [consulta] of errores) {
+    const e = (await sql.ejecutar(consulta, 'peliculas')).error;
+    const texto = e ? `${e.titulo}. ${e.texto}` : '';
+    prueba(`En inglés: ${consulta}`, !!e && !quedaEspanol(texto), texto || 'no dio error');
+  }
+  ponerIdioma('es');
   await sql.ejecutar('DELETE FROM reparto', 'peliculas');
   const tras = await sql.ejecutar('SELECT count(*) FROM reparto', 'peliculas');
   prueba('Un DELETE se deshace: reparto sigue con 17 filas', tras.filas?.[0]?.[0] === 17, JSON.stringify(tras.filas));
@@ -948,6 +955,13 @@
     const r = await python.ejecutar(codigo);
     prueba(codigo.replace(/\n/g, ' ⏎ '), !!r.error && patron.test(r.error.titulo + '\n' + r.error.texto), r.error ? r.error.titulo + ' · ' + r.error.texto : 'no dio error');
   }
+  ponerIdioma('en');
+  for (const [codigo] of erroresPy) {
+    const e = (await python.ejecutar(codigo)).error;
+    const texto = e ? `${e.titulo}. ${e.texto}` : '';
+    prueba(`En inglés: ${codigo.replace(/\n/g, ' ⏎ ')}`, !!e && !quedaEspanol(texto), texto || 'no dio error');
+  }
+  ponerIdioma('es');
   } // fin del trozo 2
 
   if (toca(3)) {

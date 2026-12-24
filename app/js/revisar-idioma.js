@@ -49,6 +49,9 @@ const cifras = (s) => [...new Set((sinCodigo(s).match(/\d+(?:[.,\s]\d+)*/g) ?? [
 const ESPANOL = /[¿¡]|(^|[\s(*])(que|los|las|una|para|con|pero|cuando|porque|tabla|filas|columna|también|más)(?=[\s,.;:)*]|$)/i;
 const distintos = (a, b) => [...a.filter((x) => !b.includes(x)).map((x) => `falta ${x}`), ...b.filter((x) => !a.includes(x)).map((x) => `sobra ${x}`)];
 
+// El trozo en español que queda en un texto en inglés, sin contar el código ni lo que va entre comillas.
+export const quedaEspanol = (x) => sinCodigo(x).replace(/["“«][^"”»]*["”»]/g, ' ').match(ESPANOL)?.[0].trim();
+
 // Devuelve la lista de problemas (vacía si la traducción está completa y dice lo mismo).
 export function revisar(tema, en) {
   const problemas = [];
@@ -57,12 +60,13 @@ export function revisar(tema, en) {
       if (x !== null && x !== undefined) problemas.push(`${donde}: aquí no hay nada que traducir`);
     } else if (typeof es === 'string') {
       if (typeof x !== 'string' || !x.trim()) { problemas.push(`${donde}: falta la traducción`); return; }
-      const c = distintos(codigos(es), codigos(x));
+      // Un enunciado en inglés puede nombrar además las columnas: "the salary (`sueldo`)".
+      const c = distintos(codigos(es), codigos(x)).filter((d) => !(donde.endsWith('.enunciado') && d.startsWith('sobra')));
       if (c.length) problemas.push(`${donde}: código distinto (${c.join(' · ')})`);
       const n = distintos(cifras(es), cifras(x));
       if (n.length) problemas.push(`${donde}: cifras distintas (${n.join(' · ')})`);
-      const resto = sinCodigo(x).replace(/["“«][^"”»]*["”»]/g, ' ').match(ESPANOL);
-      if (resto) problemas.push(`${donde}: parece que queda español ("${resto[0].trim()}")`);
+      const resto = quedaEspanol(x);
+      if (resto) problemas.push(`${donde}: parece que queda español ("${resto}")`);
       if ((x.match(/\*\*/g) ?? []).length % 2) problemas.push(`${donde}: hay una negrita sin cerrar`);
     } else if (Array.isArray(es)) {
       if (!Array.isArray(x) || x.length !== es.length) { problemas.push(`${donde}: tiene ${x?.length ?? 0} elementos y tendría que tener ${es.length}`); return; }
