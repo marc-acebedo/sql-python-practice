@@ -4,6 +4,7 @@
 import { ITINERARIOS, ETAPAS, TEMAS } from '../contenido/temas.js';
 import * as progreso from './progreso.js';
 import { esc, leer, escribir, sePuedeGuardar } from './util.js';
+import { idioma, ponerIdioma, tr, pct as porCiento, tituloDe, nombreDe, traducirTema } from './idioma.js';
 
 const app = document.getElementById('app');
 
@@ -12,7 +13,12 @@ export async function cargarTema(id) {
   const meta = TEMAS.find((t) => t.id === id);
   if (!meta?.archivo) return null;
   const { default: tema } = await import(`../contenido/${meta.archivo}`);
-  return { ...meta, ...tema };
+  const completo = { ...meta, ...tema, titulo: tituloDe(meta) };
+  if (idioma() === 'es') return completo;
+  completo.origen = ['Designed for data analysis students'];
+  if (!meta.enIngles) return { ...completo, soloEspanol: true }; // todavía sin traducir: tema.js lo avisa
+  const { default: textos } = await import(`../contenido/en/${meta.archivo}`);
+  return traducirTema(completo, textos);
 }
 
 // ---------- Indicadores de la barra superior (racha y objetivo de hoy) ----------
@@ -22,15 +28,17 @@ export function pintarIndicadores() {
   const hoy = progreso.hechosHoy(p);
   const pct = Math.min(100, Math.round((100 * hoy) / p.objetivo));
   const repaso = progreso.pendientesRepaso(p).length;
+  const ajustes = tr('Estadísticas y ajustes', 'Statistics and settings');
   document.getElementById('indicadores').innerHTML = `
-    ${repaso ? `<a class="indicador repaso" href="#/repaso" title="Ejercicios para repasar hoy"><span aria-hidden="true">🔁</span> <b>${repaso}</b><span class="solo-ancho">&nbsp;repaso</span></a>` : ''}
-    <a class="indicador racha ${racha ? 'activa' : ''}" href="#/estadisticas" title="Días seguidos practicando (ver estadísticas)">
-      <span aria-hidden="true">🔥</span> <b>${racha}</b><span class="solo-ancho">&nbsp;${racha === 1 ? 'día' : 'días'}</span>
+    ${repaso ? `<a class="indicador repaso" href="#/repaso" title="${tr('Ejercicios para repasar hoy', 'Exercises to review today')}"><span aria-hidden="true">🔁</span> <b>${repaso}</b><span class="solo-ancho">&nbsp;${tr('repaso', 'to review')}</span></a>` : ''}
+    <a class="indicador racha ${racha ? 'activa' : ''}" href="#/estadisticas" title="${tr('Días seguidos practicando (ver estadísticas)', 'Days in a row practising (see statistics)')}">
+      <span aria-hidden="true">🔥</span> <b>${racha}</b><span class="solo-ancho">&nbsp;${racha === 1 ? tr('día', 'day') : tr('días', 'days')}</span>
     </a>
-    <a class="indicador hoy" href="#/estadisticas" title="Ejercicios de hoy / objetivo diario (ver estadísticas)">
-      <span class="anillo" style="--pct:${pct}"></span> <b>${hoy}</b>/${p.objetivo}<span class="solo-ancho">&nbsp;hoy</span>
+    <a class="indicador hoy" href="#/estadisticas" title="${tr('Ejercicios de hoy / objetivo diario (ver estadísticas)', "Today's exercises / daily goal (see statistics)")}">
+      <span class="anillo" style="--pct:${pct}"></span> <b>${hoy}</b>/${p.objetivo}<span class="solo-ancho">&nbsp;${tr('hoy', 'today')}</span>
     </a>
-    <a class="indicador ajustes" href="#/estadisticas" title="Estadísticas y ajustes" aria-label="Estadísticas y ajustes">📊</a>
+    <a class="indicador ajustes" href="#/estadisticas" title="${ajustes}" aria-label="${ajustes}">📊</a>
+    <button class="indicador" id="boton-idioma" type="button" lang="${tr('en', 'es')}" title="${tr('View the app in English', 'Ver la app en español')}">${tr('EN', 'ES')}</button>
     <button class="indicador" id="boton-modo" type="button"></button>`;
   pintarBotonModo();
 }
@@ -40,9 +48,9 @@ export function pintarIndicadores() {
 const raiz = document.documentElement;
 function pintarBotonModo() {
   const boton = document.getElementById('boton-modo');
-  const otro = raiz.dataset.modo === 'oscuro' ? 'claro' : 'oscuro';
-  boton.textContent = otro === 'claro' ? '☀️' : '🌙';
-  boton.title = `Cambiar a modo ${otro}`;
+  const oscuro = raiz.dataset.modo === 'oscuro';
+  boton.textContent = oscuro ? '☀️' : '🌙';
+  boton.title = oscuro ? tr('Cambiar a modo claro', 'Switch to light mode') : tr('Cambiar a modo oscuro', 'Switch to dark mode');
   boton.setAttribute('aria-label', boton.title);
 }
 document.getElementById('indicadores').addEventListener('click', (e) => {
@@ -56,6 +64,26 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
   if (leer('modo')) return;
   raiz.dataset.modo = e.matches ? 'oscuro' : 'claro';
   pintarBotonModo();
+});
+
+// ---------- Idioma ----------
+// Lo que está escrito en index.html, fuera de las pantallas.
+function pintarFijos() {
+  document.title = tr('Práctica SQL y Python', 'SQL and Python practice');
+  document.getElementById('marca').setAttribute('aria-label', tr('Inicio', 'Home'));
+  document.getElementById('marca-nombre').textContent = tr('Práctica', 'Practice');
+  document.getElementById('avisar-error').textContent = tr('¿Has encontrado un error?', 'Found a mistake?');
+  document.getElementById('aviso-guardado').textContent = tr(
+    '⚠️ Tu navegador no deja guardar el progreso (suele pasar en modo incógnito o con las cookies bloqueadas). Puedes practicar igual, pero se perderá al cerrar la pestaña.',
+    "⚠️ Your browser won't let the app save your progress (this often happens in private windows or with cookies blocked). You can still practise, but it will be lost when you close the tab.");
+}
+document.getElementById('indicadores').addEventListener('click', async (e) => {
+  if (!e.target.closest('#boton-idioma')) return;
+  (await import('./tema.js')).guardarBorrador();
+  ponerIdioma(idioma() === 'es' ? 'en' : 'es');
+  pintarFijos();
+  await enrutar(); // vuelve a pintar la pantalla en la que estás (lo que tengas en el editor se conserva: tema.js)
+  document.getElementById('boton-idioma').focus({ preventScroll: true });
 });
 
 // ---------- Pantalla de inicio ----------
@@ -81,19 +109,22 @@ async function pintarInicio() {
 
   const hoy = progreso.hechosHoy(p);
   const racha = progreso.rachaActual(p);
-  const saludo = hoy >= p.objetivo ? '¡Objetivo de hoy cumplido! 🎉'
-    : hoy > 0 ? `Te quedan ${p.objetivo - hoy} ejercicios para el objetivo de hoy.`
-    : racha > 0 ? `Llevas ${racha} ${racha === 1 ? 'día' : 'días'} seguidos. ¡No rompas la racha!`
-    : `Haz ${p.objetivo} ejercicios al día y no olvidarás lo aprendido.`;
+  const quedan = p.objetivo - hoy;
+  const saludo = hoy >= p.objetivo ? tr('¡Objetivo de hoy cumplido! 🎉', "Today's goal reached! 🎉")
+    : hoy > 0 ? tr(quedan === 1 ? 'Te queda 1 ejercicio para el objetivo de hoy.' : `Te quedan ${quedan} ejercicios para el objetivo de hoy.`,
+      `${quedan} more ${quedan === 1 ? 'exercise' : 'exercises'} to reach today's goal.`)
+    : racha > 0 ? tr(racha === 1 ? 'Llevas 1 día. ¡No rompas la racha!' : `Llevas ${racha} días seguidos. ¡No rompas la racha!`,
+      `You're on a ${racha}-day streak. Don't break it!`)
+    : tr(`Haz ${p.objetivo} ejercicios al día y no olvidarás lo aprendido.`, `Do ${p.objetivo} exercises a day and you won't forget what you learn.`);
   const repaso = progreso.pendientesRepaso(p).length;
 
   app.innerHTML = `
     <section class="inicio-cabecera">
-      <h1>¡Hola!</h1>
+      <h1>${tr('¡Hola!', 'Hi!')}</h1>
       <p class="sub">${saludo}</p>
     </section>
 
-    <div class="segmentado" role="tablist" aria-label="Itinerario">
+    <div class="segmentado" role="tablist" aria-label="${tr('Itinerario', 'Track')}">
       ${ITINERARIOS.map((it) => `
         <button role="tab" aria-selected="${it.id === itinerario}" data-itinerario="${it.id}"
           class="seg-${it.id}">${it.nombre}</button>`).join('')}
@@ -101,25 +132,25 @@ async function pintarInicio() {
 
     ${repaso ? `
       <a class="tarjeta continuar repaso-hoy" href="#/repaso">
-        <span class="continuar-etiqueta">Empieza por el repaso de hoy</span>
-        <span class="continuar-titulo">🔁 ${repaso} ${repaso === 1 ? 'ejercicio' : 'ejercicios'} para repasar</span>
+        <span class="continuar-etiqueta">${tr('Empieza por el repaso de hoy', "Start with today's review")}</span>
+        <span class="continuar-titulo">🔁 ${repaso} ${tr(`${repaso === 1 ? 'ejercicio' : 'ejercicios'} para repasar`, `${repaso === 1 ? 'exercise' : 'exercises'} to review`)}</span>
         <span class="continuar-flecha" aria-hidden="true">→</span>
       </a>` : ''}
 
     ${siguiente ? `
       <a class="tarjeta continuar it-${itinerario}" href="#/tema/${siguiente.id}">
-        <span class="continuar-etiqueta">${siguiente.estado === 'no-empezado' ? 'Empieza por aquí' : 'Continúa'}</span>
-        <span class="continuar-titulo">${esc(siguiente.titulo)}</span>
+        <span class="continuar-etiqueta">${siguiente.estado === 'no-empezado' ? tr('Empieza por aquí', 'Start here') : tr('Continúa', 'Continue')}</span>
+        <span class="continuar-titulo">${esc(tituloDe(siguiente))}</span>
         <span class="continuar-flecha" aria-hidden="true">→</span>
       </a>` : `
-      <div class="tarjeta aviso">Los temas de ${itinerario === 'sql' ? 'SQL' : 'Python'} se irán añadiendo poco a poco.</div>`}
+      <div class="tarjeta aviso">${tr('¡Has dominado todos los temas! Repásalos cuando quieras.', "You've mastered every topic! Come back and review them any time.")}</div>`}
 
-    ${Object.entries(ETAPAS).map(([n, nombre]) => {
+    ${Object.entries(ETAPAS).map(([n, etapa]) => {
       const deEtapa = filas.filter((t) => t.etapa === Number(n));
       if (!deEtapa.length) return '';
       return `
         <section class="etapa">
-          <h2><span class="etapa-num">Etapa ${n}</span> ${nombre}</h2>
+          <h2><span class="etapa-num">${tr('Etapa', 'Stage')} ${n}</span> ${nombreDe(etapa)}</h2>
           <ol class="ruta">${deEtapa.map((t) => filaTema(t, completos[t.id], p)).join('')}</ol>
         </section>`;
     }).join('')}`;
@@ -128,26 +159,27 @@ async function pintarInicio() {
     b.addEventListener('click', () => { escribir('itinerario', b.dataset.itinerario); pintarInicio(); }));
 }
 
-const ETIQUETA_ESTADO = { 'no-empezado': 'No empezado', 'en-curso': 'En curso', dominado: 'Dominado' };
+const etiquetaEstado = (estado) => ({ 'no-empezado': tr('No empezado', 'Not started'), 'en-curso': tr('En curso', 'In progress'), dominado: tr('Dominado', 'Mastered') })[estado];
 const ICONO_TIPO = { teoria: '📖', caso: '💼', practica: '' };
 
 function filaTema(t, completo, p) {
-  const icono = ICONO_TIPO[t.tipo] ? `<span class="tipo" title="${t.tipo === 'teoria' ? 'Teoría' : 'Caso real'}">${ICONO_TIPO[t.tipo]}</span>` : '';
+  const icono = ICONO_TIPO[t.tipo] ? `<span class="tipo" title="${t.tipo === 'teoria' ? tr('Teoría', 'Theory') : tr('Caso real', 'Real case')}">${ICONO_TIPO[t.tipo]}</span>` : '';
+  const titulo = `${esc(tituloDe(t))} ${icono}${t.disponible && idioma() === 'en' && !t.enIngles ? ' <span class="chip chip-idioma" title="This topic is still in Spanish">ES</span>' : ''}`;
   if (!t.disponible) {
     return `<li class="tema proximamente"><span class="tema-num">${t.num}</span>
-      <span class="tema-titulo">${esc(t.titulo)} ${icono}</span><span class="chip">Próximamente</span></li>`;
+      <span class="tema-titulo">${titulo}</span><span class="chip">${tr('Próximamente', 'Coming soon')}</span></li>`;
   }
   if (t.bloqueado) {
     return `<li class="tema bloqueado"><span class="tema-num">🔒</span>
-      <span class="tema-titulo">${esc(t.titulo)} ${icono}</span><span class="chip">Empieza el anterior</span></li>`;
+      <span class="tema-titulo">${titulo}</span><span class="chip">${tr('Empieza el anterior', 'Start the previous one')}</span></li>`;
   }
   const pct = completo ? progreso.dominio(p, completo) : 0;
   return `<li class="tema estado-${t.estado}">
     <a href="#/tema/${t.id}">
       <span class="tema-num">${t.estado === 'dominado' ? '✓' : t.num}</span>
-      <span class="tema-titulo">${esc(t.titulo)} ${icono}
-        <span class="barra-progreso" style="--pct:${pct}" title="${pct} % de ejercicios resueltos"></span></span>
-      <span class="chip chip-${t.estado}">${ETIQUETA_ESTADO[t.estado]}${t.estado !== 'no-empezado' ? ` · ${pct} %` : ''}</span>
+      <span class="tema-titulo">${titulo}
+        <span class="barra-progreso" style="--pct:${pct}" title="${porCiento(pct)} ${tr('de ejercicios resueltos', 'of exercises solved')}"></span></span>
+      <span class="chip chip-${t.estado}">${etiquetaEstado(t.estado)}${t.estado !== 'no-empezado' ? ` · ${porCiento(pct)}` : ''}</span>
     </a></li>`;
 }
 
@@ -155,10 +187,11 @@ function filaTema(t, completo, p) {
 // Enlace del pie: abre en GitHub un aviso (issue) con la pantalla ya escrita. Lo envía quien avisa, no la app.
 const REPOSITORIO = 'https://github.com/marc-acebedo/sql-python-practice';
 function ponerEnlaceError() {
-  const donde = location.hash.replace(/^#\/?/, '') || 'inicio';
+  const donde = location.hash.replace(/^#\/?/, '') || tr('inicio', 'home');
   const datos = new URLSearchParams({
-    title: `Error en ${donde}`,
-    body: `**Pantalla:** ${donde}\n\n**Qué ha pasado:**\n\n**Qué esperabas:**\n\n**Tu código, si es un ejercicio:**\n`,
+    title: tr(`Error en ${donde}`, `Mistake in ${donde}`),
+    body: tr(`**Pantalla:** ${donde}\n\n**Qué ha pasado:**\n\n**Qué esperabas:**\n\n**Tu código, si es un ejercicio:**\n`,
+      `**Screen:** ${donde} (English)\n\n**What happened:**\n\n**What you expected:**\n\n**Your code, if it's an exercise:**\n`),
   });
   document.getElementById('avisar-error').href = `${REPOSITORIO}/issues/new?${datos}`;
 }
@@ -187,11 +220,12 @@ async function enrutar() {
     }
   } catch (e) {
     console.error(e);
-    app.innerHTML = `<div class="tarjeta error-grave"><h2>Algo ha fallado</h2>
-      <p>${esc(e.message)}</p><p><a href="#/">Volver al inicio</a></p></div>`;
+    app.innerHTML = `<div class="tarjeta error-grave"><h2>${tr('Algo ha fallado', 'Something went wrong')}</h2>
+      <p>${esc(e.message)}</p><p><a href="#/">${tr('Volver al inicio', 'Back to home')}</a></p></div>`;
   }
 }
 
 window.addEventListener('hashchange', () => { enrutar(); window.scrollTo(0, 0); });
 window.addEventListener('progreso', pintarIndicadores); // lo lanza tema.js al registrar un ejercicio
+pintarFijos();
 enrutar();

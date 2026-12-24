@@ -9,33 +9,45 @@ const PGLITE_URL = 'https://cdn.jsdelivr.net/npm/@electric-sql/pglite@0.6.3/dist
 export const BASES = {
   empleados: {
     nombre: 'Empleados',
+    nombreEn: 'Employees',
     scripts: ['datos/empleados.sql'],
     origen: 'una tienda de muebles inventada, con ocho empleados',
+    origenEn: 'a made-up furniture shop with eight employees',
   },
   peliculas: {
     nombre: 'Películas',
+    nombreEn: 'Films',
     scripts: ['datos/peliculas.sql'],
     origen: 'películas, actores y sueldos inventados',
+    origenEn: 'made-up films, actors and salaries',
   },
   ordenes: {
     nombre: 'Ordenes',
+    nombreEn: 'Orders',
     scripts: ['datos/ordenes.sql'],
     origen: 'los pedidos de una tienda inventada con dos locales',
+    origenEn: 'the orders of a made-up shop with two premises',
   },
   liga: {
     nombre: 'Liga de debate',
+    nombreEn: 'Debating league',
     scripts: ['datos/liga.sql'],
     origen: 'una liga de debate inventada, con pocas filas para crear y cambiar tablas',
+    origenEn: 'a made-up debating league, with just a few rows for creating and changing tables',
   },
   debate: {
     nombre: 'Campeonato universitario de debate',
+    nombreEn: 'University debating championship',
     scripts: ['datos/debate.sql'],
     origen: 'un campeonato universitario de debate inventado, con cinco ediciones',
+    origenEn: 'a made-up university debating championship, with five editions',
   },
   northwind: {
     nombre: 'Northwind',
+    nombreEn: 'Northwind',
     scripts: ['datos/northwind_ddl_full.sql', 'datos/northwind_data.sql'],
     origen: 'Northwind, la base de datos de ejemplo clásica (versión para PostgreSQL)',
+    origenEn: 'Northwind, the classic sample database (PostgreSQL version)',
   },
 };
 

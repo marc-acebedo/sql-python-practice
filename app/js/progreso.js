@@ -2,6 +2,7 @@
 // Los estados de los temas no se guardan: se calculan a partir de los ejercicios y del mini-test.
 
 import { leer, escribir } from './util.js';
+import { tr } from './idioma.js';
 
 const CLAVE = 'progreso-v1';
 export const INTERVALOS = [1, 3, 7, 14]; // repaso espaciado (SPEC 4): días hasta el siguiente repaso
@@ -155,10 +156,10 @@ export const exportar = () => JSON.stringify({ app: 'practica-sql-python', versi
 // Devuelve el progreso importado. Lanza un error con un mensaje claro si el archivo no es válido.
 export function importar(texto) {
   let datos;
-  try { datos = JSON.parse(texto); } catch { throw new Error('El archivo no es un progreso válido (no es JSON).'); }
+  try { datos = JSON.parse(texto); } catch { throw new Error(tr('El archivo no es un progreso válido (no es JSON).', "The file isn't a valid progress backup (it isn't JSON).")); }
   const p = datos?.progreso;
   if (datos?.app !== 'practica-sql-python' || !p || typeof p.ejercicios !== 'object' || typeof p.racha !== 'object') {
-    throw new Error('El archivo no es un progreso de esta app.');
+    throw new Error(tr('El archivo no es un progreso de esta app.', "The file isn't a progress backup from this app."));
   }
   const limpio = { ...vacio(), ...p };
   guardar(limpio);

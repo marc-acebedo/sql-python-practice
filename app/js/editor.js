@@ -2,6 +2,7 @@
 // Si CodeMirror no carga (sin conexión), se usa un cuadro de texto normal: la app sigue funcionando.
 
 import { cargarScript, cargarCSS, esc } from './util.js';
+import { tr } from './idioma.js';
 
 const CM = 'https://cdn.jsdelivr.net/npm/codemirror@5.65.21';
 const MODOS = { sql: 'text/x-pgsql', python: 'python' };
@@ -30,7 +31,7 @@ export async function crearEditor(contenedor, { valor = '', lenguaje = 'sql', al
   ta.placeholder = placeholder;
   ta.spellcheck = false;
   ta.setAttribute('autocapitalize', 'off');
-  ta.setAttribute('aria-label', 'Editor de código');
+  ta.setAttribute('aria-label', tr('Editor de código', 'Code editor'));
   contenedor.replaceChildren(ta);
 
   const CodeMirror = await cargarCodeMirror();
@@ -54,7 +55,7 @@ export async function crearEditor(contenedor, { valor = '', lenguaje = 'sql', al
       Tab: (c) => (c.somethingSelected() ? c.indentSelection('add') : c.replaceSelection('    ')),
     },
   });
-  cm.getInputField().setAttribute('aria-label', 'Editor de código');
+  cm.getInputField().setAttribute('aria-label', tr('Editor de código', 'Code editor'));
   return { valor: () => cm.getValue(), poner: (v) => cm.setValue(v), foco: () => cm.focus() };
 }
 

@@ -27,9 +27,10 @@ export function sePuedeGuardar() {
 // Carga un script clásico (no módulo) una sola vez.
 const cargados = {};
 export function cargarScript(url) {
+  // util.js no puede usar idioma.js (idioma.js ya lo usa a él): este mensaje va en los dos idiomas.
   return (cargados[url] ??= new Promise((ok, mal) => {
     const s = document.createElement('script');
-    s.src = url; s.onload = ok; s.onerror = () => mal(new Error(`No se ha podido cargar ${url}. ¿Hay conexión a internet?`));
+    s.src = url; s.onload = ok; s.onerror = () => mal(new Error(`No se ha podido cargar ${url}. ¿Hay conexión a internet? / Couldn't load it. Are you online?`));
     document.head.append(s);
   }));
 }

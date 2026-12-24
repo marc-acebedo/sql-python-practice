@@ -26,6 +26,11 @@
   import * as progreso from './js/progreso.js';
   import { TEMAS } from './contenido/temas.js';
   import { pintarTema, pintarEjercicio } from './js/tema.js';
+  import { idioma, ponerIdioma, tr, traducirTema } from './js/idioma.js';
+  import { revisar, soloTextos } from './js/revisar-idioma.js';
+
+  const idiomaElegido = idioma();
+  ponerIdioma('es'); // las pruebas comparan mensajes en español; al acabar se deja el que tuvieras
 
   const lista = document.getElementById('lista');
   let ok = 0, mal = 0, grupo;
@@ -115,10 +120,37 @@
       if (tema === teoria) prueba(`… sin el botón de las tablas ni nada que ejecutar`, !caja.querySelector('.boton-esquema, [data-ejecutar]'));
       if (tema === caso && pantalla === 'practica') prueba('… y dice qué paso es', /Paso 1 de 6 · Contar 0/.test(caja.textContent));
     }
+    ponerIdioma('en');
+    for (const tema of [teoria, caso]) for (const pantalla of ['aprende', 'practica', 'chuleta', 'test']) {
+      const caja = document.createElement('div');
+      await pintarTema(caja, tema, pantalla, '1');
+      prueba(`En inglés, la pantalla "${pantalla}" (${tema.tipo}) tiene las pestañas y los botones en inglés`, /Cheat sheet/.test(caja.textContent) && !/Todos los temas|Pista\b|Siguiente|Comprobar|Ejecutar|Errores típicos|Pregunta/.test(caja.textContent));
+    }
+    ponerIdioma('es');
     const recuadros = async (video) => { const caja = document.createElement('div'); await pintarTema(caja, { ...teoria, video }, 'aprende', '1'); return caja.querySelectorAll('.tarjeta').length; };
     const sinVideo = await recuadros(undefined);
     prueba('Tema con el vídeo pendiente → no sale ningún recuadro', await recuadros({ pendiente: true }) === sinVideo);
     prueba('Tema con vídeo → sale su recuadro', await recuadros({ titulo: 'V', canal: 'C', url: 'https://www.youtube.com/watch?v=A9TOuDZTPDU', duracion: '1:00', idioma: 'Español', comprobado: '2026-01-01' }) === sinVideo + 1);
+  }
+
+  // ---------- Los dos idiomas ----------
+  seccion('Español e inglés');
+  {
+    const es = { titulo: 'T', explicacion: { bullets: ['Hola `x`'], sintaxis: [{ codigo: 'SELECT', nota: 'Elige' }], ejemplos: [], erroresTipicos: ['Uno'] }, chuleta: { bullets: ['Una idea', '`x`'] }, test: [{ pregunta: '¿Cuántas son 1.200,5?', opciones: ['Dos filas', '3'], correcta: 0, explicacion: 'Porque sí' }],
+      ejercicios: [{ id: 'e1', enunciado: 'Haz esto', solucion: 'SELECT 1', explicacion: [['SELECT 1', 'Un número']], opciones: [{ texto: 'La tabla', porque: 'Por esto' }] }] };
+    const en = { explicacion: { bullets: ['Hello `x`'], sintaxis: ['Choose'], erroresTipicos: ['One'] }, chuleta: { bullets: ['An idea', null] }, test: [{ pregunta: 'How much is 1,200.5?', opciones: ['Two rows', null], explicacion: 'Just because' }],
+      ejercicios: { e1: { enunciado: 'Do this', explicacion: ['A number'], opciones: [['The table', 'Because']] } } };
+    const j = traducirTema(es, en);
+    prueba('Juntar un tema con su inglés cambia los textos…', j.explicacion.sintaxis[0].nota === 'Choose' && j.ejercicios[0].enunciado === 'Do this' && j.ejercicios[0].explicacion[0][1] === 'A number' && j.ejercicios[0].opciones[0].porque === 'Because', JSON.stringify(j));
+    prueba('… y no toca el código, ni lo que no se traduce, ni el tema en español', j.ejercicios[0].solucion === 'SELECT 1' && j.ejercicios[0].explicacion[0][0] === 'SELECT 1' && j.chuleta.bullets[1] === '`x`' && j.test[0].correcta === 0 && es.ejercicios[0].enunciado === 'Haz esto');
+    prueba('Una traducción completa pasa la revisión', !revisar(es, en).length, revisar(es, en).join(' | '));
+    const cambiado = (f) => { const c = structuredClone(en); f(c); return revisar(es, c).length; };
+    prueba('La revisión ve si falta un texto, si cambia un código o una cifra y si queda español', [
+      (c) => { delete c.ejercicios.e1.enunciado; }, (c) => { c.explicacion.bullets[0] = 'Hello `y`'; }, (c) => { c.test[0].pregunta = 'How much is 1,300.5?'; },
+      (c) => { c.chuleta.bullets[0] = 'Una idea para ti'; }, (c) => { c.chuleta.bullets.pop(); }].every((f) => cambiado(f) === 1));
+    ponerIdioma('en');
+    prueba('tr() da el texto en inglés', tr('Hola', 'Hello') === 'Hello' && document.documentElement.lang === 'en');
+    ponerIdioma('es');
   }
 
   // ---------- 1. El corrector, con casos conocidos ----------
@@ -1236,6 +1268,14 @@
     seccion(`Tema ${meta.id} · ${meta.titulo}`);
     const ej = tema.ejercicios;
     const esPy = meta.itinerario === 'python';
+    prueba('Tiene título en inglés', !!meta.tituloEn);
+    if (meta.enIngles) {
+      const { default: en } = await import(`./contenido/en/${meta.archivo}`);
+      const problemas = revisar(tema, en);
+      prueba('En inglés: están todos los textos, con el mismo código y las mismas cifras', !problemas.length, problemas.slice(0, 8).join(' | '));
+      const junto = traducirTema(tema, en), sinTocar = (t) => JSON.stringify(t.ejercicios.map((e) => [e.id, e.solucion, e.plantilla, e.codigoConError, e.codigoInicial, e.datos, e.salida, e.correcta, e.pruebas?.map((p) => p[0]), e.explicacion?.map((x) => x[0])]));
+      prueba('En inglés: los ejercicios, las soluciones y los datos son los mismos', sinTocar(junto) === sinTocar(tema));
+    }
     for (const regla of REGLAS[meta.tipo](tema, meta)) prueba(...regla);
     const minirretos = (tema.explicacion.ejemplos ?? []).map((e) => e.minireto).filter(Boolean);
     if (minirretos.length) prueba('Todos los minirretos tienen pregunta y respuesta', minirretos.every((m) => m.pregunta && m.respuesta));
@@ -1340,6 +1380,7 @@
     }
   }
 
+  ponerIdioma(idiomaElegido);
   document.getElementById('resumen').innerHTML = mal
     ? `<span style="color:var(--mal)">✗ ${mal} pruebas fallan</span> · ${ok} bien`
     : `<span style="color:var(--ok)">✓ Las ${ok} pruebas están bien</span>`;
