@@ -1,0 +1,150 @@
+// SQL 10 in English: only the texts. The rest (code, data, correct answers) comes from ../sql-10.js.
+export default {
+  paraQue: "Christmas is coming and marketing asks for **a single list** of employees and customers to send them a gift, but each group is in its own table. With `UNION` you put the result of one query **below** the other's. It's also useful for adding a total row to a report or checking that two tables add up.",
+  explicacion: {
+    bullets: [
+      "`UNION` puts the results of two queries together **vertically**: the second one's rows go below the first one's.",
+      "It isn't a `JOIN`: the `JOIN` adds **columns** (alongside, with an `ON`); the `UNION` adds **rows** (below, without `ON`).",
+      "Both queries need **the same number of columns**, in the same order and with **compatible types** (text with text, number with number).",
+      "`UNION` **removes the repeated rows**. Two rows are equal only if **all** their columns match.",
+      "`UNION ALL` **leaves all** the rows, repeated ones included. Use it if every row counts (totals, checks).",
+      "The **names of the columns** come from the **first** query: that's where you put the aliases (`AS`).",
+      "**Source label**: a fixed text as a column (`'Cliente' AS tipo`) says which query each row comes from.",
+      "`ORDER BY` goes **just once, at the end**, and sorts the whole list. If one of the queries needs its own `ORDER BY … LIMIT`, it goes **in brackets**.",
+    ],
+    sintaxis: ["First query: its aliases give the columns their names.", "Its table (and its WHERE or its GROUP BY, if needed).", "Puts the next one below. Without ALL, it also removes the repeated rows.", "Second query: the same columns, in the same order.", "The other table.", "At the very end: sorts the complete list."],
+    operadoresTitulo: "UNION, UNION ALL and JOIN (list A: Madrid, Londres; list B: Londres, París)",
+    operadoresColumnas: ["Operation", "What it does"],
+    operadores: ["one below the other, without repeats", "one below the other, with repeats", "one next to the other, by the shared key"],
+    ejemplos: [
+      {
+        titulo: "Cities where we have employees or British customers",
+        comentarios: ["The first query gives the city of the 9 employees; the second, of the 7 customers in the UK.", "`UNION` puts them together in a single column and removes the repeats.", "You get **6 cities**. London is in both tables, but it comes out just once."],
+        minireto: { pregunta: "Change `UNION` to `UNION ALL`. Before running it: how many rows will come out?", respuesta: "**16**: 9 employees + 7 customers. `UNION ALL` doesn't remove anything, so London comes out 10 times." },
+      },
+      {
+        titulo: "Have all the customers bought something?",
+        comentarios: ["It's a quick check: at the top, the customers on file; below, the ones who have placed an order.", "`COUNT(DISTINCT customer_id)`: in `orders` a customer comes out once for each order.", "You get **91** and **89**: there are 2 customers who have never bought anything."],
+        minireto: { pregunta: "Imagine the two numbers were equal. What would happen with `UNION` instead of `UNION ALL`?", respuesta: "**A single row** would be left: `UNION` deletes the repeat, and you wouldn't see the comparison any more. It can also change the order of the rows. That's why `UNION ALL` is better here." },
+      },
+      {
+        titulo: "With a label: who to visit in the UK",
+        comentarios: ["`'Empleado' AS tipo`: a fixed text, the same in every row of that query. In the second it's `'Cliente'`.", "The employee has first and last name in two columns: you join them with `CONCAT` so both queries have 3 columns.", "`ORDER BY` at the end: sorts the 11 rows together (7 customers and 4 employees)."],
+        minireto: { pregunta: "Remove `'Cliente',` from the second query and run it. What does the app say?", respuesta: "That the two queries don't have the same number of columns: the first has 3 and the second is left with 2." },
+      },
+      {
+        titulo: "With brackets: the most and the least expensive shipment",
+        comentarios: ["Each query has its own `ORDER BY … LIMIT 1`, so each one goes **in brackets**.", "The first keeps the highest freight (order 10540, 1007.64); the second, the lowest (order 10972, 0.02)."],
+        minireto: { pregunta: "Remove the four brackets and run it. Why does it fail?", respuesta: "Without brackets, `ORDER BY` and `LIMIT` can only go at the very end. PostgreSQL runs into a `UNION` where it no longer expects one." },
+      },
+    ],
+    erroresTipicos: [
+      "A different number of columns in each `SELECT`: it gives an error. If a table is missing a piece of data, put a fixed text or `NULL` in its place.",
+      "Columns in a different order: if both are text **there's no error**, but you mix cities and countries in the same column.",
+      "Using `UNION` when comparing totals: if the two numbers are equal, a single row is left.",
+      "Putting an `ORDER BY` before the `UNION`: it goes just once, at the end.",
+    ],
+  },
+  videos: [{ duracion: "7 min chapter (starts at 1:08:04)", nota: "It uses MySQL; `UNION` and `UNION ALL` work the same in PostgreSQL." }],
+  ejercicios: {
+    e1: {
+      enunciado: "A production company has two possible casts and wants to know **which countries** their actors are from. Cast A is actors 1, 2 and 3; cast B, actors 9 and 10. How many rows does this query return?",
+      opciones: [
+        [null, "There are only two distinct countries: Argentina and Italia. `UNION` leaves each one once, even if they are repeated inside the same query."],
+        [null, "That's the 3 rows of cast A plus the 2 of B. `UNION ALL` would give that, as it doesn't remove repeats."],
+        [null, "`UNION` doesn't only remove the repeats **between** the two queries: also the ones inside each one (Argentina comes out twice in cast A)."],
+        [null, "The first query has 3 rows, but the `UNION` adds the second one's and then removes all the repeats."],
+      ],
+    },
+    e2: {
+      enunciado: "HR and sales want **a single list** with the name and city of employees and customers. Look at a few rows of each table. Which query works?",
+      opciones: [
+        [null, "Two columns in each query, in the same order and of the same type (text). It doesn't matter if their names differ: the first one's name wins."],
+        [null, "The first has 2 columns and the second, 1. They have to be the same."],
+        [null, "The first column would be a number in one query and a text in the other: the types don't fit."],
+        [null, "The `ORDER BY` can't go in the middle: you put it just once, at the end."],
+      ],
+    },
+    e3: {
+      enunciado: "Management asks whether **all the registered customers have ever bought anything**. Complete the query to see the two numbers, one below the other: the customers in `customers` and the **distinct** customers that appear in `orders`.",
+      pistas: ["You need what puts the two queries together, the word every query starts with and the one that avoids counting the same customer twice.", "`UNION ALL` · `SELECT` · `DISTINCT` (a customer with 10 orders comes out 10 times in `orders`)."],
+      explicacion: ["A fixed label and the total. The aliases go here, in the first query.", "One row per customer: 91.", "Puts the second query below. Here `UNION` would give the same, because the labels are different.", "The other label and how many **distinct** customers there are in the orders: 89.", "The orders table. 91 against 89: there are 2 customers who have never bought anything, the ones from the anti-join in topic 9."],
+      errores: ["Forgetting the `DISTINCT`: you get 830, which is the orders, not the customers."],
+    },
+    e4: {
+      enunciado: "The legal department is reviewing the contracts **country by country**. It needs the list of countries (`country`) where the company has **customers or suppliers** (`customers` and `suppliers`), with each country **just once**.",
+      pistas: ["It's two very short queries, one per table. What puts them together removing the repeated countries?", "`SELECT country FROM customers`, then `UNION` (without `ALL`) and the same query with `suppliers`."],
+      explicacion: ["Each customer's country.", "91 rows, with 21 distinct countries.", "Puts the two lists together and removes the repeats. You don't need `DISTINCT`.", "Each supplier's country.", "16 distinct countries, and 12 were already in the other list. In total, **25 countries**."],
+      errores: ["Using `UNION ALL`: you get 120 rows (91 + 29), with the countries repeated.", "Trying it with a `JOIN` by country: you only get the ones in both tables and lose, for example, Japan and Australia."],
+    },
+    e5: {
+      enunciado: "A sales rep is travelling to **Germany** (`country = 'Germany'`) and wants to make the most of it by seeing customers and suppliers. Prepare them a list with `tipo` (`'Cliente'` or `'Proveedor'`), `company_name` and `city`.",
+      pistas: ["The `tipo` column isn't in any table: it's a fixed text that you write yourself in each `SELECT`.", "Start with `SELECT 'Cliente' AS tipo, company_name, city FROM customers WHERE …`. The second is the same, with `'Proveedor'` and `suppliers`. Each one has its own `WHERE`."],
+      explicacion: ["The fixed label and the two values. The alias `tipo` names the column for the whole list.", "The customers.", "Only the German ones: 11.", "Below, the suppliers. With the label there can't be repeated rows between the two groups.", "The same 3 columns, in the same order.", "The suppliers.", "The filter is repeated: each `WHERE` only affects its own query. There are 3, so the list has 14 rows."],
+      errores: ["Putting the `WHERE` only in the second query: you get all 91 customers from around the world."],
+    },
+    e6: {
+      enunciado: "The system goes down on a Sunday and you need **a single phone list** with the employees and the suppliers' contacts. Get `nombre`, `telefono` and `country`. In `employees`, the name is made up of `first_name` and `last_name`, and the phone is `home_phone`; in `suppliers`, they are `contact_name` and `phone`.",
+      pistas: ["Write the employees' query first, with its 3 columns. You join the full name with `CONCAT` (topic 4).", "`CONCAT(first_name, ' ', last_name) AS nombre, home_phone AS telefono, country` in the first; in the second, `contact_name, phone, country`, in that same order."],
+      explicacion: ["First and last name in a single column, so both queries have 3.", "The 9 employees.", "If someone came out twice with the same data, one would be left. That doesn't happen here, and `UNION ALL` gives the same.", "The contact person and their phone, in the same positions. You don't need aliases: the ones above do the job.", "The 29 suppliers. In total, 38 phone numbers."],
+      errores: ["Leaving `first_name` and `last_name` in two columns: the first query has 4 and the second 3, and it gives an error.", "Changing the order (`country, phone`) in one of the two: there's no error, but the countries end up in the phone column."],
+    },
+    e7: {
+      enunciado: "Marketing is working out the budget for the Christmas cards and needs to know **how many people or companies there are in each group**. Get a table with 3 rows with `grupo` (`'Clientes'`, `'Proveedores'` and `'Empleados'`) and `total`.",
+      pistas: ["Each row comes from a different table: it's 3 queries and 2 `UNION ALL`.", "The first is `SELECT 'Clientes' AS grupo, COUNT(*) AS total FROM customers`. The other two, the same with their label and their table (`suppliers` and `employees`)."],
+      explicacion: ["The label and the count. You don't need `GROUP BY`: the label is a fixed text, not a column of the table.", "91 customers.", "The second row is added…", "…with its label.", "29 suppliers.", "You can chain as many as you like.", "The third row.", "9 employees."],
+      errores: ["Putting the three `COUNT`s in the same `SELECT` with the three tables in the `FROM`: every row gets combined and the numbers come out huge."],
+    },
+    e8: {
+      enunciado: "Customer service wants to call everyone who has had an **issue** with an order. There are two types: `'Con retraso'` (`shipped_date > required_date`) and `'Sin enviar'` (empty `shipped_date`). Get `incidencia`, `order_id` and the customer's name (`company_name`, in `customers`), with the orders of both types in the same list.",
+      pistas: ["First make the list of late orders, with its `JOIN` to `customers` (topic 9) and its label. The second is almost the same: the label and the `WHERE` change.", "Each query is complete: `SELECT`, `FROM orders O`, `JOIN customers C ON O.customer_id = C.customer_id` and `WHERE`. The unshipped ones: `O.shipped_date IS NULL`."],
+      explicacion: ["The label, the order and the customer.", "The orders.", "The customers, to get the name.", "The shared key.", "First type of issue: 37 orders.", "Below, the second type.", "The same columns, with the other label.", "The aliases `O` and `C` are defined again: each query has its own.", "The customers again.", "The same key.", "Second type: 21 orders. In total, 58 issues. You can also do it with a `CASE WHEN` (topic 8)."],
+      errores: ["Writing `shipped_date = NULL`: there's no error, but none comes out. With `NULL` it's always `IS NULL`.", "Putting the `JOIN` only in the first query: the second doesn't know what `C.company_name` is."],
+    },
+    e9: {
+      enunciado: "Purchasing and sales share a **contact list** (`company_name`, `contact_name` and `phone` of customers and suppliers), sorted by company from A to Z. This query gives an error and has **two** mistakes: run it, read the message and fix them one at a time.",
+      pistas: ["The first mistake is about position: how many times do you write the `ORDER BY` in a `UNION`, and where?", "The second: count the columns in each `SELECT`. They have to be the same and in the same order."],
+      explicacion: ["The 3 columns of the contact list.", "The customers. The `ORDER BY` no longer goes here.", "Below, the suppliers.", "`contact_name` was missing: now both queries have 3 columns.", "The suppliers.", "At the end: sorts the 120 companies together, mixing customers and suppliers."],
+      errores: ["Removing `contact_name` from the first query: the error goes away, but the list is left without the contact person."],
+    },
+    e10: {
+      enunciado: "The online shop has to **take down** the sold-out products (`units_in_stock = 0`) and the discontinued ones (`discontinued = 1`). This query gives no error, but the web team complains that **there are repeated products** in the list. Look at the data and fix it so each product comes out **just once**.",
+      pistas: ["Look in the table for a product with 0 units **and** discontinued: which of the two queries does it come out in?", "It comes out in both. What's the difference between `UNION` and `UNION ALL`?"],
+      explicacion: ["The product's name.", "The products table.", "The sold-out ones: 5.", "Without `ALL`: 4 products are in both lists and now they come out once.", "The same column.", "The same table.", "The discontinued ones: 10. In total 5 + 10 − 4 = **11 products**. As both queries use the same table, a single one with `OR` works too."],
+      errores: ["Adding a label (`'Agotado'`, `'Descatalogado'`) and keeping the `UNION`: the rows are no longer equal and the 4 products come out twice again."],
+    },
+    e11: {
+      contexto: "Tomorrow the operations director presents the punctuality report to the committee. They want **one row per year** and, below, a **Total** row, to compare each year with the whole without adding up by hand.",
+      enunciado: "With the `orders` table, get `anio` (the year of `order_date`), `pedidos` (how many there are) and `con_retraso` (how many have `shipped_date > required_date`). The last row has `'Total'` in the `anio` column. Sort by `anio`: texts that start with a number go before `'Total'`.",
+      pistas: ["It's two queries: one with `GROUP BY` (one row per year) and another the same but **without** `GROUP BY` (the total). You count the late ones with `SUM(CASE WHEN … THEN 1 ELSE 0 END)`, as in topic 8.", "The year is a number and `'Total'` is a text: they can't go in the same column. Turn the year into text with `CAST(DATE_PART('year', order_date) AS TEXT) AS anio`."],
+      explicacion: ["The year, turned into text so it fits with `'Total'`.", "Each year's orders.", "Adds a 1 for each late order.", "The orders.", "One row per year: 1996, 1997 and 1998.", "Below, the total row.", "The label, in the year column.", "All the orders: 830.", "All the late ones: 37.", "The same table, without `GROUP BY`: it sums up every row in one.", "Just once, at the end. What it tells you: 1997 has more late orders (22), but also many more orders (408). As a percentage the difference is small: 4.6% in 1996, 5.4% in 1997 and 3% in 1998."],
+      errores: ["Not converting the year: PostgreSQL tries to read `'Total'` as a number and gives an error.", "Leaving the `GROUP BY` in the second query too: you no longer get a single total, but one row per year."],
+    },
+    e12: {
+      contexto: "The pricing team is reviewing the **extremes of the catalogue**: the most expensive products, in case they put buyers off, and the cheapest, in case they leave no margin. They want to see them in a single table, and only the ones still on sale.",
+      enunciado: "Get the **3 most expensive products** and the **3 cheapest** of the ones still on sale (`discontinued = 0`), with `extremo` (`'Más caro'` or `'Más barato'`), `product_name`, `category_name` (in `categories`) and `unit_price`. Sort the whole list by price, **from highest to lowest**.",
+      pistas: ["Write and try the top 3 most expensive first: `JOIN`, `WHERE`, `ORDER BY … DESC` and `LIMIT 3`. For the cheapest only the label and the direction of the sort change.", "Each query has its own `ORDER BY … LIMIT 3`, so it goes in brackets: `(SELECT … LIMIT 3) UNION ALL (SELECT … LIMIT 3)`. Outside, at the end, the `ORDER BY unit_price DESC` for the whole list."],
+      explicacion: ["Opens the bracket of the first query. The label says which list each product comes from.", "The products.", "The categories, to get the name.", "The shared key.", "Only the ones still on sale.", "From most to least expensive…", "…and only the first 3: Côte de Blaye, Sir Rodney's Marmalade and Carnarvon Tigers.", "Below, the other list.", "The same 4 columns, with the other label.", "The products again.", "And their categories.", "The same key.", "The filter is repeated: each query has its own.", "Now from cheapest to most expensive.", "The first 3: Geitost, Konbu and Filo Mix.", "Outside the brackets: sorts the 6 rows. It goes without `P.`, because there are no tables here any more, just the combined list. Côte de Blaye costs 263.5, more than three times the second one: it's the one to review first."],
+      errores: ["Removing the brackets: the first query's `ORDER BY … LIMIT` is left in the middle and gives an error.", "Filtering `discontinued = 0` in only one of the two: Guaraná Fantástica (4.5) slips in, and it's no longer sold."],
+    },
+  },
+  chuleta: {
+    bullets: [
+      "`UNION` puts one query **below** another (more rows). The `JOIN` puts them **side by side** (more columns).",
+      "Same number of columns, same order and compatible types. If they don't fit, `CAST(… AS TEXT)`.",
+      "`UNION` removes the repeated rows; `UNION ALL` leaves them all.",
+      "A list without repeats? `UNION`. Comparing totals or counting? `UNION ALL`.",
+      "The names of the columns (`AS`) come from the first query.",
+      "Source label: `'Cliente' AS tipo` in one and `'Proveedor'` in the other.",
+      "Each query has its own `WHERE` and its own `GROUP BY`; the `ORDER BY`, just once and at the end.",
+      "Top 3 of each list: `(SELECT … ORDER BY … LIMIT 3) UNION ALL (SELECT … ORDER BY … LIMIT 3)`.",
+    ],
+  },
+  test: [
+    { pregunta: "What's the difference between `UNION` and `UNION ALL`?", opciones: ["UNION removes the repeated rows and UNION ALL leaves them", "UNION ALL removes the repeated rows and UNION leaves them", "UNION puts columns together and UNION ALL puts rows together", "UNION ALL lets the queries have a different number of columns"], explicacion: "Both put one query below another and ask for the same columns. The only thing that changes is that `UNION` removes the repeated rows." },
+    { pregunta: "You want the category's name **next to** each product. What do you use?", opciones: ["A JOIN", "A UNION", "A UNION ALL", "Two ORDER BYs"], explicacion: "Adding a piece of data alongside is adding a **column**: that's a `JOIN`. `UNION` adds **rows** below." },
+    { pregunta: "Look at the employees table. How many rows does this query return?", explicacion: "There are 4 employees in the UK (all in London) and 2 in Seattle. `UNION ALL` doesn't remove repeats: 4 + 2 = 6. With `UNION` there would be 2." },
+    { pregunta: "The first query starts with `SELECT company_name AS empresa` and the second with `SELECT contact_name AS persona`. What is the column of the `UNION` called?", opciones: ["empresa", "persona", "empresa_persona", "It gives an error, because the aliases are different"], explicacion: "The names in the **first** query win. The second one's aliases aren't used, and their being different doesn't give an error." },
+    { pregunta: "Where do you write the `ORDER BY` to sort the whole list of a `UNION`?", opciones: ["Just once, at the end of the last query", "Once at the end of each query", "Right before the word UNION", "Nowhere: a UNION can't be sorted"], explicacion: "It goes at the end and sorts the whole list. Only if a query needs its own `ORDER BY … LIMIT` does it go inside, and then that query goes in brackets." },
+  ],
+};
