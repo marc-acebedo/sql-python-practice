@@ -1,0 +1,1515 @@
+customerID;gender;SeniorCitizen;Partner;tenure;InternetService;OnlineSecurity;TechSupport;Contract;PaymentMethod;MonthlyCharges;TotalCharges;Churn
+2320-TLCBG;Male;0;No;44;DSL;Yes;No;One year;Bank transfer;61.5;2706.0;No
+5350-ZDRND;Female;1;No;6;Fiber optic;No;No;Month-to-month;Credit card;92.0;552.0;No
+4173-VXVBP;Female;0;No;9;Fiber optic;No;Yes;Month-to-month;Bank transfer;93.35;840.15;1
+4438-VBJHB;Male;0;Yes;26;DSL;No;No;One year;Bank transfer;54.65;1420.9;No
+7516-FSKDZ;Male;0;Yes;11;No;;;One year;Bank transfer;19.95;219.45;No
+8395-THBBW;Female;0;No;9;DSL;No;Yes;Month-to-month;Mailed check;50.1;450.9;No
+9061-GQTMS;Female;0;No;68;DSL;No;No;Month-to-month;Bank transfer;49.7;3379.6;No
+1935-HBZXF;Female;0;Yes;54;DSL;No;No;One year;Electronic check;64.05;3458.7;No
+7077-PGKZN;Male;0;Yes;2;DSL;No;Yes;Month-to-month;Electronic check;65.6;131.2;No
+5344-STBGJ;Male;0;No;59;DSL;No;Yes;Two year;Credit card;63.2;3728.8;No
+5491-TRSPC;Male;1;No;24;Fiber optic;Yes;No;One year;Credit card;95.35;2288.4;No
+2271-HFQWG;Female;0;No;2;Fiber optic;No;Yes;Month-to-month;Electronic check;73.9;147.8;No
+3061-RHNKW;Male;0;No;32;No;;;One year;Credit card;19.9;636.8;No
+7098-LHGHG;Female;1;Yes;1;Fiber optic;Yes;No;Month-to-month;Mailed check;94.35;94.35;Yes
+5808-DTDXC;Female;0;Yes;3;DSL;No;Yes;Month-to-month;Bank transfer;66.1;198.3;Yes
+9775-JLXBL;M;0;Yes;70;dsl;No;No;Month-to-month;Electronic check;54.4;3808.0;No
+6904-NRCPG;Male;1;No;13;Fiber optic;Yes;No;Month-to-month;Mailed check;93.3;1212.9;Yes
+8030-XVTLL;Male;0;Yes;5;No;;;Month-to-month;Bank transfer;20.15;100.75;0
+8761-TVWTJ;Female;0;Yes;52;No;;;Two year;Mailed check;20.75;1079.0;No
+6945-KBMHD;Male;1;No;6;DSL;Yes;No;Month-to-month;Credit card;62.05;372.3;No
+8996-PNXQL;Male;1;No;52;No;;;One year;Bank transfer;20.45;1063.4;no
+2419-DFJPN;Male;0;Yes;48;DSL;Yes;Yes;Month-to-month;Electronic check;66.65;3199.2;No
+7080-GNLDL;Female;0;Yes;47;Fiber optic;No;No;One year;Electronic check;89.95;4227.65;No
+7113-GGPTQ;Female;0;Yes;63;No;;;Two year;Electronic check;20.8;1310.4;No
+7540-JWHSN;Male;1;No;9;DSL;No;No;Month-to-month;Bank transfer;65.55;589.95;No
+9794-LHCNB;Male;0;No;50;DSL;Yes;Yes;Two year;Credit card;53.25;2662.5;No
+6853-XHPHT;Female;0;Yes;42;Fiber optic;No;Yes;two year;Bank transfer;75.65;3177.3;No
+1924-TVVLV;Male;0;No;7;No;;;Month-to-month;Credit card;21.0;147.0;Yes
+9259-NVCDF;Male;0;No;2;Fiber optic;No;No;Month-to-month;Bank transfer;72.9;145.8;1
+9119-SLMKB;Male;0;Yes;69;No;;;Two year;Bank transfer;19.45;1342.05;No
+3216-WFBQL;Female;0;No;7;Fiber optic;Yes;Yes;Month-to-month;Electronic check;77.95;545.65;No
+6290-ZSJHW;Male;0;No;3;DSL;No;Yes;Month-to-month;Electronic check;59.55;178.65;No
+7497-XFCNP;Male;0;Yes;72;No;;;2 year;Electronic check;20.2;1454.4;No
+8736-KFSXH;Female;1;No;63;Fiber optic;Yes;No;Month-to-month;Electronic check;86.0;5418.0;0
+9439-VPPHH;Female;0;No;17;Fiber optic;No;Yes;Month-to-month;Mailed check;92.5;1572.5;No
+1048-ZPRMH;Female;1;No;1;DSL;Yes;No;Month-to-month;Electronic check;63.7;63.7;Yes
+4370-PGFJC;Female;1;No;56;No;;;Two year;Bank transfer;19.95;1117.2;No
+1908-VJJQV;Male;0;No;22;Fiber optic;No;No;Two year;Credit card;90.2;1984.4;No
+6409-HSJBK;Female;0;Yes;7;DSL;Yes;No;Month-to-month;Electronic check;56.3;394.1;No
+9838-HGZJM;Female;1;No;21;DSL;Yes;No;Month-to-month;Credit card;61.7;1295.7;No
+6868-VRMGZ;Female;1;No;72;DSL;Yes;No;Two year;Bank transfer;-59.1;4255.2;No
+9932-MCWCT;Male;1;No;3;Fiber optic;No;No;Month-to-month;Mailed check;98.5;295.5;Yes
+6742-FXZBK;Female;0;Yes;5;No;;;Month-to-month;Credit card;20.25;101.25;No
+1890-CHWZK;Female;1;Yes;4;Fiber optic;No;Yes;Month-to-month;Bank transfer;81.55;326.2;Yes
+1651-PPSQL;Male;0;No;50;Fiber Optic;No;No;Month-to-month;Electronic check;90.15;4507.5;No
+9331-QFZVS;Male;0;Yes;23;DSL;Yes;Yes;Month-to-month;Bank transfer;50.95;1171.85;No
+1734-CQBMS;Male;0;Yes;46;DSL;Yes;Yes;One year;Mailed check;61.8;2842.8;No
+4881-NJFQS;Female;0;No;18;Fiber optic;No;Yes;One year;Bank transfer;81.2;1461.6;0
+5997-LQRNS;Male;0;No;30;Fiber optic;Yes;Yes;Two year;Credit card;90.35;2710.5;No
+1242-VNBRC;Female;0;No;3;Fiber optic;No;Yes;Month-to-month;Electronic check;79.35;238.05;Yes
+1398-PWHSG;Male;0;No;40;DSL;Yes;Yes;Two year;Bank transfer;68.0;2720.0;No
+3423-BJMFG;Female;0;No;42;DSL;No;No;One year;Electronic check;57.25;2404.5;No
+8038-FNPKB;Female;0;Yes;3;Fiber optic;No;Yes;Month-to-month;Electronic check;97.4;292.2;1
+4615-KNVXL;Female;0;No;42;No;;;Two year;Credit card;19.2;806.4;No
+7291-NGVDG;Male;0;No;25;Fiber optic;Yes;No;Month-to-month;Electronic check;83.45;2086.25;Yes
+2366-HTXKR;Female;0;No;63;Fiber optic;No;No;One year;Electronic check;71.95;4532.85;No
+8674-KDRQB;Male;1;No;3;No;;;Month-to-month;Credit card;20.65;61.95;No
+5089-DFZVX;Female;0;No;21;No;;;One year;Electronic check;20.75;435.75;No
+4034-FWTLK;F;0;Yes;39;No;;;One year;Electronic check;20.85;813.15;No
+2024-QWGMS;F;0;Yes;50;DSL;Yes;Yes;One year;Bank transfer;48.7;2435.0;No
+2229-LWKLR;Female;0;Yes;33;Fiber optic;No;No;One year;Credit card;97.7;3224.1;No
+7697-BHNRM;Female;0;Yes;23;DSL;No;No;Month-to-month;Electronic check;53.5;1230.5;No
+8955-PJJWB;Female;0;Yes;20;Fiber optic;Yes;No;Month-to-month;Mailed check;99.9;1998.0;No
+4238-CMQMJ;Female;0;Yes;7;DSL;No;No;M2M;Credit card;53.95;377.65;Yes
+4823-DZCRR;Male;0;No;16;DSL;Yes;No;Month-to-month;Credit card;63.5;1016.0;No
+8086-PJMJT;Female;0;No;16;Fiber Optic;No;No;Month-to-month;Electronic check;84.75;1356.0;No
+3222-KMTWF;Female;0;No;2;Fiber optic;No;No;Month-to-month;Bank transfer;92.0;184.0;Yes
+1179-RCXBS;Male;0;No;38;Fiber optic;No;No;Monthly;Electronic check;92.55;3516.9;No
+8591-JHSGL;Male;1;Yes;19;DSL;No;Yes;Month-to-month;Electronic check;57.55;1093.45;No
+7423-GXWHT;Female;0;No;33;DSL;No;No;Two year;Mailed check;63.0;2079.0;No
+9829-PFMTK;Male;0;No;46;DSL;No;No;Month-to-month;Electronic check;51.45;2366.7;No
+1332-SCPCG;Male;0;No;41;DSL;No;Yes;Two year;Mailed check;58.3;2390.3;No
+8829-WRJLG;Male;0;Yes;48;DSL;No;No;Two year;Bank transfer;57.95;2781.6;No
+8762-JGQBM;Male;0;No;67;No;;;Two year;Mailed check;19.3;1293.1;No
+8937-DGJRJ;Female;0;Yes;24;Fiber optic;No;Yes;Month-to-month;Electronic check;78.75;1890.0;Yes
+7349-BVQKJ;Male;0;No;4;DSL;No;No;Month-to-month;Mailed check;65.9;263.6;No
+2609-HSBFV;Female;0;No;11;No;;;Month-to-month;Electronic check;19.3;212.3;No
+6587-MNMDZ;Male;0;No;9;Fiber optic;No;No;Month-to-month;Electronic check;94.05;846.45;No
+1621-DCSND;Male;1;No;33;Fiber optic;No;No;One year;Bank transfer;88.5;2920.5;Yes
+3795-XDBZH;Male;0;Yes;72;DSL;Yes;Yes;Month-to-month;Mailed check;66.5;4788.0;Yes
+2988-LSJMV;Male;0;No;54;DSL;No;Yes;Two year;Credit card;48.45;2616.3;no
+5359-VJPDB;Male;0;No;29;DSL;No;No;Month-to-month;Mailed check;61.85;1793.65;No
+3596-VWTSH;Female;0;No;42;No;;;Two year;Credit card;20.05;842.1;No
+9290-BSXNV;Male;1;Yes;47;fiber optic;Yes;Yes;Two year;Credit card;85.55;4020.85;No
+7044-CPQJS;Male;0;No;6;Fiber optic;No;No;Month-to-month;Bank transfer;95.8;574.8;No
+1212-KFNQW;Male;0;Yes;49;DSL;Yes;No;Two year;Bank transfer;65.55;3211.95;no
+7268-HJQDN;Female;0;No;72;Fiber optic;Yes;Yes;1 year;Mailed check;96.1;6919.2;No
+3799-WJTWM;Female;0;No;55;Fiber optic;No;Yes;One year;Electronic check;101.05;5557.75;No
+1669-FMLSB;Male;0;Yes;18;Fiber optic;No;No;Month-to-month;Bank transfer;72.5;1305.0;No
+2496-PNWKP;Male;0;Yes;45;DSL;Yes;No;two year;Credit card;45.3;2038.5;No
+4850-RMGNS;Female;0;Yes;52;DSL;No;Yes;One year;Mailed check;47.75;2483.0;No
+2415-ZMWKJ;Male;1;Yes;23;Fiber optic;No;No;M2M;Electronic check;82.35;1894.05;Yes
+6582-BDSPM;Female;0;Yes;72;DSL;Yes;Yes;Two year;Electronic check;63.95;4604.4;No
+1997-BKSCZ;Male;0;Yes;1;Fiber optic;Yes;No;Month-to-month;Mailed check;76.95;76.95;No
+9217-ZGLVP;Male;0;No;3;Fiber optic;Yes;No;Month-to-month;Electronic check;101.05;303.15;Yes
+6298-LGHRS;Male;0;No;53;No;;;Two year;Bank transfer;20.9;1107.7;no
+4962-BXBXJ;Male;0;Yes;51;No;;;Two year;Mailed check;19.4;989.4;No
+2423-BKJLR;Female;0;No;50;Fiber optic;Yes;Yes;Two year;Credit card;92.2;4610.0;No
+8144-XMCBM;F;0;Yes;36;Fiber optic;No;No;Month-to-month;Bank transfer;83.75;3015.0;Yes
+2858-CKMNJ;Male;1;No;25;Fiber optic;No;No;One year;Bank transfer;81.3;2032.5;No
+1633-CLRHC;Female;0;No;28;DSL;No;Yes;One year;Credit card;65.4;1831.2;No
+2922-NPKPD;Female;0;No;72;DSL;No;Yes;two year;Bank transfer;54.15;3898.8;No
+6384-RQDQJ;Male;0;No;7;Fiber optic;Yes;No;month-to-month;Bank transfer;102.9;720.3;No
+4641-KNMBR;Male;1;Yes;21;No;;;Month-to-month;Electronic check;20.75;435.75;no
+4684-FKWRL;Female;0;No;32;DSL;No;No;Month-to-month;Electronic check;44.55;1425.6;Yes
+3338-BMFZJ;M;0;No;8;No;;;Month-to-month;Electronic check;20.05;160.4;No
+3782-XJZTG;Female;0;No;32;Fiber optic;No;No;Month-to-month;Mailed check;92.35;2955.2;Yes
+1709-NXNXH;Female;0;No;67;No;;;One year;Bank transfer;19.05;1276.35;No
+7607-CDXDZ;Male;1;Yes;21;DSL;No;No;Month-to-month;Bank transfer;49.4;1037.4;No
+9820-RZWGF;Male;0;No;12;DSL;No;No;Month-to-month;Electronic check;44.7;536.4;No
+7592-QQCBS;female;0;No;57;DSL;No;Yes;Two year;Credit card;54.3;3095.1;No
+4428-MDLFM;Female;0;No;17;DSL;Yes;No;Month-to-month;Bank transfer;66.55;1131.35;No
+2473-LBWRJ;male;0;Yes;0;No;;;Monthly;Mailed check;19.7;0.0;No
+4850-ZXGGW;Male;0;No;36;Fiber optic;No;Yes;Two year;Mailed check;99.7;3589.2;No
+3662-HKMXF;Male;0;Yes;64;DSL;Yes;Yes;One year;Bank transfer;69.0;4416.0;No
+6447-SQPWX;Male;0;Yes;17;Fiber optic;No;No;Month-to-month;Credit card;88.2;1499.4;Yes
+2743-TCZJW;Female;0;No;72;No;;;two year;Credit card;20.75;1494.0;No
+4658-RWKFC;female;1;No;13;Fiber optic;No;No;Month-to-month;Electronic check;94.45;1227.85;No
+5582-PLXFS;Female;0;No;1;Fiber optic;No;No;Month-to-month;Credit card;92.5;92.5;Yes
+3712-DSDWM;Male;0;No;25;Fiber optic;Yes;No;Month-to-month;Credit card;101.35;2533.75;Yes
+6930-HVPPB;Female;0;No;29;DSL;No;Yes;Month-to-month;Electronic check;45.65;1323.85;Yes
+8105-VVTLX;Female;0;No;12;Fiber optic;No;No;Month-to-month;Mailed check;81.65;979.8;Yes
+3400-WRZRL;Male;0;No;16;Fiber optic;No;No;Month-to-month;Mailed check;74.3;1188.8;No
+7743-RQFDM;Male;0;No;19;DSL;No;No;Month-to-month;Electronic check;47.15;895.85;Yes
+6174-MMFBN;Male;0;No;61;No;;;Two year;Bank transfer;20.2;1232.2;No
+1375-WDSDM;Female;0;Yes;18;Fiber optic;Yes;Yes;Month-to-month;Electronic check;93.85;1689.3;No
+3416-TXFWM;Female;0;Yes;47;No;;;Two year;Electronic check;19.75;928.25;No
+4222-HNSVD;Male;0;No;18;DSL;No;No;Month-to-month;Bank transfer;53.35;960.3;yes
+3618-RGLLG;Male;0;Yes;51;Fiber optic;Yes;No;Two year;Mailed check;88.1;4493.1;No
+3510-PDSSW;Male;1;Yes;47;Fiber optic;No;No;Month-to-month;Mailed check;95.7;4497.9;1
+6563-FTBFW;Male;1;Yes;41;Fiber optic;Yes;Yes;Two year;Credit card;95.7;3923.7;No
+8993-GDBTH;Male;0;No;3;Fiber optic;No;No;Month-to-month;Electronic check;90.3;270.9;Yes
+3114-RWJWC;Female;0;No;59;Fiber optic;No;No;Month-to-month;Credit card;98.9;5835.1;No
+2808-GBXCC;Female;1;Yes;47;Fiber optic;No;Yes;Month-to-month;Electronic check;84.6;3976.2;No
+1412-CVJQM;Female;0;No;44;DSL;No;No;Two year;Mailed check;62.15;2734.6;No
+2632-KPCND;Male;0;No;72;Fiber optic;No;No;Month-to-month;Credit card;85.5;6156.0;No
+6936-ZRHHB;Male;0;No;2;Fiber optic;Yes;No;Month-to-month;Electronic check;97.85;195.7;0
+5020-ZSPVG;Female;0;No;57;Fiber optic;No;No;Two year;Credit card;92.15;5252.55;No
+4733-MGBCS;Male;0;No;36;Fiber optic;No;Yes;One year;Credit card;76.7;2761.2;No
+3787-HDDJL;F;0;No;9;DSL;No;No;Month-to-month;Credit card;62.3;560.7;No
+6257-FPMXX;Female;0;No;12;Fiber optic;No;No;Month-to-month;Mailed check;80.05;960.6;Yes
+8945-MKGRX;Male;0;No;10;Fiber optic;No;Yes;Month-to-month;Electronic check;91.0;910.0;Yes
+1997-BKSCZ;M;0;Yes;1;Fiber optic;Yes;No;Month-to-month;Mailed check;76.95;76.95;No
+2908-SNXRX;Male;0;No;41;Fiber optic;Yes;Yes;One year;Bank transfer;80.65;3306.65;No
+6836-FPZWM;F;0;Yes;67;No;;;Two year;Electronic check;20.4;1366.8;No
+2594-NCSMK;Male;0;Yes;42;No;;;Two year;Electronic check;19.95;837.9;No
+9934-NMPLW;M;0;Yes;44;No;;;Two year;Electronic check;20.95;921.8;No
+1830-SSQJC;Male;0;No;61;DSL;No;Yes;Two year;Bank transfer;55.15;3364.15;No
+2913-TQBPB;Female;0;Yes;35;Fiber optic;Yes;Yes;Two year;Credit card;88.25;3088.75;No
+5169-RXGQJ;Female;0;Yes;44;Fiber optic;No;Yes;Two year;Credit card;84.4;3713.6;No
+1873-BDNVL;Male;0;No;20;Fiber optic;Yes;No;M2M;Electronic check;78.75;1575.0;yes
+6865-PSHSX;M;0;Yes;14;DSL;No;No;Month-to-month;Credit card;53.35;746.9;No
+5495-JHLLM;Female;0;Yes;37;DSL;No;No;One year;Mailed check;64.35;2380.95;No
+9717-SKNNB;Male;0;Yes;24;Fiber Optic;No;No;One year;Mailed check;95.5;2292.0;Yes
+9470-MWTVB;Male;0;No;33;Fiber optic;No;No;Month-to-month;Electronic check;96.2;3174.6;Yes
+7980-FCFZK;male;0;Yes;9;fiber optic;Yes;Yes;Month-to-month;Credit card;103.7;933.3;No
+9194-SMXKF;Male;0;No;21;DSL;No;No;Month-to-month;Credit card;59.2;1243.2;No
+1547-DJXZJ;Male;1;No;32;No;;;Monthly;Electronic check;19.8;633.6;No
+9882-WJDQS;Female;0;No;72;Fiber optic;Yes;Yes;One year;Mailed check;81.4;5860.8;No
+7925-WZRGB;Female;0;No;51;Fiber optic;Yes;No;Two year;Credit card;98.65;5031.15;0
+7756-QBQCF;Male;0;No;67;No;;;One year;Bank transfer;20.1;1346.7;No
+3498-WDFFN;Male;0;Yes;51;DSL;No;Yes;One year;Bank transfer;59.1;3014.1;No
+4985-VDJTL;Female;1;No;45;No;;;Two year;Mailed check;20.55;924.75;no
+9648-NCNGQ;male;0;Yes;7;DSL;No;Yes;Month-to-month;Mailed check;60.3;422.1;No
+1207-GFLPS;Male;0;Yes;62;DSL;Yes;Yes;Two year;Credit card;59.6;3695.2;No
+8053-FPBNS;Male;1;No;26;DSL;No;No;Month-to-month;Electronic check;48.4;1258.4;No
+9728-CDTHV;Male;0;Yes;71;No;;;Two year;Credit card;20.15;1430.65;No
+9794-GGWDB;Male;0;No;72;No;;;Two year;Bank transfer;20.9;1504.8;No
+2494-XKBTW;Female;0;Yes;30;Fiber optic;No;No;Month-to-month;Electronic check;73.45;2203.5;1
+3464-DMRLN;Male;0;No;14;Fiber optic;No;No;Month-to-month;Electronic check;76.7;1073.8;Yes
+2724-JBDPG;male;0;No;48;Fiber optic;No;Yes;Two year;Electronic check;98.1;4708.8;No
+6572-LRDDF;Male;0;No;4;DSL;No;No;Month-to-month;Electronic check;62.25;249.0;No
+4246-CDVFG;Female;0;No;72;No;;;Two year;Electronic check;20.4;1468.8;No
+9406-NRBMH;Female;0;Yes;1;DSL;No;Yes;Month-to-month;Electronic check;47.8;47.8;No
+5572-XNXZS;Female;1;No;20;DSL;No;Yes;month-to-month;Electronic check;66.3;1326.0;No
+1260-WVHMQ;Male;0;Yes;34;Fiber optic;No;No;Month-to-month;Electronic check;85.9;2920.6;No
+1207-JWZVT;Female;0;Yes;56;Fiber optic;No;Yes;2 year;Credit card;84.45;4729.2;No
+3060-MKMTP;Male;0;No;9;Fiber optic;No;No;Month-to-month;Electronic check;77.05;693.45;Yes
+3345-HBZHD;Male;1;Yes;41;No;;;One year;Electronic check;20.0;820.0;No
+3249-RZZBW;Female;1;No;72;DSL;No;No;One year;Mailed check;54.6;3931.2;No
+8325-CWWPD;Male;0;No;72;DSL;Yes;Yes;Two year;Credit card;47.9;3448.8;No
+9794-LMDSF;Female;0;Yes;6;fiber optic;Yes;No;Month-to-month;Electronic check;98.25;589.5;Yes
+4763-MVKLT;Male;0;No;37;DSL;No;No;Month-to-month;Credit card;55.85;2066.45;No
+5143-RBQJJ;Female;1;No;32;Fiber optic;No;No;Month-to-month;Bank transfer;71.3;2281.6;No
+3341-KCNDS;Female;0;No;29;DSL;Yes;No;One year;Electronic check;57.05;1654.45;no
+1840-DJQLS;Female;0;No;41;DSL;No;Yes;One year;Credit card;44.5;1824.5;No
+3472-JPRRL;Male;1;No;16;No;;;Month-to-month;Electronic check;20.8;332.8;No
+7048-CBSLG;Male;0;No;69;DSL;No;No;Two year;Bank transfer;65.7;4533.3;Yes
+7056-LPPXN;Female;1;Yes;13;DSL;Yes;No;Month-to-month;Electronic check;61.6;800.8;No
+1433-HJKVS;Female;0;Yes;43;DSL;No;No;Month-to-month;Credit card;62.15;2672.45;No
+2744-PNDSV;Female;0;No;20;DSL;No;No;Month-to-month;Credit card;65.7;1314.0;No
+5700-VBNRH;Female;0;No;42;fiber optic;Yes;Yes;two year;Credit card;75.4;3166.8;No
+1468-JNKBM;Male;0;No;21;Fiber optic;No;Yes;Monthly;Electronic check;89.4;1877.4;No
+4765-MZJZN;Female;0;No;4;Fiber optic;No;No;Month-to-month;Electronic check;91.25;365.0;Yes
+3371-BXLXN;M;0;No;22;Fiber optic;No;No;Month-to-month;Mailed check;73.95;1626.9;1
+7715-KTFWL;Male;0;No;67;Fiber optic;No;No;Two year;Credit card;100.15;6710.05;0
+4925-FRXLH;Female;0;Yes;25;No;;;Month-to-month;Electronic check;19.4;485.0;No
+3210-MXWTL;Female;0;No;2;Fiber optic;No;Yes;Month-to-month;Credit card;95.0;190.0;No
+2714-DBJQZ;Female;1;No;37;Fiber optic;No;No;Month-to-month;Electronic check;71.6;2649.2;Yes
+2732-TKJZJ;Male;0;No;33;dsl;Yes;Yes;2 year;Credit card;46.95;1549.35;No
+1259-THJLS;Male;1;Yes;40;Fiber optic;Yes;Yes;Two year;Mailed check;75.25;3010.0;No
+7408-QLZJR;Male;0;No;7;No;;;Month-to-month;Electronic check;19.0;133.0;No
+2265-MVVQR;Female;0;Yes;18;DSL;No;Yes;One year;Mailed check;58.3;1049.4;No
+3838-NPCTD;Female;0;No;39;Fiber optic;No;No;Month-to-month;Credit card;86.0;3354.0;Yes
+2197-QRPPL;F;0;No;60;Fiber optic;No;Yes;One year;Electronic check;92.65;5559.0;No
+5841-MNXLH;Female;0;No;9;DSL;No;No;Month-to-month;Electronic check;52.85;475.65;1
+9100-FVZJN;Male;0;Yes;23;DSL;No;Yes;One year;Mailed check;53.15;1222.45;no
+8901-SPZMG;Female;1;No;52;Fiber optic;No;No;One year;Mailed check;77.25;4017.0;No
+6640-NCBJM;Female;0;No;36;DSL;No;No;One year;Credit card;44.4;1598.4;No
+9049-GXMNR;Male;0;No;6;No;;;Month-to-month;Bank transfer;19.9;119.4;0
+7017-XXGZS;Female;0;Yes;21;Fiber optic;No;Yes;Month-to-month;Electronic check;83.0;1743.0;No
+2061-BFHDN;Male;0;Yes;62;Fiber optic;Yes;No;One year;Credit card;73.5;4557.0;Yes
+5454-MSLBF;Male;0;Yes;4;Fiber optic;No;No;Month-to-month;Credit card;96.0;384.0;Yes
+1569-WGCXC;Male;0;Yes;11;Fiber optic;No;Yes;Month-to-month;Mailed check;101.7;1118.7;Yes
+8358-XLNGQ;Female;0;Yes;3;Fiber optic;Yes;No;Month-to-month;Electronic check;101.6;304.8;Yes
+2762-FFMQC;Male;0;No;14;Fiber optic;No;No;Month-to-month;Mailed check;76.75;1074.5;No
+7277-DKVHB;Female;0;No;5;DSL;No;No;Month-to-month;Mailed check;52.8;264.0;Yes
+3159-LHDHL;Male;0;Yes;32;DSL;Yes;No;Month-to-month;Mailed check;67.85;2171.2;Yes
+1147-PXFDG;Male;0;Yes;61;Fiber optic;Yes;Yes;Two year;Credit card;80.4;4904.4;0
+5300-BQBNC;Male;1;No;2;fiber optic;Yes;No;Month-to-month;Bank transfer;94.4;188.8;Yes
+4502-TVGNL;Male;1;Yes;52;No;;;Two year;Bank transfer;19.2;998.4;No
+8424-WFVLP;Female;0;Yes;72;Fiber optic;No;No;Month-to-month;Electronic check;73.45;5288.4;Yes
+8638-TGVXW;M;1;No;1;Fiber optic;No;Yes;Monthly;Credit card;86.95;86.95;Yes
+5872-MSDZD;Male;0;No;24;Fiber optic;Yes;No;One year;Bank transfer;99.9;2397.6;0
+2085-CFLPP;Male;0;No;50;Fiber Optic;No;No;two year;Credit card;76.4;3820.0;1
+3488-GJMSP;Male;0;No;11;DSL;No;No;Monthly;Electronic check;52.9;581.9;Yes
+1808-TPKHF;Male;0;Yes;10;Fiber optic;No;Yes;Month-to-month;Mailed check;81.75;817.5;No
+4562-CCZVM;Male;0;Yes;31;DSL;No;Yes;Month-to-month;Electronic check;62.1;1925.1;No
+7384-RCVCV;Male;0;Yes;11;Fiber optic;No;No;Month-to-month;Mailed check;80.4;884.4;Yes
+1347-VSMLB;Female;0;Yes;13;Fiber optic;Yes;No;Month-to-month;Mailed check;82.85;1077.05;No
+8429-WSXLC;Female;0;Yes;50;Fiber optic;Yes;Yes;Two year;Bank transfer;84.1;4205.0;No
+3265-XKHXH;Male;0;Yes;60;Fiber Optic;Yes;Yes;Two year;Electronic check;96.35;5781.0;No
+7001-RXTZT;Female;0;Yes;26;No;;;Two year;Credit card;19.75;513.5;No
+7922-WTJXF;Male;0;Yes;49;No;;;Two year;Credit card;19.25;943.25;No
+4103-QPRMP;Female;1;Yes;4;dsl;No;No;Month-to-month;Credit card;59.15;236.6;No
+3656-XKHSC;Female;0;Yes;72;Fiber optic;Yes;Yes;Two year;Credit card;76.15;5482.8;No
+8872-RHQBW;Female;1;No;56;Fiber optic;Yes;No;One year;Mailed check;84.55;4734.8;No
+4860-SCXZC;Male;0;No;72;No;;;Two year;Mailed check;19.85;1429.2;No
+3464-JTJFB;Female;0;No;72;Fiber Optic;No;No;Month-to-month;Credit card;87.9;6328.8;No
+7001-BTTGP;Female;0;No;1;Fiber optic;No;No;Month-to-month;Electronic check;80.55;80.55;Yes
+9336-MCMKH;Male;0;Yes;21;Fiber optic;No;No;Month-to-month;Credit card;73.0;1533.0;Yes
+2469-HCDXP;Male;0;No;46;DSL;Yes;No;One year;Electronic check;47.35;2178.1;No
+7785-ZXHMG;male;1;Yes;39;DSL;Yes;Yes;One year;Electronic check;50.45;1967.55;No
+1246-KJSKC;Male;1;No;45;DSL;No;Yes;One year;Bank transfer;67.65;3044.25;0
+7318-DBFLF;Male;0;Yes;72;DSL;No;Yes;One year;Electronic check;48.65;3502.8;No
+3111-PHSSQ;Female;0;Yes;8;DSL;No;No;Month-to-month;Mailed check;43.1;344.8;Yes
+1595-MGGWL;Female;0;Yes;9;Fiber optic;Yes;Yes;Month-to-month;Electronic check;77.75;699.75;No
+2448-LVNDT;Female;0;No;15;Fiber optic;No;No;Month-to-month;Electronic check;72.0;1080.0;Yes
+8115-XWHWL;Male;0;No;8;Fiber optic;No;No;Month-to-month;Electronic check;96.05;768.4;Yes
+6840-CRZRJ;Male;0;No;9;DSL;No;No;Month-to-month;Bank transfer;51.7;465.3;Yes
+7435-ZGBHF;Female;1;Yes;1;DSL;No;No;Month-to-month;Electronic check;60.15;60.15;Yes
+7486-LDZVK;Female;0;No;34;Fiber optic;No;No;Month-to-month;Electronic check;95.2;3236.8;No
+3787-KLQXC;Male;1;Yes;66;No;;;2 year;Bank transfer;19.05;1257.3;No
+6053-ZFWLW;Female;0;No;70;No;;;Two year;Electronic check;19.25;1347.5;No
+7672-CVRHZ;Female;0;No;41;Fiber optic;Yes;Yes;One year;Bank transfer;85.8;3517.8;Yes
+2526-SHTCJ;F;0;Yes;35;Fiber optic;No;No;Month-to-month;Credit card;98.6;3451.0;No
+3799-LVFXZ;Female;0;No;20;Fiber optic;Yes;No;Month-to-month;Bank transfer;87.3;1746.0;No
+5313-LWPBM;F;0;No;70;DSL;Yes;Yes;Two year;Electronic check;49.4;3458.0;No
+7399-TMRGH;Male;0;No;68;Fiber optic;No;Yes;Two year;Electronic check;-78.2;5317.6;No
+3697-ZQFLX;Male;0;Yes;25;DSL;No;No;One year;Bank transfer;51.4;1285.0;No
+7709-PNQQW;Male;0;No;58;dsl;No;Yes;One year;Bank transfer;58.35;3384.3;No
+2838-WFBWC;Male;0;No;11;Fiber optic;Yes;No;Month-to-month;Bank transfer;89.5;984.5;yes
+4543-PSNJJ;Male;1;Yes;61;No;;;Two year;Credit card;20.1;1226.1;No
+7584-VLQCF;Female;0;No;44;dsl;Yes;No;One year;Credit card;59.85;2633.4;No
+8800-MRBND;Female;0;No;24;Fiber optic;No;No;Month-to-month;Electronic check;72.45;1738.8;Yes
+7935-MXKKP;Male;1;Yes;38;DSL;No;Yes;One year;Credit card;49.35;1875.3;No
+4951-FHHNS;Male;0;Yes;15;DSL;No;Yes;Month-to-month;Electronic check;60.4;906.0;0
+3569-KNNDT;Female;0;Yes;19;Fiber Optic;No;No;Month-to-month;Credit card;81.55;1549.45;No
+6074-QMWZG;Female;0;Yes;12;No;;;One year;Bank transfer;20.65;247.8;Yes
+6861-TMHLJ;Female;0;Yes;7;Fiber optic;No;No;month-to-month;Electronic check;75.8;530.6;Yes
+8509-BTBQQ;Female;0;No;64;No;;;One year;Credit card;19.8;1267.2;No
+7041-XKHDL;Male;0;No;3;DSL;No;No;Month-to-month;Mailed check;52.85;158.55;No
+3475-PQVWR;Female;0;No;15;Fiber optic;Yes;Yes;Month-to-month;Credit card;103.55;1553.25;0
+4142-MVJTB;Female;0;No;62;Fiber optic;Yes;No;One year;Credit card;92.85;5756.7;No
+8925-JMVVW;Male;1;Yes;7;DSL;Yes;No;Month-to-month;Bank transfer;46.95;328.65;Yes
+8991-PZNSW;Male;0;No;42;DSL;No;No;Month-to-month;Credit card;65.2;2738.4;No
+8188-SWWCG;Female;0;No;30;DSL;Yes;No;M2M;Credit card;54.85;1645.5;No
+8161-CFBJR;Female;0;Yes;65;No;;;Two year;Electronic check;20.1;1306.5;No
+5893-MHJQM;Female;0;Yes;32;Fiber optic;No;No;Month-to-month;Bank transfer;99.5;3184.0;Yes
+4510-VFVVV;Female;0;Yes;31;No;;;Month-to-month;Electronic check;20.8;644.8;No
+9148-PXBNJ;Male;0;No;43;No;;;Two year;Bank transfer;20.2;868.6;No
+1299-XXWQH;Female;0;No;1;DSL;No;No;Month-to-month;Electronic check;53.45;53.45;Yes
+7559-CQTHC;Female;0;No;72;Fiber optic;No;Yes;Month-to-month;Mailed check;97.3;7005.6;No
+4394-QJNWK;Male;1;No;18;Fiber optic;No;No;Month-to-month;Mailed check;83.05;1494.9;1
+1350-SJSJG;Male;0;No;48;Fiber optic;No;Yes;Two year;Mailed check;77.65;3727.2;No
+7874-WHJZC;Male;1;Yes;38;Fiber optic;No;No;Month-to-month;Electronic check;87.7;3332.6;No
+6026-FWLNV;Male;0;Yes;72;DSL;Yes;Yes;Two year;Bank transfer;60.4;4348.8;No
+8793-MZCBJ;Female;0;Yes;12;Fiber Optic;No;Yes;Month-to-month;Electronic check;76.95;923.4;0
+4632-NHLTM;Female;0;No;34;No;;;Two year;Credit card;20.1;683.4;No
+1591-JLFXZ;Female;0;Yes;17;Fiber optic;No;Yes;month-to-month;Electronic check;86.75;1474.75;Yes
+5890-JWRNP;Female;0;Yes;72;No;;;Two year;Credit card;20.35;1465.2;No
+7200-PMDGZ;Male;0;No;42;Fiber optic;No;Yes;Month-to-month;Electronic check;73.35;3080.7;No
+5919-TZMQS;Male;1;Yes;31;DSL;Yes;Yes;Two year;Bank transfer;59.15;1833.65;no
+8090-FCLJP;Female;0;Yes;3;Fiber optic;No;Yes;Month-to-month;Electronic check;92.85;278.55;Yes
+8325-SZMNT;Female;1;No;9;Fiber Optic;No;No;Month-to-month;Electronic check;86.5;778.5;No
+1192-RTXMC;Male;0;No;34;No;;;Two year;Bank transfer;20.25;688.5;no
+8799-LBCNT;Male;0;No;1;DSL;No;No;One year;Electronic check;54.8;54.8;Yes
+8334-JWMLR;Female;0;No;16;No;;;Monthly;Mailed check;20.75;332.0;No
+5349-NZQKB;Male;1;No;18;Fiber optic;Yes;No;Month-to-month;Bank transfer;92.1;1657.8;No
+7648-FQSKD;Female;0;No;54;No;;;Two year;Bank transfer;19.7;1063.8;No
+8985-DFGWX;Male;0;No;2;Fiber optic;No;Yes;Month-to-month;Credit card;98.75;197.5;No
+2187-GKKBC;Female;0;No;55;DSL;Yes;Yes;two year;Mailed check;56.2;3091.0;No
+8529-NWSGN;Female;0;No;69;Fiber optic;Yes;No;Two year;Credit card;98.55;6799.95;No
+6984-FPXKZ;Female;0;No;5;Fiber Optic;No;No;Month-to-month;Bank transfer;90.2;451.0;No
+3007-KQHTW;Male;0;No;71;No;;;One year;Mailed check;20.6;1462.6;No
+1721-JHPTB;Male;0;No;3;Fiber optic;No;No;Month-to-month;Electronic check;100.25;300.75;1
+4643-FQHPH;Female;0;Yes;13;No;;;Month-to-month;Electronic check;20.1;261.3;No
+2767-LJGPS;Female;1;No;40;Fiber optic;No;Yes;Month-to-month;Credit card;99.45;3978.0;No
+1389-LSSCW;Male;1;Yes;72;Fiber optic;No;Yes;Two year;Mailed check;97.95;7052.4;No
+4775-VWLTL;Female;0;Yes;47;DSL;No;No;Month-to-month;Electronic check;58.9;2768.3;Yes
+9127-QRBQD;Female;0;No;19;DSL;No;No;One year;Bank transfer;47.15;895.85;No
+8242-CKFPD;Female;0;No;41;DSL;No;Yes;One year;Credit card;62.15;2548.15;No
+6299-SGSWW;Male;0;No;14;Fiber optic;No;No;Month-to-month;Electronic check;86.3;1208.2;no
+5667-GRBRR;F;1;Yes;61;DSL;Yes;Yes;One year;Electronic check;59.05;3602.05;No
+6183-BHMSW;Male;0;No;3;Fiber optic;No;No;Month-to-month;Mailed check;71.4;214.2;No
+5658-FRVVV;Female;1;No;62;Fiber optic;Yes;No;Two year;Credit card;90.5;5611.0;no
+5828-KHWWZ;Male;1;No;35;No;;;One year;Electronic check;19.35;677.25;No
+1149-GRLZL;Male;0;No;12;Fiber optic;No;No;Month-to-month;Electronic check;85.5;1026.0;Yes
+6887-LXBFV;Male;1;No;13;Fiber optic;No;Yes;Month-to-month;Electronic check;77.0;1001.0;0
+9561-NXDFJ;Female;1;No;1;No;;;One year;Bank transfer;20.2;20.2;No
+2593-LXGML;Male;0;Yes;70;DSL;No;No;Month-to-month;Electronic check;42.9;3003.0;No
+7268-FSXCJ;Female;0;Yes;24;DSL;No;Yes;1 year;Mailed check;46.5;1116.0;No
+6772-TRMKR;Female;0;No;7;Fiber optic;No;No;Month-to-month;Credit card;75.0;525.0;Yes
+4138-KDRZF;Male;0;No;31;Fiber optic;Yes;No;Month-to-month;Credit card;98.2;3044.2;no
+2209-ZKDRB;Female;0;Yes;65;Fiber optic;Yes;No;Two year;Mailed check;90.45;5879.25;No
+5763-GPJWF;Male;0;No;32;Fiber optic;No;Yes;Month-to-month;Bank transfer;74.45;2382.4;No
+9804-FVBLM;Male;0;No;62;Fiber optic;No;No;Month-to-month;Bank transfer;93.6;5803.2;No
+2740-TJMQF;Male;0;Yes;15;DSL;No;No;Month-to-month;Electronic check;43.55;653.25;No
+6284-SQZNJ;Female;0;Yes;30;Fiber optic;No;Yes;1 year;Credit card;89.85;2695.5;Yes
+6976-SSWJD;Male;0;No;72;Fiber optic;No;No;Month-to-month;Mailed check;93.35;6721.2;Yes
+9140-ZBFGV;Female;0;No;21;Fiber optic;No;Yes;Month-to-month;Mailed check;92.8;1948.8;Yes
+6363-NTCCQ;Female;0;No;18;Fiber optic;No;Yes;Month-to-month;Electronic check;87.0;1566.0;No
+9607-TLNZR;Female;0;No;1;No;;;Month-to-month;Electronic check;19.9;19.9;No
+5612-NWRXL;Male;0;Yes;72;Fiber optic;No;No;2 year;Credit card;88.45;6368.4;No
+3455-VLTWT;Female;0;Yes;64;Fiber optic;No;No;Month-to-month;Mailed check;72.2;4620.8;No
+2997-TPLZT;Female;1;No;31;DSL;No;No;Month-to-month;Mailed check;60.15;1864.65;No
+7954-SVHMB;F;0;No;7;DSL;No;No;M2M;Credit card;61.65;431.55;Yes
+4231-FJXMX;Male;0;No;6;Fiber optic;No;Yes;One year;Mailed check;100.25;601.5;No
+2709-XSQBP;Female;0;Yes;50;No;;;Two year;Bank transfer;19.4;970.0;No
+3946-QMMRF;Female;0;No;22;DSL;Yes;Yes;Month-to-month;Electronic check;46.2;1016.4;No
+7569-LXMQS;Female;1;Yes;57;Fiber optic;No;No;One year;Bank transfer;83.1;4736.7;No
+8612-GHKXT;Female;0;No;16;Fiber optic;No;No;Month-to-month;Electronic check;88.25;1412.0;No
+7861-TXMNJ;Female;0;No;23;Fiber optic;No;Yes;Month-to-month;Bank transfer;99.45;2287.35;Yes
+5841-MNXLH;Female;0;No;9;DSL;No;No;Month-to-month;Electronic check;52.85;475.65;1
+2298-RNFJN;Male;0;Yes;54;No;;;Two year;Bank transfer;19.55;1055.7;No
+7323-HSQDM;Female;1;No;13;Fiber optic;No;No;Month-to-month;Credit card;90.7;1179.1;No
+2977-TZCJH;Female;0;Yes;1;fiber optic;Yes;No;M2M;Electronic check;78.0;78.0;Yes
+8016-VDQZS;Female;0;No;25;DSL;No;Yes;Month-to-month;Electronic check;51.8;1295.0;0
+4934-ZHJWV;Male;0;No;56;Fiber optic;No;No;Month-to-month;Electronic check;99.55;5574.8;Yes
+9494-VBGXH;Male;0;No;19;DSL;No;No;Month-to-month;Credit card;47.85;909.15;yes
+7788-GRHFB;Male;0;Yes;39;Fiber optic;Yes;No;Month-to-month;Mailed check;82.95;3235.05;No
+6059-SWCGP;Male;1;No;61;DSL;Yes;Yes;Two year;Bank transfer;66.0;4026.0;No
+2088-DNHDM;Male;0;Yes;43;DSL;Yes;No;Two year;Mailed check;67.75;2913.25;No
+3896-NBKKN;Female;0;No;72;Fiber optic;Yes;No;One year;Mailed check;89.35;6433.2;No
+4463-VFMCS;Female;0;No;11;DSL;No;Yes;Month-to-month;Credit card;65.4;719.4;No
+4178-LWFGL;Male;0;No;1;DSL;Yes;No;One year;Electronic check;54.8;54.8;No
+6776-ZLMQN;Male;0;No;2;Fiber optic;No;No;Month-to-month;Credit card;84.5;169.0;No
+8193-XKVXG;M;0;Yes;9;DSL;No;Yes;Month-to-month;Mailed check;52.15;469.35;No
+1825-KBTXR;Male;0;No;61;DSL;Yes;Yes;Two year;Credit card;56.45;3443.45;No
+9140-LGHSJ;Male;0;Yes;72;Fiber optic;No;No;Two year;Credit card;97.85;7045.2;No
+2563-MTRMN;Female;0;No;2;Fiber optic;No;Yes;Month-to-month;Mailed check;73.95;147.9;No
+5535-XTWFC;female;1;Yes;56;Fiber optic;No;Yes;Two year;Electronic check;98.3;5504.8;No
+9734-QHRZN;Female;0;Yes;23;Fiber optic;No;No;Month-to-month;Electronic check;85.1;1957.3;No
+8295-TZTSV;Female;0;No;68;DSL;Yes;Yes;Two year;Mailed check;69.15;4702.2;No
+5373-MQBLG;Female;0;Yes;47;DSL;No;Yes;2 year;Electronic check;63.55;2986.85;No
+3862-DSZXD;Female;1;No;72;DSL;Yes;Yes;Two year;Bank transfer;69.7;5018.4;No
+3492-XPBPF;Female;1;No;64;Fiber optic;No;Yes;One year;Bank transfer;91.7;5868.8;No
+3229-JDLGN;Male;1;No;17;Fiber optic;No;No;Month-to-month;Electronic check;81.35;1382.95;Yes
+3039-CHBJL;Female;0;Yes;19;DSL;No;No;One year;Electronic check;58.9;1119.1;No
+6910-RMVPL;Female;0;Yes;56;DSL;No;Yes;One year;Mailed check;53.75;3010.0;No
+7571-HTLMN;Male;0;Yes;1;Fiber optic;No;No;Month-to-month;Credit card;96.35;96.35;Yes
+5039-JKJLQ;Female;0;No;72;No;;;1 year;Credit card;20.4;1468.8;No
+9098-PFQCK;Female;0;Yes;54;DSL;Yes;No;One year;Credit card;66.1;3569.4;No
+9113-TWXNS;Male;0;No;45;DSL;Yes;No;One year;Bank transfer;54.8;2466.0;no
+7410-CSTTS;Female;0;No;7;Fiber optic;Yes;No;Month-to-month;Credit card;96.55;675.85;Yes
+1656-GWLQH;Male;0;Yes;72;DSL;Yes;Yes;Two year;Credit card;66.2;4766.4;No
+2215-QCXKB;Female;0;No;21;Fiber optic;No;No;Month-to-month;Mailed check;74.0;1554.0;No
+3842-SQPJR;Male;0;Yes;12;DSL;No;Yes;Month-to-month;Electronic check;52.05;624.6;Yes
+6339-TXKKD;Male;0;No;8;Fiber optic;No;No;Month-to-month;Electronic check;84.05;672.4;Yes
+2197-SWRHN;Female;0;No;4;DSL;No;No;Month-to-month;Bank transfer;43.95;175.8;Yes
+8827-DTJQG;Male;0;Yes;11;Fiber optic;No;No;month-to-month;Electronic check;84.2;926.2;Yes
+8455-RVBFT;male;0;Yes;21;Fiber optic;Yes;No;Month-to-month;Bank transfer;94.7;1988.7;No
+5574-QGXKV;Male;0;Yes;6;Fiber optic;No;No;Month-to-month;Electronic check;97.9;587.4;Yes
+5143-FZBLK;Female;0;No;3;DSL;No;No;Month-to-month;Electronic check;64.6;193.8;No
+3551-VFZVG;Female;0;No;16;No;;;Month-to-month;Bank transfer;20.35;325.6;No
+4148-JCCLV;Male;0;Yes;39;dsl;No;No;Month-to-month;Bank transfer;49.45;1928.55;No
+5678-HBLTX;Male;0;Yes;72;DSL;No;No;Month-to-month;Mailed check;64.45;4640.4;Yes
+3690-KRPDX;Male;0;No;6;Fiber optic;No;Yes;Month-to-month;Electronic check;77.5;465.0;Yes
+4833-QDQHZ;Female;0;No;71;DSL;Yes;No;two year;Bank transfer;51.1;3628.1;No
+4975-RLXJN;Female;0;Yes;8;dsl;No;Yes;Month-to-month;Electronic check;46.0;368.0;No
+2294-BLGMN;Male;0;Yes;65;No;;;Two year;Credit card;20.6;1339.0;No
+2292-PCGVQ;Female;0;No;22;Fiber optic;No;No;Two year;Bank transfer;85.85;1888.7;Yes
+2417-RBJQS;Male;0;Yes;30;Fiber optic;No;Yes;Month-to-month;Electronic check;97.7;2931.0;Yes
+9192-DQZHR;Male;0;Yes;4;DSL;No;No;Month-to-month;Mailed check;47.7;190.8;Yes
+8315-GZHSD;Male;1;Yes;63;DSL;Yes;No;One year;Bank transfer;55.3;3483.9;Yes
+6665-FRHBC;Female;1;No;72;DSL;Yes;Yes;Two year;Mailed check;65.7;4730.4;Yes
+8714-KHJMK;Female;0;Yes;21;DSL;No;No;Monthly;Mailed check;52.0;1092.0;No
+2441-PWSHV;Male;0;Yes;20;DSL;Yes;Yes;Month-to-month;Mailed check;47.1;942.0;no
+7925-SXLQP;Female;0;Yes;52;DSL;Yes;Yes;Two year;Bank transfer;59.25;3081.0;No
+9703-RMXFV;Female;1;Yes;50;No;;;One year;Credit card;20.85;1042.5;No
+7741-NVMQH;Male;0;Yes;34;DSL;No;No;One year;Credit card;54.55;1854.7;No
+9759-LDWWP;Female;0;No;62;Fiber optic;No;Yes;Two year;Bank transfer;84.45;5235.9;Yes
+6079-MDFPM;Male;0;Yes;6;Fiber optic;No;No;Month-to-month;Mailed check;99.65;597.9;Yes
+9093-PKFTQ;Male;0;Yes;18;DSL;Yes;No;Month-to-month;Mailed check;44.65;803.7;Yes
+8545-HTBNC;Female;0;Yes;11;Fiber optic;No;Yes;Month-to-month;Electronic check;79.8;877.8;No
+3269-XLJRB;Male;0;Yes;0;DSL;No;No;Month-to-month;Credit card;42.35;0.0;No
+3377-PHSTD;Male;0;Yes;56;DSL;No;No;One year;Mailed check;64.55;3614.8;No
+6617-GCLWB;Female;0;Yes;46;Fiber optic;No;Yes;One year;Electronic check;90.15;4146.9;No
+5872-SBJNR;Female;0;Yes;2;DSL;No;No;Month-to-month;Credit card;44.05;88.1;No
+8638-VRBSH;Male;0;No;25;Fiber optic;No;Yes;Month-to-month;Mailed check;88.0;2200.0;Yes
+8223-GBVXL;Male;0;No;49;No;;;One year;Mailed check;19.75;967.75;No
+6250-CXGJR;M;1;No;7;Fiber optic;Yes;No;Month-to-month;Electronic check;79.95;559.65;Yes
+9288-SKJKF;Female;0;Yes;41;DSL;Yes;No;One year;Bank transfer;50.2;2058.2;0
+9025-GCHFV;Male;0;Yes;36;No;;;One year;Bank transfer;20.25;729.0;No
+5990-RZDFL;Male;0;No;41;DSL;No;No;One year;Credit card;52.0;2132.0;No
+3553-ZHDLB;Male;0;No;18;Fiber optic;No;No;Month-to-month;Electronic check;92.0;1656.0;Yes
+4354-SCBCS;F;1;No;8;No;;;Month-to-month;Electronic check;20.5;164.0;Yes
+9688-NRTWD;Female;0;Yes;42;No;;;One year;Bank transfer;19.55;821.1;No
+8002-TJQZB;F;0;Yes;2;Fiber optic;No;No;Month-to-month;Mailed check;96.45;192.9;No
+3662-HTWBV;Male;0;No;45;DSL;No;Yes;One year;Bank transfer;64.55;2904.75;No
+5491-NPDPZ;Female;0;Yes;70;Fiber optic;No;No;Month-to-month;Mailed check;87.35;6114.5;Yes
+8322-JGGLN;Female;1;No;40;DSL;Yes;Yes;Two year;Mailed check;68.85;2754.0;No
+8561-VBLSB;Male;0;Yes;72;DSL;Yes;Yes;2 year;Bank transfer;51.75;3726.0;No
+1272-THDGT;Male;0;No;17;No;;;Month-to-month;Electronic check;19.0;323.0;Yes
+4138-PGPVW;Male;0;No;45;DSL;No;Yes;One year;Electronic check;57.45;2585.25;No
+7941-PNSQM;Female;0;No;50;No;;;Two year;Bank transfer;20.3;1015.0;No
+7553-PGSKH;Male;0;No;50;DSL;Yes;No;Two year;Credit card;50.7;2535.0;No
+7352-PLCJR;Male;0;No;20;Fiber optic;No;No;Month-to-month;Electronic check;83.35;1667.0;No
+8546-STLCR;Female;0;No;13;Fiber optic;No;No;Month-to-month;Bank transfer;80.7;1049.1;Yes
+3046-QCMGZ;Female;0;No;5;No;;;Month-to-month;Credit card;19.35;96.75;Yes
+6579-DJTDF;M;0;No;0;DSL;No;Yes;Month-to-month;Credit card;52.25;0.0;No
+4974-LKMKB;Female;0;Yes;39;Fiber optic;No;Yes;Month-to-month;Mailed check;85.4;3330.6;No
+2232-ZWPGM;Male;1;Yes;26;Fiber optic;No;Yes;one year;Bank transfer;90.45;2351.7;Yes
+5195-HKKTQ;Male;0;No;13;Fiber optic;No;No;Month-to-month;Mailed check;92.15;1197.95;Yes
+4456-DLNRC;Male;0;No;10;DSL;Yes;No;Month-to-month;Credit card;67.0;670.0;No
+9707-BMPQK;Male;0;Yes;72;DSL;No;Yes;Two year;Credit card;48.65;3502.8;No
+2223-FFLCX;Male;1;Yes;12;DSL;No;No;Month-to-month;Electronic check;49.1;589.2;1
+9732-LPTCS;Female;0;No;14;Fiber optic;No;Yes;Month-to-month;Electronic check;88.0;1232.0;No
+1266-FZRTC;M;0;No;19;Fiber optic;No;No;One year;Electronic check;96.8;1839.2;Yes
+3889-PVTDC;Male;1;Yes;18;Fiber optic;No;Yes;Month-to-month;Mailed check;92.25;1660.5;Yes
+9691-FFMVP;Male;0;Yes;19;DSL;No;No;Month-to-month;Credit card;62.15;1180.85;No
+3794-HKNPG;Female;0;No;23;DSL;No;No;One year;Credit card;44.1;1014.3;No
+2579-WMVZB;Male;0;Yes;41;DSL;Yes;Yes;Two year;Bank transfer;66.6;2730.6;No
+3810-PGNKB;Female;0;No;50;Fiber optic;No;Yes;Month-to-month;Bank transfer;82.3;4115.0;No
+8928-CMBPV;Male;0;Yes;55;DSL;No;No;Two year;Mailed check;45.7;2513.5;No
+8529-DVQNF;Male;0;No;14;No;;;Month-to-month;Electronic check;20.25;283.5;no
+6769-HLMWS;Male;0;No;7;DSL;No;Yes;Month-to-month;Mailed check;44.1;308.7;No
+1865-QDGBL;Male;0;Yes;43;No;;;Two year;Credit card;20.65;887.95;No
+4819-TDJRH;Male;1;No;9;Fiber optic;No;No;Month-to-month;Mailed check;100.5;904.5;No
+3718-PWFKP;Female;0;No;50;DSL;Yes;No;One year;Electronic check;62.45;3122.5;No
+3582-NHRBW;Female;0;No;20;No;;;Month-to-month;Electronic check;19.4;388.0;No
+5648-XSXJK;Male;0;Yes;26;DSL;No;No;M2M;Electronic check;62.0;1612.0;Yes
+1939-LJGVV;Male;0;Yes;68;DSL;No;Yes;Two year;Credit card;60.9;4141.2;No
+5893-PRSNF;Female;0;Yes;12;Fiber optic;No;No;Month-to-month;Electronic check;93.15;1117.8;Yes
+3253-ZGHGJ;F;0;No;2;DSL;No;No;Month-to-month;Electronic check;66.0;132.0;Yes
+1583-PLJTB;Male;0;No;29;Fiber optic;Yes;No;Month-to-month;Electronic check;91.25;2646.25;Yes
+8941-BGSSN;Male;0;No;36;DSL;Yes;No;Month-to-month;Electronic check;47.05;1693.8;No
+7515-CRZLP;Male;0;Yes;35;DSL;Yes;Yes;Two year;Electronic check;63.15;2210.25;No
+6127-TLXJW;Female;0;Yes;60;No;;;Two year;Credit card;19.65;1179.0;No
+5084-HVXSK;Male;0;Yes;41;Fiber optic;No;Yes;One year;Credit card;78.25;3208.25;No
+8371-FGWNQ;Female;1;Yes;23;Fiber optic;No;Yes;One year;Credit card;90.05;2071.15;No
+4679-SMHBP;Female;0;No;49;DSL;No;Yes;One year;Mailed check;47.15;2310.35;No
+3363-FCMPP;Male;0;No;4;Fiber optic;No;No;Month-to-month;Mailed check;97.8;391.2;Yes
+6320-JPRFT;Male;0;Yes;57;Fiber optic;No;No;Two year;Bank transfer;100.0;5700.0;No
+7780-JNSTM;Female;0;No;31;Fiber optic;No;No;Month-to-month;Mailed check;100.25;3107.75;Yes
+6949-FWLNG;Female;0;Yes;1;Fiber optic;No;No;M2M;Mailed check;77.35;77.35;Yes
+9327-LGBFZ;Female;0;No;23;DSL;No;No;Month-to-month;Electronic check;52.7;1212.1;No
+8313-HSFGN;Female;0;No;67;Fiber optic;No;Yes;Two year;Bank transfer;95.35;6388.45;No
+8497-MKTXT;Male;0;No;22;Fiber optic;No;No;Month-to-month;Bank transfer;71.8;1579.6;Yes
+9935-HXJFS;Male;0;Yes;25;DSL;No;Yes;Two year;Credit card;53.6;1340.0;No
+5507-JDLFV;Male;0;No;52;Fiber optic;Yes;No;Two year;Electronic check;90.25;4693.0;No
+2857-DMKLD;Male;0;No;4;DSL;No;No;Month-to-month;Mailed check;64.3;257.2;No
+1410-QVVFT;Male;0;No;3;Fiber optic;No;No;Month-to-month;Electronic check;74.45;223.35;Yes
+1744-SVGNM;Male;0;Yes;49;No;;;One year;Credit card;19.6;960.4;No
+6983-SQTPH;Female;0;Yes;72;No;;;Two year;Credit card;19.35;1393.2;No
+8275-GTVTN;Female;0;Yes;60;No;;;Two year;Mailed check;20.4;1224.0;No
+5838-JZVQQ;Male;0;Yes;39;No;;;Month-to-month;Mailed check;20.35;793.65;No
+7594-ZCBDR;Male;0;Yes;14;DSL;No;No;Month-to-month;Bank transfer;64.4;901.6;No
+7252-GJWTJ;Male;0;No;6;Fiber optic;Yes;No;M2M;Electronic check;90.1;540.6;No
+3380-KZCTP;Female;0;No;33;Fiber optic;No;No;Two year;Electronic check;73.6;2428.8;No
+9089-NZXKZ;Male;0;No;13;Fiber optic;Yes;No;Month-to-month;Mailed check;96.1;1249.3;no
+2635-JSLBN;Male;0;No;47;Fiber optic;Yes;No;Month-to-month;Electronic check;93.1;4375.7;No
+4781-KFWPT;Male;0;No;50;DSL;No;No;Two year;Credit card;62.95;3147.5;No
+1158-SSBXG;Female;0;No;60;No;;;1 year;Mailed check;20.8;1248.0;no
+8379-HFCCC;Female;0;No;40;No;;;Two year;Credit card;19.75;790.0;No
+6555-SBSRQ;Male;0;Yes;4;No;;;Month-to-month;Mailed check;20.7;82.8;No
+3739-FHPDK;Male;0;No;3;Fiber optic;No;Yes;Month-to-month;Electronic check;102.9;308.7;Yes
+4964-RGMZD;Female;0;Yes;60;No;;;Two year;Electronic check;20.4;1224.0;No
+2406-NDRWR;male;0;No;51;DSL;Yes;No;One year;Mailed check;67.4;3437.4;No
+3538-NRLJS;Female;0;No;29;DSL;No;No;Month-to-month;Mailed check;54.85;1590.65;No
+8976-GNSCK;Female;0;No;59;DSL;Yes;Yes;One year;Bank transfer;53.8;3174.2;No
+2983-LNJBX;Female;0;No;17;Fiber optic;No;No;M2M;Electronic check;83.3;1416.1;No
+4668-MXFNP;Male;0;Yes;48;Fiber optic;No;Yes;Two year;Bank transfer;81.85;3928.8;No
+7927-LTGQP;Male;0;No;72;dsl;Yes;No;Month-to-month;Mailed check;61.15;4402.8;No
+4557-LGXFC;Female;0;Yes;19;Fiber optic;No;No;Month-to-month;Mailed check;87.75;1667.25;No
+7208-HBZMC;Male;0;No;72;DSL;Yes;No;1 year;Credit card;47.95;3452.4;No
+2570-BCMSX;Male;1;Yes;19;No;;;Month-to-month;Electronic check;19.75;375.25;No
+6080-NBTVD;Male;0;No;13;No;;;One year;Bank transfer;20.25;263.25;0
+9216-VDWZT;male;0;Yes;59;DSL;No;No;Two year;Bank transfer;63.9;3770.1;No
+6031-MXMFC;Male;1;No;19;DSL;No;No;Month-to-month;Mailed check;47.55;903.45;no
+9728-WLNGZ;Male;1;No;72;Fiber optic;No;No;Monthly;Credit card;92.6;6667.2;Yes
+5289-LGDWF;Female;0;Yes;21;Fiber optic;No;No;Month-to-month;Electronic check;88.35;1855.35;No
+8731-NXJQS;Male;0;Yes;55;No;;;One year;Credit card;20.4;1122.0;No
+8732-ZGQWL;Female;0;No;12;Fiber Optic;No;No;Month-to-month;Credit card;97.05;1164.6;1
+3056-KDFKJ;Female;1;Yes;30;No;;;One year;Credit card;19.15;574.5;No
+1983-TXKRP;Female;0;No;72;DSL;No;Yes;Two year;Credit card;47.0;3384.0;No
+3704-ZRVBZ;Female;0;No;12;DSL;No;No;Month-to-month;Bank transfer;57.05;684.6;No
+1815-SQVJT;Male;0;No;14;DSL;Yes;No;Month-to-month;Electronic check;44.95;629.3;No
+1373-HWMNB;Female;0;No;46;DSL;Yes;No;One year;Mailed check;54.15;2490.9;No
+6300-BVMXS;Male;0;Yes;34;No;;;two year;Mailed check;19.45;661.3;0
+8156-JKHNH;Female;0;Yes;62;No;;;Two year;Electronic check;20.85;1292.7;No
+3946-VHFBQ;Male;1;No;12;DSL;No;Yes;Monthly;Electronic check;62.95;755.4;Yes
+4092-WNWWX;Female;0;Yes;3;DSL;No;No;Month-to-month;Electronic check;60.9;182.7;Yes
+2608-ZFJTW;Male;0;No;1;Fiber optic;Yes;No;Month-to-month;Bank transfer;98.1;98.1;Yes
+6594-MLQMS;Male;0;No;5;No;;;Month-to-month;Credit card;19.85;99.25;No
+8269-XFPFZ;Female;1;Yes;19;No;;;one year;Credit card;20.2;383.8;No
+3895-HFPVF;Female;0;Yes;33;Fiber optic;No;No;One year;Credit card;81.85;2701.05;No
+2226-PJKFM;Male;0;Yes;64;DSL;Yes;Yes;Two year;Bank transfer;62.15;3977.6;No
+5617-VJQLV;Female;0;Yes;18;Fiber optic;No;No;Month-to-month;Credit card;97.05;1746.9;No
+7948-QQSNM;Female;0;No;17;Fiber optic;Yes;No;Month-to-month;Electronic check;83.2;1414.4;No
+5693-XZLTM;Male;0;No;9;Fiber optic;No;No;Month-to-month;Electronic check;86.55;778.95;Yes
+5686-WRTMD;Male;0;Yes;47;DSL;No;Yes;Two year;Electronic check;62.95;2958.65;No
+7666-XXPVB;Female;0;No;46;DSL;Yes;Yes;Two year;Credit card;56.6;2603.6;No
+7204-XJKZD;Male;0;Yes;18;Fiber optic;Yes;No;Month-to-month;Mailed check;82.75;1489.5;No
+3450-FMSKG;Male;0;Yes;50;Fiber optic;No;Yes;Two year;Credit card;87.45;4372.5;No
+6787-PMJZW;Female;0;No;72;No;;;two year;Bank transfer;20.85;1501.2;No
+7959-VHHPB;Male;0;Yes;12;DSL;No;No;Month-to-month;Electronic check;45.2;542.4;Yes
+1087-JCZZQ;Female;0;Yes;60;DSL;Yes;Yes;Month-to-month;Mailed check;66.25;3975.0;Yes
+4849-XVBHJ;Male;0;No;13;DSL;No;Yes;Month-to-month;Electronic check;66.15;859.95;No
+9105-MHDXN;Male;0;Yes;1;DSL;No;No;Month-to-month;Electronic check;44.0;44.0;1
+1200-VQHFC;Female;0;No;1;Fiber optic;No;No;Month-to-month;Credit card;97.1;97.1;Yes
+7366-GCJHJ;Male;0;No;62;No;;;One year;Mailed check;19.4;1202.8;No
+5289-NMTBF;Male;0;Yes;15;No;;;Month-to-month;Bank transfer;20.0;300.0;No
+8484-GNKNB;Female;1;No;22;No;;;Month-to-month;Electronic check;20.95;460.9;No
+4421-GQLVC;Female;0;No;72;No;;;Month-to-month;Electronic check;19.2;1382.4;No
+4602-CZVQK;Female;0;No;46;Fiber optic;No;No;Month-to-month;Credit card;98.5;4531.0;1
+8239-JLXMH;Male;0;Yes;5;Fiber optic;No;No;Month-to-month;Electronic check;73.2;366.0;Yes
+3872-LHFFP;Female;0;Yes;4;No;;;Month-to-month;Electronic check;20.3;81.2;No
+3499-HCKZF;Male;0;Yes;10;Fiber optic;No;No;Month-to-month;Bank transfer;87.95;879.5;Yes
+8119-SSCSH;Female;0;No;5;Fiber optic;Yes;No;Month-to-month;Electronic check;98.7;493.5;Yes
+4851-LLCXG;Female;0;No;16;Fiber optic;No;No;Month-to-month;Mailed check;83.45;1335.2;No
+3145-VSWNZ;Female;0;Yes;42;No;;;Two year;Credit card;20.65;867.3;No
+4574-HKVDS;Female;1;No;70;DSL;Yes;Yes;One year;Bank transfer;62.2;4354.0;No
+8790-PGGRL;Male;0;No;10;Fiber Optic;No;No;Month-to-month;Electronic check;90.7;907.0;Yes
+2661-TDFQL;Female;0;No;69;DSL;No;Yes;One year;Bank transfer;49.65;3425.85;no
+4640-CXHMH;Male;0;Yes;65;Fiber optic;No;Yes;One year;Credit card;98.8;6422.0;No
+3171-QSMKT;male;0;Yes;30;Fiber optic;No;No;Month-to-month;Credit card;92.45;2773.5;no
+8480-GJWSF;Female;0;Yes;59;No;;;2 year;Credit card;19.7;1162.3;No
+3455-RSWRS;Female;0;Yes;40;No;;;Month-to-month;Credit card;19.9;796.0;Yes
+6228-GZMTB;Female;0;No;7;DSL;No;Yes;Month-to-month;Credit card;44.75;313.25;No
+3087-KMHWP;Female;0;No;72;No;;;Two year;Mailed check;19.25;1386.0;No
+5731-HNGXJ;Male;0;Yes;60;Fiber optic;Yes;No;Month-to-month;Electronic check;74.2;4452.0;Yes
+4336-FRGPG;Female;0;Yes;2;Fiber optic;No;No;Month-to-month;Mailed check;81.8;163.6;no
+7647-GQMBB;Male;0;Yes;25;No;;;month-to-month;Mailed check;20.75;518.75;No
+3194-RSDHX;Female;0;No;8;Fiber Optic;Yes;No;Month-to-month;Credit card;95.8;766.4;No
+9590-KDHZW;Female;0;No;42;No;;;Two year;Mailed check;19.5;819.0;No
+9262-SQVSK;Male;1;Yes;4;Fiber optic;No;Yes;Month-to-month;Electronic check;89.9;359.6;Yes
+3697-QKPST;Male;0;Yes;6;No;;;Month-to-month;Electronic check;20.1;120.6;No
+1185-LGTQJ;M;0;No;23;Fiber optic;No;No;Month-to-month;Bank transfer;72.05;1657.15;yes
+3774-SZPCH;Female;1;No;48;Fiber optic;No;Yes;One year;Bank transfer;-88.6;4252.8;No
+6933-GFCZM;Female;1;No;31;DSL;Yes;Yes;One year;Mailed check;61.9;1918.9;No
+1407-KNQPG;Male;0;No;43;Fiber optic;Yes;Yes;Two year;Mailed check;10120;4351.6;No
+9115-LQRXD;Male;0;Yes;31;No;;;One year;Bank transfer;19.3;598.3;no
+7005-BMWWL;Male;0;Yes;33;DSL;Yes;No;Month-to-month;Electronic check;51.85;1711.05;No
+1442-ZSDHL;Female;0;Yes;72;No;;;One year;Bank transfer;20.4;1468.8;No
+7287-VGZCH;Female;0;No;8;Fiber optic;No;No;Month-to-month;Electronic check;98.45;787.6;No
+6159-SNCCM;M;0;Yes;58;DSL;Yes;Yes;Two year;Bank transfer;67.7;3926.6;No
+2113-ZJMKX;Male;0;No;68;No;;;Two year;Bank transfer;19.3;1312.4;No
+8025-FQVZD;Female;0;No;40;DSL;No;No;Month-to-month;Bank transfer;51.2;2048.0;No
+1410-QJLCS;Female;0;Yes;1;Fiber optic;Yes;No;Month-to-month;Credit card;74.0;74.0;Yes
+3608-BXRNN;Female;0;No;31;No;;;One year;Mailed check;19.1;592.1;No
+9278-QRQQX;Male;0;No;38;No;;;One year;Credit card;19.95;758.1;No
+9990-RNJML;Female;1;No;45;No;;;Two year;Credit card;19.75;888.75;0
+6415-QDNHK;Male;0;Yes;70;Fiber optic;Yes;No;Two year;Bank transfer;74.65;5225.5;No
+3432-KVZNH;Female;0;Yes;72;DSL;Yes;No;Two year;Mailed check;64.9;4672.8;No
+4774-FSKHG;Male;1;No;12;Fiber optic;No;No;Month-to-month;Credit card;84.1;1009.2;Yes
+8991-LLHPR;Female;0;No;42;No;;;Two year;Credit card;19.35;812.7;no
+5123-HBMQW;Female;0;Yes;26;DSL;No;No;Monthly;Credit card;63.4;1648.4;No
+4740-VFFRG;Male;0;Yes;3;Fiber optic;No;Yes;Month-to-month;Bank transfer;97.85;293.55;No
+2762-ZCTQW;Male;0;Yes;72;DSL;Yes;Yes;Two year;Bank transfer;67.75;4878.0;No
+5383-WCRLS;Female;0;No;43;Fiber optic;No;No;1 year;Bank transfer;79.05;3399.15;No
+2372-HZFBT;Female;1;Yes;36;DSL;Yes;No;1 year;Credit card;46.65;1679.4;No
+7148-ZVDCK;Male;0;No;15;DSL;No;Yes;One year;Bank transfer;47.05;705.75;No
+9989-SDKCZ;Female;0;No;72;No;;;Two year;Credit card;20.4;1468.8;No
+5241-SGFPZ;Male;0;Yes;33;DSL;No;No;One year;Bank transfer;59.7;1970.1;No
+6725-VWDJV;Female;0;No;14;Fiber optic;No;No;M2M;Bank transfer;72.5;1015.0;Yes
+4279-DSTBZ;male;0;Yes;4;Fiber optic;No;No;Month-to-month;Electronic check;85.45;341.8;Yes
+8587-RRFVB;Female;1;No;40;Fiber optic;No;Yes;Month-to-month;Electronic check;92.7;3708.0;No
+8633-ZVTBM;Female;1;Yes;22;Fiber optic;Yes;Yes;Monthly;Electronic check;89.9;1977.8;Yes
+8963-MBDQZ;Female;0;Yes;65;No;;;Two year;Mailed check;19.15;1244.75;No
+7097-QPBKF;Female;0;Yes;22;No;;;Month-to-month;Mailed check;20.4;448.8;No
+5174-VSDHJ;Female;0;Yes;72;Fiber optic;No;No;Month-to-month;Electronic check;82.55;5943.6;No
+3274-MSDWJ;Male;0;Yes;7;DSL;No;No;Month-to-month;Electronic check;57.05;399.35;no
+5063-ZKJLX;Male;0;Yes;45;Fiber optic;No;Yes;One year;Mailed check;80.9;3640.5;No
+3517-NXDQF;Female;1;No;3;DSL;No;Yes;Month-to-month;Credit card;58.7;176.1;No
+9040-CWXVN;Male;0;Yes;6;DSL;Yes;Yes;Month-to-month;Mailed check;63.25;379.5;No
+4916-FRWQN;Male;1;No;32;DSL;No;Yes;One year;Credit card;50.15;1604.8;No
+3002-TVRRX;Female;0;No;5;Fiber optic;No;Yes;Month-to-month;Electronic check;94.4;472.0;0
+1133-NZGXR;Female;0;Yes;2;No;;;Month-to-month;Electronic check;20.4;40.8;No
+2026-QZCNN;Male;0;No;47;DSL;No;Yes;Two year;Credit card;63.25;2972.75;No
+3618-QFQMX;Female;1;No;32;Fiber optic;No;Yes;One year;Electronic check;89.95;2878.4;0
+6209-BQQVG;Male;0;Yes;66;Fiber optic;Yes;No;Month-to-month;Electronic check;85.4;5636.4;Yes
+9524-RJRFJ;Female;0;No;5;Fiber optic;No;No;Month-to-month;Electronic check;88.2;441.0;Yes
+4718-VDVMF;Male;0;No;0;Fiber Optic;No;No;Month-to-month;Mailed check;98.7;0.0;no
+1744-HFJFB;Male;0;No;9;DSL;No;Yes;Month-to-month;Bank transfer;67.3;605.7;No
+3355-SXQQT;Female;1;No;36;No;;;One year;Credit card;20.6;741.6;No
+8665-HGPRC;Female;0;No;44;Fiber optic;No;No;Month-to-month;Credit card;86.1;3788.4;Yes
+1094-PWQPV;Male;0;No;23;Fiber optic;No;No;Month-to-month;Bank transfer;83.4;1918.2;Yes
+8342-CGFPC;Male;0;Yes;5;No;;;month-to-month;Electronic check;20.25;101.25;No
+5225-TLXKH;Male;0;Yes;49;Fiber optic;Yes;No;Two year;Bank transfer;75.3;3689.7;No
+3976-JPPBW;Male;0;No;34;Fiber optic;Yes;No;Month-to-month;Mailed check;80.6;2740.4;Yes
+7952-VSFFG;Female;0;Yes;72;DSL;Yes;Yes;Two year;Electronic check;51.2;3686.4;No
+6634-DRDMG;Female;0;No;72;Fiber optic;Yes;No;Two year;Mailed check;75.95;5468.4;Yes
+3027-XJXBC;Male;0;No;33;No;;;Two year;Credit card;19.15;631.95;No
+6920-GTLNN;Male;0;No;56;Fiber optic;Yes;No;Two year;Credit card;99.4;5566.4;No
+7169-ZDBKN;Male;0;Yes;63;DSL;Yes;Yes;month-to-month;Mailed check;47.75;3008.25;No
+2905-RFCDW;Female;0;No;17;Fiber optic;No;No;Month-to-month;Electronic check;89.2;1516.4;No
+4868-TRQRT;Female;0;No;9;Fiber optic;No;No;Month-to-month;Electronic check;93.45;841.05;No
+8208-DPLGZ;Male;0;Yes;53;DSL;No;No;One year;Credit card;61.15;3240.95;No
+3098-TXCKS;Female;1;No;48;Fiber optic;No;No;One year;Credit card;98.2;4713.6;no
+7085-XXCZR;Male;0;No;38;DSL;Yes;No;Month-to-month;Mailed check;65.6;2492.8;No
+1911-VXPVF;Female;0;No;55;DSL;No;No;Two year;Credit card;48.8;2684.0;No
+9708-GDRQD;Female;0;Yes;57;Fiber optic;No;Yes;Two year;Credit card;92.2;5255.4;No
+9790-QWXWJ;Male;0;Yes;17;No;;;Month-to-month;Bank transfer;19.15;325.55;No
+8771-DZJQJ;Male;0;No;72;DSL;Yes;No;Two year;Electronic check;49.7;3578.4;No
+3367-THNLS;Male;0;No;24;DSL;No;Yes;Month-to-month;Credit card;48.75;1170.0;No
+6228-BNSGR;Female;1;No;57;No;;;Two year;Electronic check;19.75;1125.75;No
+7283-XZZQM;Male;0;No;16;Fiber optic;No;Yes;Month-to-month;Bank transfer;86.35;1381.6;No
+5771-TXVHK;Female;1;No;55;No;;;two year;Bank transfer;19.15;1053.25;no
+9645-PFMKB;Female;0;Yes;55;Fiber optic;Yes;No;One year;Credit card;95.0;5225.0;No
+8898-NRPHB;Male;0;No;47;No;;;month-to-month;Bank transfer;20.9;982.3;No
+1392-LBNCC;Male;0;Yes;24;No;;;One year;Bank transfer;20.4;489.6;No
+3524-GTFBN;Male;0;No;54;Fiber optic;Yes;Yes;One year;Electronic check;98.4;5313.6;No
+9496-LNBZR;Male;0;Yes;5;Fiber optic;Yes;Yes;Month-to-month;Electronic check;80.1;400.5;Yes
+3928-MBHXL;Female;1;Yes;17;Fiber optic;No;No;Month-to-month;Bank transfer;96.6;1642.2;Yes
+2670-WGDND;Male;0;Yes;69;Fiber optic;No;No;Two year;Electronic check;88.65;6116.85;Yes
+1785-JCSWD;Male;1;No;34;DSL;Yes;Yes;Month-to-month;Bank transfer;58.85;2000.9;No
+9930-HGSRK;Female;1;Yes;13;Fiber optic;Yes;No;Monthly;Electronic check;97.7;1270.1;yes
+5981-GMTQN;Male;0;No;27;No;;;Month-to-month;Electronic check;19.8;534.6;no
+3627-FPLMK;Male;0;Yes;40;Fiber optic;Yes;Yes;One year;Credit card;98.4;3936.0;No
+5868-SXWBT;Male;0;Yes;45;Fiber optic;No;No;Month-to-month;Bank transfer;75.75;3408.75;No
+4497-GFLXC;male;0;Yes;55;No;;;Two year;Mailed check;20.45;1124.75;No
+1834-KDMCP;Male;0;No;52;Fiber optic;No;Yes;One year;Mailed check;102.15;5311.8;No
+8368-TTCNN;Female;0;Yes;72;No;;;One year;Bank transfer;19.95;1436.4;No
+1476-VFVGS;Female;0;No;65;DSL;Yes;Yes;One year;Mailed check;62.3;4049.5;No
+3224-PLNZH;Male;1;No;9;Fiber optic;No;No;Month-to-month;Mailed check;82.15;739.35;Yes
+2310-DDRNS;Female;0;No;63;DSL;Yes;No;Two year;Electronic check;49.8;3137.4;No
+7690-HLLBN;Female;0;Yes;2;Fiber optic;No;Yes;One year;Electronic check;88.35;176.7;No
+2115-HPPSC;Female;0;No;48;DSL;No;No;one year;Bank transfer;47.95;2301.6;No
+1025-TQLTZ;Female;0;No;52;Fiber optic;No;No;Two year;Mailed check;100.3;5215.6;No
+6249-NLGRQ;Male;0;Yes;9;No;;;Month-to-month;Credit card;19.25;173.25;Yes
+3436-HJBRX;Male;0;No;31;DSL;No;No;Month-to-month;Electronic check;61.2;1897.2;No
+2631-HZRSS;Male;1;Yes;34;No;;;Month-to-month;Bank transfer;20.1;683.4;No
+7287-TLHNT;Female;0;No;14;DSL;No;No;Month-to-month;Mailed check;59.75;836.5;No
+3278-PLNFW;Female;0;No;9;Fiber optic;No;No;Month-to-month;Bank transfer;71.9;647.1;Yes
+5523-RWGFD;Female;0;Yes;19;Fiber Optic;No;No;Month-to-month;Electronic check;74.75;1420.25;No
+1276-HRNJP;Male;0;Yes;59;DSL;No;No;2 year;Credit card;51.85;3059.15;No
+7143-LDHRD;Female;0;No;13;No;;;Month-to-month;Bank transfer;19.05;247.65;Yes
+9239-SPGBX;Female;0;No;72;DSL;No;No;Month-to-month;Electronic check;54.4;3916.8;No
+7174-KKWQH;F;0;Yes;51;No;;;One year;Bank transfer;20.0;1020.0;No
+9872-RNTXT;Female;0;Yes;72;DSL;Yes;Yes;2 year;Bank transfer;53.7;3866.4;No
+6518-RVLFX;Female;0;No;31;No;;;Month-to-month;Electronic check;19.2;595.2;Yes
+5416-BLTHG;Male;0;No;2;No;;;Month-to-month;Bank transfer;20.3;40.6;No
+3313-TVMBP;Male;0;No;51;fiber optic;Yes;No;Two year;Bank transfer;99.75;5087.25;No
+5437-BCSSP;Female;1;Yes;72;DSL;No;No;Month-to-month;Mailed check;58.85;4237.2;Yes
+8170-RZFQJ;Male;0;Yes;8;No;;;Month-to-month;Electronic check;19.1;152.8;No
+1933-ZWLPX;female;1;No;39;Fiber optic;No;No;One year;Mailed check;90.75;3539.25;No
+8344-KBTNX;Male;0;No;64;Fiber optic;Yes;Yes;Two year;Electronic check;87.1;5574.4;No
+2513-LGTLK;Female;0;No;19;Fiber optic;Yes;No;Month-to-month;Credit card;81.4;1546.6;yes
+7534-VTGRJ;Male;0;Yes;13;Fiber optic;No;Yes;One year;Credit card;98.7;1283.1;No
+1485-WWCFH;Female;0;No;14;DSL;Yes;No;1 year;Mailed check;55.95;783.3;0
+2115-WHMNW;Female;0;No;67;DSL;Yes;No;Two year;Credit card;44.2;2961.4;No
+4602-PSKVF;Female;0;No;52;No;;;Two year;Mailed check;20.55;1068.6;No
+2563-TVBVF;Female;0;Yes;42;Fiber optic;Yes;No;Two year;Bank transfer;89.2;3746.4;No
+6277-RCWVS;Female;0;Yes;21;Fiber optic;No;No;One year;Bank transfer;78.45;1647.45;No
+2374-XNBWV;Male;0;No;43;Fiber optic;Yes;No;One year;Credit card;93.35;4014.05;No
+5362-FXZLL;Male;0;No;26;Fiber optic;Yes;No;One year;Electronic check;77.35;2011.1;No
+7234-WDKLC;Female;0;Yes;47;Fiber optic;No;No;Month-to-month;Electronic check;86.35;4058.45;No
+1641-GNXTC;Female;0;Yes;54;Fiber optic;No;Yes;Two year;Electronic check;78.25;4225.5;No
+6441-GGZJS;Female;0;Yes;53;DSL;No;No;Two year;Electronic check;47.75;2530.75;No
+7215-BDLKW;Male;0;No;43;Fiber optic;No;No;Month-to-month;Electronic check;97.9;4209.7;No
+4083-QVBKS;Male;0;Yes;28;DSL;Yes;No;Month-to-month;Electronic check;57.8;1618.4;No
+2385-WKGSJ;Male;0;No;23;Fiber optic;Yes;No;Month-to-month;Electronic check;80.55;1852.65;Yes
+7469-KSWBM;Male;1;Yes;72;Fiber optic;No;No;One year;Credit card;81.9;5896.8;No
+3384-LHHWZ;Male;1;No;44;DSL;No;Yes;One year;Credit card;57.15;2514.6;No
+3239-NJHCL;Female;0;Yes;46;No;;;One year;Electronic check;20.15;926.9;No
+6286-NRKQM;Male;0;Yes;65;DSL;Yes;Yes;Two year;Electronic check;50.55;3285.75;No
+5030-WWSVS;Female;0;No;5;DSL;No;No;Month-to-month;Bank transfer;45.2;226.0;1
+8846-WTWSP;Female;0;Yes;12;No;;;Month-to-month;Electronic check;20.75;249.0;Yes
+4837-WFMNP;Male;0;No;46;DSL;No;Yes;One year;Mailed check;55.6;2557.6;No
+5147-KXSXC;Male;0;Yes;46;DSL;Yes;Yes;One year;Electronic check;51.6;2373.6;No
+5932-VLBFQ;Female;0;Yes;51;DSL;Yes;No;One year;Electronic check;60.65;3093.15;No
+9370-CLPDW;Female;0;No;34;No;;;Month-to-month;Electronic check;20.7;703.8;no
+4707-BLTKW;Male;0;No;15;dsl;No;Yes;Month-to-month;Electronic check;58.05;870.75;No
+7846-PJXFH;Male;0;Yes;68;No;;;Two year;Bank transfer;20.5;1394.0;No
+6699-GZDKZ;Female;0;Yes;26;DSL;Yes;No;One year;Bank transfer;65.05;1691.3;No
+4316-HDDZF;Male;0;No;22;No;;;One year;Bank transfer;20.15;443.3;No
+5181-QRBJT;Male;0;Yes;14;No;;;Month-to-month;Electronic check;20.3;284.2;No
+9161-GQQDB;Male;0;Yes;52;Fiber optic;Yes;No;One year;Mailed check;73.5;3822.0;Yes
+3198-ZQCNL;M;0;No;50;Fiber optic;No;No;1 year;Electronic check;89.1;4455.0;No
+8484-RCDKM;Female;0;Yes;14;Fiber optic;Yes;Yes;Month-to-month;Electronic check;90.6;1268.4;Yes
+2656-WGLPN;Female;0;Yes;51;No;;;One year;Bank transfer;19.65;1002.15;No
+6592-XKBZS;Male;0;No;44;Fiber optic;No;No;One year;Bank transfer;76.45;3363.8;No
+4254-HZPMX;Female;0;Yes;46;Fiber optic;Yes;No;One year;Mailed check;94.85;4363.1;No
+6057-NVJRG;Female;0;Yes;51;DSL;Yes;Yes;Two year;Bank transfer;66.05;3368.55;No
+2114-WZLFW;Female;0;No;11;Fiber optic;No;No;Month-to-month;Mailed check;74.75;822.25;Yes
+8369-VSXGQ;Female;1;Yes;66;No;;;Two year;Bank transfer;19.55;1290.3;No
+3169-HVLBS;Male;0;Yes;6;Fiber optic;No;Yes;Month-to-month;Mailed check;75.0;450.0;Yes
+4480-BCVLR;Male;1;No;44;Fiber optic;No;No;Two year;Bank transfer;95.65;4208.6;no
+7691-MHTHS;Female;0;Yes;57;No;;;Two year;Mailed check;19.6;1117.2;No
+8279-PMJLP;Female;0;No;10;Fiber optic;No;Yes;month-to-month;Mailed check;86.4;864.0;Yes
+5775-XRCQG;Female;0;Yes;29;Fiber optic;No;No;Month-to-month;Electronic check;76.55;2219.95;No
+8506-LBWVG;Male;0;Yes;33;DSL;No;No;Month-to-month;Electronic check;50.65;1671.45;no
+9023-DMFGG;Female;0;No;3;Fiber optic;No;No;Month-to-month;Mailed check;95.55;286.65;No
+6365-DBWTM;Female;0;No;54;No;;;Two year;Electronic check;20.25;1093.5;No
+8482-WRVTB;Female;0;Yes;12;DSL;Yes;No;Month-to-month;Mailed check;58.0;696.0;No
+8857-DMNHS;Male;0;Yes;12;DSL;No;No;Month-to-month;Credit card;60.3;723.6;No
+9542-HNPCJ;Female;0;No;53;DSL;Yes;Yes;Two year;Credit card;65.45;3468.85;No
+2544-ZRDPH;Female;0;No;28;DSL;No;Yes;One year;Credit card;65.5;1834.0;No
+8130-LLWGW;Male;0;No;63;Fiber optic;No;Yes;Month-to-month;Mailed check;101.1;6369.3;No
+3926-LXHDH;Female;0;Yes;72;DSL;No;No;Month-to-month;Electronic check;46.35;3337.2;No
+8792-RZFCZ;Female;1;Yes;66;No;;;One year;Mailed check;19.9;1313.4;No
+6710-HWKPW;Female;0;No;55;DSL;No;No;One year;Bank transfer;53.5;2942.5;No
+9613-WHFMF;Male;0;No;3;DSL;Yes;Yes;Month-to-month;Bank transfer;65.1;195.3;No
+6515-KRRJV;M;0;Yes;72;Fiber optic;Yes;Yes;Two year;Mailed check;101.05;7275.6;No
+8012-WDDPK;Female;1;Yes;31;Fiber optic;Yes;Yes;Month-to-month;Electronic check;99.45;3082.95;No
+5676-SJHQS;female;0;No;33;Fiber optic;Yes;Yes;Two year;Credit card;83.75;2763.75;No
+1725-QPRZW;Female;0;No;65;DSL;Yes;Yes;Two year;Electronic check;67.75;4403.75;No
+8289-KRHSL;Female;0;No;13;Fiber optic;Yes;No;Month-to-month;Electronic check;79.5;1033.5;No
+9138-WBCMX;Male;0;Yes;26;Fiber optic;No;Yes;Month-to-month;Mailed check;101.3;2633.8;Yes
+9798-VFWWP;Male;0;Yes;18;Fiber optic;Yes;No;Month-to-month;Electronic check;101.9;1834.2;Yes
+5817-PLTRN;Female;0;No;15;DSL;No;No;Month-to-month;Bank transfer;52.85;792.75;No
+7535-FBBNR;Male;0;No;55;Fiber optic;Yes;Yes;Two year;Credit card;76.4;4202.0;No
+2051-GQTFW;Male;0;No;63;Fiber optic;No;Yes;Month-to-month;Electronic check;73.6;4636.8;No
+9312-VNXFK;F;0;Yes;3;Fiber optic;No;No;Month-to-month;Bank transfer;100.3;300.9;1
+1614-FRMMV;Male;0;No;40;No;;;2 year;Bank transfer;20.75;830.0;No
+9414-SJQHQ;Male;1;Yes;19;DSL;No;No;Month-to-month;Mailed check;46.15;876.85;yes
+8767-BDXRG;Female;0;Yes;72;Fiber optic;No;No;Month-to-month;Mailed check;89.1;6415.2;No
+3690-DMQVF;Female;0;No;40;No;;;One year;Bank transfer;20.55;822.0;No
+7060-DHHBS;Female;0;No;60;DSL;No;Yes;one year;Credit card;-46.7;2802.0;No
+8789-XTMHZ;Female;0;Yes;6;Fiber optic;No;No;Month-to-month;Electronic check;90.35;542.1;No
+7552-LKTLZ;Male;1;Yes;1;Fiber optic;No;No;Month-to-month;Mailed check;76.25;76.25;yes
+6669-TXZSW;Male;0;Yes;20;DSL;No;No;Month-to-month;Bank transfer;63.15;1263.0;Yes
+4298-ZXWNT;Female;0;No;22;No;;;Month-to-month;Credit card;20.85;458.7;No
+3736-SKPSX;Male;1;Yes;6;Fiber optic;No;Yes;month-to-month;Bank transfer;96.75;580.5;Yes
+1421-QMTVR;Male;0;Yes;70;DSL;Yes;Yes;Two year;Credit card;56.05;3923.5;No
+9285-SKMCC;M;0;No;8;dsl;No;Yes;One year;Bank transfer;65.05;520.4;No
+2080-VFFNR;Female;0;No;12;Fiber Optic;No;No;Month-to-month;Mailed check;81.6;979.2;Yes
+8184-SQQWQ;Female;0;No;2;DSL;No;Yes;Month-to-month;Electronic check;55.35;110.7;No
+3301-HZCMK;Male;0;Yes;9;DSL;No;Yes;Month-to-month;Bank transfer;49.25;443.25;No
+6869-MFRKL;Male;0;No;66;No;;;Two year;Electronic check;19.7;1300.2;0
+5011-DFKRQ;Female;0;Yes;10;Fiber optic;No;Yes;Month-to-month;Credit card;97.35;973.5;No
+7372-ZJKWQ;Male;0;No;1;No;;;Month-to-month;Electronic check;19.0;19.0;No
+2107-GLNFS;Female;0;No;22;Fiber optic;Yes;No;Two year;Electronic check;97.75;2150.5;No
+7133-RQWDG;Female;0;No;49;No;;;Two year;Bank transfer;20.95;1026.55;No
+3649-VVGJK;Male;0;No;2;Fiber optic;No;No;Month-to-month;Mailed check;98.3;196.6;Yes
+7300-XPZCT;Female;0;No;13;Fiber optic;No;No;month-to-month;Electronic check;100.3;1303.9;Yes
+3846-XBWPZ;Male;0;Yes;14;DSL;Yes;No;Month-to-month;Electronic check;54.2;758.8;No
+7012-SLMRD;Female;0;No;9;Fiber optic;No;No;Month-to-month;Credit card;95.95;863.55;Yes
+3113-HXBQQ;female;0;Yes;61;No;;;One year;Bank transfer;20.8;1268.8;no
+7665-TWNLW;Male;1;No;27;Fiber optic;No;No;Month-to-month;Electronic check;76.8;2073.6;No
+1648-RQDRD;Male;0;Yes;34;No;;;One year;Mailed check;20.45;695.3;No
+5799-XTWHG;Female;0;No;4;Fiber Optic;No;No;Month-to-month;Credit card;84.35;337.4;Yes
+9254-CFQXK;Female;1;Yes;23;Fiber optic;No;No;Month-to-month;Credit card;92.95;2137.85;Yes
+1937-XKSDK;Male;0;No;45;DSL;No;No;One year;Mailed check;48.85;2198.25;Yes
+8514-QPRPS;Male;0;Yes;52;DSL;No;Yes;Two year;Bank transfer;45.8;2381.6;No
+4619-RKPTN;M;0;No;72;DSL;No;No;Month-to-month;Bank transfer;50.25;3618.0;No
+3642-BLRCS;Male;0;Yes;7;DSL;No;Yes;Month-to-month;Credit card;48.95;342.65;No
+6200-ZPZGB;Male;0;Yes;54;DSL;Yes;Yes;two year;Bank transfer;58.0;3132.0;No
+6230-CPJRF;Female;0;Yes;57;No;;;Two year;Mailed check;19.35;1102.95;No
+5474-DPXZD;Male;0;Yes;3;Fiber optic;No;No;Monthly;Electronic check;94.25;282.75;Yes
+8619-SDWKZ;Male;0;No;11;No;;;month-to-month;Bank transfer;20.6;226.6;Yes
+3954-RHTHL;Male;0;Yes;1;Fiber optic;No;Yes;Month-to-month;Mailed check;77.35;77.35;No
+5018-TXRCS;Male;0;No;12;DSL;No;No;Month-to-month;Mailed check;58.75;705.0;Yes
+4161-GQNSL;Female;0;Yes;40;No;;;Two year;Mailed check;19.15;766.0;No
+6650-FBJMB;Male;0;No;47;Fiber optic;No;No;One year;Credit card;88.55;4161.85;No
+5907-XMGDD;M;0;Yes;26;DSL;No;No;One year;Mailed check;54.35;1413.1;No
+8911-NXRND;Male;0;Yes;15;DSL;No;No;Month-to-month;Electronic check;58.5;877.5;No
+3770-ZZMJH;Female;0;No;49;DSL;No;Yes;One year;Credit card;54.65;2677.85;yes
+6379-JTTPZ;Male;0;No;1;Fiber Optic;No;Yes;Month-to-month;Mailed check;96.95;96.95;no
+4545-WVPTD;Female;0;No;10;No;;;Month-to-month;Electronic check;20.2;202.0;No
+9809-DKLKT;Female;1;Yes;13;Fiber optic;No;No;Month-to-month;Mailed check;71.75;932.75;No
+1858-QKKDK;Female;0;Yes;31;DSL;No;No;Month-to-month;Electronic check;50.35;1560.85;No
+6002-GQWJB;Female;0;Yes;38;Fiber optic;Yes;Yes;One year;Bank transfer;76.1;2891.8;No
+1221-JKTZK;Female;0;No;41;DSL;No;No;Month-to-month;Mailed check;56.0;2296.0;Yes
+5540-CWGQS;Male;0;No;49;DSL;No;No;Month-to-month;Credit card;61.7;3023.3;Yes
+1765-DGLWL;Male;1;Yes;72;Fiber optic;No;No;Month-to-month;Electronic check;75.05;5403.6;No
+8838-SMWCX;female;1;No;49;DSL;No;No;Two year;Mailed check;48.5;2376.5;No
+6440-TVWTQ;Female;0;Yes;12;Fiber optic;Yes;No;Month-to-month;Mailed check;88.5;1062.0;yes
+8406-BGJDK;Female;0;Yes;39;DSL;No;Yes;Two year;Credit card;66.9;2609.1;No
+4291-NHPCD;Female;0;Yes;56;Fiber optic;Yes;Yes;One year;Credit card;92.3;5168.8;No
+1418-KRPGX;Male;0;Yes;57;Fiber optic;No;Yes;Two year;Bank transfer;100.0;5700.0;No
+8579-QHKMJ;Female;0;Yes;53;Fiber optic;Yes;No;Two year;Credit card;91.85;4868.05;No
+1412-MSRCZ;Female;0;Yes;72;DSL;Yes;Yes;One year;Credit card;53.9;3880.8;No
+1727-RMDQL;Male;1;No;72;Fiber optic;No;No;Month-to-month;Credit card;98.25;7074.0;Yes
+6507-PLQJN;Female;0;No;4;Fiber optic;No;Yes;Month-to-month;Mailed check;99.1;396.4;Yes
+8647-NCGTC;Male;0;No;40;DSL;No;No;One year;Credit card;54.1;2164.0;No
+6071-NCMJG;Female;1;No;17;No;;;Month-to-month;Electronic check;19.3;328.1;Yes
+5511-CMCMM;Male;0;Yes;33;Fiber optic;Yes;No;Month-to-month;Electronic check;93.95;3100.35;Yes
+3167-PBXMH;Female;0;Yes;46;DSL;Yes;No;Two year;Credit card;65.05;2992.3;No
+4161-MGSCP;M;0;Yes;37;Fiber optic;Yes;No;One year;Bank transfer;89.75;3320.75;Yes
+9794-MWSJB;Female;0;No;0;DSL;No;No;Month-to-month;Electronic check;60.4;0.0;No
+1701-TGBWT;M;0;Yes;1;DSL;No;No;Month-to-month;Electronic check;47.25;47.25;Yes
+5164-NMXRJ;Female;1;Yes;33;DSL;No;No;One year;Bank transfer;48.6;1603.8;Yes
+2955-DBKXF;Male;0;Yes;3;Fiber optic;Yes;Yes;month-to-month;Electronic check;76.5;229.5;No
+1412-SDPTB;female;1;No;17;DSL;No;No;Month-to-month;Credit card;55.85;949.45;No
+7190-MFDRD;Male;0;No;11;Fiber optic;No;Yes;Month-to-month;Electronic check;89.05;979.55;No
+5631-ZLZKL;Female;1;Yes;50;No;;;Month-to-month;Bank transfer;20.55;1027.5;No
+7253-BZLKN;Male;0;No;14;Fiber optic;No;Yes;Month-to-month;Mailed check;75.7;1059.8;Yes
+2549-FZBHZ;Male;0;No;14;Fiber Optic;No;Yes;Month-to-month;Electronic check;89.15;1248.1;No
+4267-JNNRP;Female;0;Yes;27;Fiber optic;No;No;Month-to-month;Mailed check;99.3;2681.1;No
+7568-LLDXJ;Female;0;No;53;DSL;Yes;No;Month-to-month;Electronic check;56.0;2968.0;No
+1725-FHZWN;Female;1;Yes;31;No;;;Month-to-month;Electronic check;20.75;643.25;No
+4465-ZRWTN;Female;0;No;57;No;;;month-to-month;Electronic check;20.2;1151.4;No
+4147-KFGJT;Female;0;Yes;10;Fiber optic;No;No;Month-to-month;Mailed check;96.15;961.5;No
+8684-BZHXV;Male;0;No;1;Fiber optic;No;No;One year;Electronic check;83.85;83.85;No
+5561-QVMXK;Female;0;No;31;Fiber Optic;No;Yes;Month-to-month;Bank transfer;91.05;2822.55;Yes
+4612-SQHVH;Male;1;No;7;No;;;Month-to-month;Electronic check;20.0;140.0;No
+9453-BMZRM;Male;0;Yes;39;Fiber optic;No;No;Month-to-month;Mailed check;88.95;3469.05;Yes
+9039-RVNMP;Male;0;Yes;33;Fiber optic;No;Yes;Month-to-month;Bank transfer;99.5;3283.5;Yes
+5176-TXCNS;Female;0;No;41;DSL;No;No;Month-to-month;Bank transfer;62.35;2556.35;No
+9281-LRRTQ;Female;0;No;15;DSL;Yes;No;Month-to-month;Credit card;59.05;885.75;no
+4617-KVCGV;male;0;Yes;29;No;;;One year;Bank transfer;19.65;569.85;No
+9710-ZSDGH;M;0;No;10;Fiber optic;Yes;No;Month-to-month;Bank transfer;90.9;909.0;Yes
+1693-ZBVCT;Female;1;No;14;Fiber optic;No;Yes;Month-to-month;Credit card;80.95;1133.3;0
+2216-SHZGS;Male;0;No;72;Fiber optic;Yes;Yes;Two year;Mailed check;83.5;6012.0;No
+4412-QSDPV;Female;1;Yes;59;Fiber optic;No;No;Month-to-month;Bank transfer;72.0;4248.0;Yes
+6697-STVMX;Female;0;No;44;DSL;Yes;Yes;Two year;Credit card;69.35;3051.4;No
+2762-SBLDT;Male;1;No;24;DSL;Yes;No;Month-to-month;Mailed check;66.85;1604.4;No
+1433-HJKVS;Female;0;Yes;43;DSL;No;No;Month-to-month;Credit card;62.15;2672.45;No
+9211-KWCVG;M;0;Yes;33;DSL;No;No;Two year;Credit card;57.3;1890.9;No
+5689-PPKHJ;Female;0;Yes;2;DSL;Yes;No;Month-to-month;Mailed check;62.95;125.9;Yes
+6407-JGVCJ;Male;0;No;60;DSL;Yes;Yes;Two year;Electronic check;55.55;3333.0;No
+4619-XWQCZ;Female;0;Yes;62;No;;;two year;Electronic check;20.7;1283.4;no
+5911-ZFWGK;male;0;No;48;DSL;Yes;Yes;Two year;Credit card;51.4;2467.2;No
+8032-WCHJT;Male;0;Yes;72;No;;;Month-to-month;Mailed check;19.85;1429.2;No
+8043-QVXVB;Male;0;No;18;Fiber optic;Yes;Yes;Month-to-month;Electronic check;76.85;1383.3;No
+3143-ZSWBK;Female;0;Yes;43;No;;;Two year;Bank transfer;19.6;842.8;No
+9488-TSGFW;female;0;No;5;Fiber optic;No;No;Month-to-month;Electronic check;83.75;418.75;Yes
+3124-XLLVR;Female;0;No;14;DSL;No;Yes;Month-to-month;Bank transfer;53.35;746.9;No
+7766-CMZTL;Female;0;Yes;69;DSL;No;No;One year;Mailed check;62.25;4295.25;No
+5713-RPTKR;Female;0;Yes;3;Fiber optic;No;No;Month-to-month;Electronic check;77.85;233.55;Yes
+8437-FGDRB;female;1;No;51;DSL;No;No;Month-to-month;Electronic check;50.5;2575.5;No
+4170-VTHVQ;Female;0;Yes;72;Fiber optic;No;Yes;Two year;Bank transfer;73.35;5281.2;No
+6202-RWRFC;Female;1;No;65;Fiber optic;Yes;No;Month-to-month;Mailed check;88.65;5762.25;No
+6281-JQSDL;Male;0;Yes;30;Fiber Optic;Yes;No;One year;Bank transfer;95.55;2866.5;No
+4543-LZGQG;male;0;No;59;DSL;Yes;Yes;Two year;Mailed check;54.6;3221.4;No
+1283-GKGZC;Male;0;Yes;4;Fiber optic;No;No;Month-to-month;Mailed check;82.55;330.2;Yes
+4826-BSHXN;Male;0;Yes;3;Fiber optic;Yes;No;Month-to-month;Electronic check;102.2;306.6;Yes
+2971-GLXKW;Male;0;No;16;No;;;Month-to-month;Electronic check;19.8;316.8;Yes
+1164-GWQHJ;Female;0;No;5;dsl;No;No;Month-to-month;Electronic check;53.5;267.5;Yes
+7514-XLPFV;Male;0;No;72;DSL;Yes;Yes;Two year;Mailed check;52.55;3783.6;No
+5506-RZKQH;Male;0;No;36;Fiber optic;No;No;month-to-month;Credit card;76.2;2743.2;No
+3271-QBPPV;Male;0;Yes;72;No;;;One year;Bank transfer;20.05;1443.6;No
+9026-FCVWP;Male;0;No;57;Fiber optic;No;No;One year;Bank transfer;79.7;4542.9;No
+1508-SMRMM;Female;0;Yes;7;DSL;No;No;M2M;Mailed check;60.5;423.5;Yes
+1238-KZCPJ;Female;1;Yes;69;Fiber optic;Yes;Yes;Two year;Electronic check;79.85;5509.65;No
+9616-LPRRF;Female;0;Yes;3;fiber optic;Yes;Yes;Month-to-month;Electronic check;86.3;258.9;Yes
+5280-CDJZK;Female;0;Yes;44;Fiber optic;No;Yes;Month-to-month;Credit card;77.3;3401.2;No
+9140-ZWPSX;Male;0;No;69;No;;;One year;Bank transfer;20.5;1414.5;No
+9781-DCVXW;Male;1;No;21;No;;;Month-to-month;Credit card;19.1;401.1;No
+2193-TZWMV;Female;0;No;45;Fiber optic;No;Yes;One year;Mailed check;79.6;3582.0;Yes
+8827-VKFHK;Male;0;No;22;Fiber optic;No;No;Month-to-month;Bank transfer;71.7;1577.4;Yes
+5153-QNDZD;Male;0;Yes;57;DSL;No;Yes;One year;Mailed check;60.3;3437.1;No
+3817-RLBKK;Female;0;No;23;Fiber optic;No;Yes;Monthly;Mailed check;95.85;2204.55;No
+2875-NLDQN;Male;0;Yes;1;Fiber optic;No;No;Month-to-month;Electronic check;73.3;73.3;Yes
+7458-GJPGD;Female;0;Yes;58;No;;;Two year;Credit card;20.5;1189.0;No
+3453-BVVXM;Female;1;No;34;DSL;Yes;Yes;One year;Bank transfer;52.25;1776.5;No
+6373-WLHLK;Male;1;No;53;Fiber optic;Yes;No;Two year;Bank transfer;79.75;4226.75;No
+2041-SXJQL;Female;0;Yes;2;DSL;No;Yes;Month-to-month;Credit card;64.65;129.3;No
+7451-JFLLR;male;1;No;72;Fiber optic;No;No;Month-to-month;Electronic check;96.3;6933.6;Yes
+9048-DJKJF;Female;0;No;72;DSL;No;No;Two year;Electronic check;51.35;3697.2;No
+4679-DJDZT;Male;0;Yes;39;No;;;One year;Mailed check;19.1;744.9;No
+1993-NBWBB;Female;0;No;7;Fiber optic;No;Yes;Month-to-month;Mailed check;76.35;534.45;No
+8777-BVRNF;female;0;Yes;17;dsl;No;No;Month-to-month;Credit card;44.25;752.25;Yes
+7419-BSQFQ;Female;0;No;13;Fiber optic;No;No;Month-to-month;Electronic check;95.15;1236.95;No
+6155-CSPWQ;Female;0;No;1;No;;;Month-to-month;Credit card;19.25;19.25;yes
+2641-TXNRJ;Female;0;No;3;Fiber optic;No;No;Monthly;Credit card;76.8;230.4;Yes
+4770-WNRVL;Female;0;Yes;25;DSL;No;Yes;Month-to-month;Electronic check;49.1;1227.5;No
+8910-LGKCP;Female;1;Yes;7;Fiber optic;No;Yes;One year;Bank transfer;101.9;713.3;No
+1082-FZQSQ;Female;0;No;21;DSL;Yes;No;Month-to-month;Electronic check;53.9;1131.9;No
+8114-GSFMG;Male;0;No;55;DSL;No;Yes;Two year;Mailed check;44.15;2428.25;No
+1546-QZJLJ;F;0;Yes;45;No;;;One year;Credit card;20.55;924.75;No
+2707-FHSQR;Female;1;Yes;26;Fiber optic;No;No;Month-to-month;Bank transfer;90.35;2349.1;No
+9795-STSRJ;Male;0;No;17;DSL;Yes;No;M2M;Electronic check;66.5;1130.5;No
+1392-KPCQK;Male;0;Yes;11;No;;;Month-to-month;Credit card;19.1;210.1;No
+2968-GVWXL;Female;0;No;59;Fiber optic;Yes;No;One year;Credit card;78.85;4652.15;No
+4742-SHBSB;Female;0;No;13;No;;;One year;Credit card;20.9;271.7;No
+1127-QHBPF;M;0;No;47;dsl;No;Yes;Two year;Credit card;45.9;2157.3;No
+1033-KJHQZ;Female;0;Yes;34;No;;;Two year;Electronic check;20.2;686.8;No
+9064-LCGKP;Male;0;No;26;Fiber optic;Yes;Yes;Two year;Credit card;97.8;2542.8;No
+1430-BRGGD;F;0;Yes;33;DSL;No;Yes;Two year;Credit card;47.85;1579.05;No
+1584-ZTDCB;Male;0;No;10;dsl;No;Yes;Month-to-month;Mailed check;58.05;580.5;No
+3653-DHLHT;Male;1;Yes;16;DSL;Yes;No;Month-to-month;Bank transfer;46.0;736.0;no
+6164-MWTKN;Female;0;Yes;9;Fiber optic;No;Yes;Month-to-month;Mailed check;83.6;752.4;No
+3473-QNWZM;Male;0;Yes;47;No;;;One year;Credit card;19.85;932.95;No
+2386-VTTVB;Male;0;Yes;42;Fiber optic;Yes;No;Month-to-month;Electronic check;92.35;3878.7;No
+1965-GJNWG;F;0;No;3;Fiber optic;No;No;Month-to-month;Electronic check;72.7;218.1;Yes
+1881-LVVZB;Female;0;No;21;No;;;Month-to-month;Bank transfer;19.35;406.35;Yes
+2473-CRDQK;Female;0;No;41;Fiber optic;Yes;Yes;One year;Bank transfer;85.0;3485.0;No
+3235-NSVBM;Male;0;No;6;DSL;No;No;Month-to-month;Electronic check;45.6;273.6;No
+2521-VRSDN;Female;0;No;10;Fiber optic;No;No;Month-to-month;Mailed check;73.7;737.0;Yes
+2015-RCPCR;Male;0;Yes;58;DSL;Yes;No;Two year;Electronic check;59.1;3427.8;No
+9744-ZJJVS;Male;1;Yes;52;DSL;No;Yes;Two year;Electronic check;61.55;3200.6;No
+8271-DJWSQ;Male;0;Yes;9;Fiber optic;Yes;No;Month-to-month;Mailed check;92.4;831.6;Yes
+9528-GZWLZ;Male;0;Yes;58;Fiber optic;No;No;Two year;Bank transfer;91.0;5278.0;No
+6480-NQJJX;Female;0;Yes;56;No;;;Two year;Electronic check;20.35;1139.6;No
+9893-LTGZP;female;0;No;43;No;;;Two year;Bank transfer;20.95;900.85;no
+4446-LCKQN;Male;0;No;15;Fiber optic;No;No;Month-to-month;Electronic check;83.55;1253.25;No
+7101-ZWWNR;Male;0;Yes;55;DSL;Yes;Yes;Two year;Electronic check;64.8;3564.0;No
+7441-VJLQH;Male;1;Yes;19;Fiber optic;No;Yes;One year;Electronic check;74.9;1423.1;No
+7387-HSLGC;female;0;No;39;No;;;Two year;Electronic check;19.35;754.65;No
+1309-QWVPT;Male;0;No;8;Fiber optic;No;No;Month-to-month;Electronic check;89.4;715.2;No
+2458-STFVV;male;0;Yes;2;DSL;No;Yes;Month-to-month;Bank transfer;62.35;124.7;No
+5228-FLKFV;Male;0;Yes;28;Fiber optic;No;No;Month-to-month;Electronic check;74.65;2090.2;No
+3191-PLFKR;Male;0;Yes;54;Fiber optic;No;No;Month-to-month;Credit card;77.2;4168.8;No
+5602-VTLMJ;Male;0;No;50;Fiber optic;Yes;Yes;two year;Credit card;86.5;4325.0;No
+3632-SKPRF;Male;0;No;33;DSL;Yes;No;Month-to-month;Electronic check;44.85;1480.05;No
+9686-HMMDL;Female;0;No;54;Fiber optic;No;No;Two year;Electronic check;91.9;4962.6;Yes
+4443-WLVZB;Female;1;No;60;Fiber optic;No;No;Two year;Mailed check;99.25;5955.0;No
+4295-KNQNG;Male;0;No;24;No;;;Month-to-month;Electronic check;19.55;469.2;No
+2901-MTQPH;Female;0;Yes;64;Fiber optic;No;Yes;Month-to-month;Electronic check;96.9;6201.6;No
+3863-DSZVB;Male;0;Yes;16;No;;;month-to-month;Electronic check;20.0;320.0;No
+1775-ZRMSQ;Female;0;No;0;No;;;Month-to-month;Credit card;20.75;0.0;No
+7208-TFXMH;Male;1;Yes;27;Fiber optic;Yes;No;Month-to-month;Electronic check;76.8;2073.6;No
+9767-PVFDT;Female;0;No;58;Fiber optic;No;Yes;Month-to-month;Electronic check;80.8;4686.4;No
+1579-GWQGT;Male;0;No;62;fiber optic;No;Yes;Two year;Mailed check;97.45;6041.9;No
+3834-VRTGZ;Male;0;No;61;Fiber optic;No;Yes;Two year;Bank transfer;89.4;5453.4;No
+3972-SXQMS;Female;0;No;66;No;;;Two year;Bank transfer;20.2;1333.2;No
+5495-KWCTF;Male;0;No;67;DSL;Yes;No;Two year;Mailed check;61.5;4120.5;No
+3490-QXGZK;Male;1;Yes;37;Fiber optic;Yes;Yes;Month-to-month;Electronic check;104.4;3862.8;No
+4735-ZZLVP;Female;0;Yes;10;Fiber optic;Yes;Yes;One year;Electronic check;90.45;904.5;No
+1321-JTLLZ;Male;0;No;27;DSL;No;No;Month-to-month;Mailed check;48.7;1314.9;No
+3503-XDLMD;Male;0;Yes;11;Fiber optic;Yes;No;month-to-month;Electronic check;99.0;1089.0;No
+7395-JLHKP;Male;0;Yes;3;No;;;Month-to-month;Mailed check;20.45;61.35;No
+8456-KCXQQ;Female;0;Yes;4;DSL;No;Yes;Month-to-month;Electronic check;48.95;195.8;No
+8371-CSFDR;Male;0;No;59;DSL;No;Yes;Two year;Credit card;56.95;3360.05;No
+2576-GBPQD;Male;0;No;46;No;;;2 year;Credit card;20.45;940.7;No
+6117-DDQGJ;Female;0;No;45;DSL;No;Yes;One year;Bank transfer;63.4;2853.0;No
+5288-DLCTD;Female;1;Yes;42;No;;;Month-to-month;Mailed check;19.95;837.9;No
+3535-WDVQS;Female;0;No;54;Fiber optic;Yes;No;Month-to-month;Electronic check;100.7;5437.8;No
+4798-HLRKL;Male;0;No;69;dsl;Yes;Yes;Two year;Mailed check;50.35;3474.15;No
+3101-NNDPT;Female;0;No;72;DSL;Yes;No;Two year;Credit card;59.15;4258.8;No
+7761-RBLCQ;Male;1;Yes;47;DSL;No;Yes;One year;Bank transfer;53.5;2514.5;No
+1433-RWWSG;Female;0;Yes;54;DSL;No;No;Month-to-month;Bank transfer;62.9;3396.6;No
+9806-LVKCB;M;0;No;3;Fiber optic;No;No;Month-to-month;Mailed check;82.5;247.5;No
+7136-BGHHM;Male;1;No;43;DSL;No;No;One year;Mailed check;48.2;2072.6;0
+9177-VSPHX;Male;1;No;3;Fiber optic;Yes;No;Month-to-month;Electronic check;89.45;268.35;Yes
+8050-JDGQH;Female;0;No;21;No;;;Month-to-month;Credit card;19.5;409.5;0
+3765-LXFQX;Female;0;Yes;35;Fiber optic;Yes;No;Month-to-month;Mailed check;102.7;3594.5;No
+6151-KBDND;Female;0;Yes;37;Fiber optic;Yes;Yes;Two year;Bank transfer;83.65;3095.05;No
+3146-QPQKT;Female;1;Yes;44;DSL;Yes;No;Two year;Mailed check;59.45;2615.8;No
+9265-HWRQR;Female;1;No;5;Fiber optic;No;No;Month-to-month;Electronic check;89.1;445.5;Yes
+7993-QZZRL;Male;1;Yes;52;Fiber optic;Yes;No;One year;Mailed check;83.45;4339.4;No
+4180-VCVHS;Female;1;No;9;Fiber optic;No;No;Month-to-month;Electronic check;76.25;686.25;1
+3673-GXMVP;Female;0;Yes;5;Fiber optic;No;No;Month-to-month;Mailed check;71.9;359.5;Yes
+3318-SNMKH;Male;0;No;10;Fiber optic;Yes;Yes;Month-to-month;Bank transfer;91.3;913.0;Yes
+4938-RCTVT;Male;0;No;3;fiber optic;Yes;No;Month-to-month;Electronic check;96.35;289.05;No
+6235-PZJTD;Female;0;Yes;72;DSL;Yes;Yes;Two year;Credit card;56.0;4032.0;No
+2470-CRGCR;Female;0;No;59;Fiber optic;No;No;One year;Credit card;100.5;5929.5;No
+2361-MGLHV;Female;0;No;1;Fiber optic;Yes;Yes;One year;Electronic check;95.5;95.5;No
+7653-HSSVQ;Male;0;No;18;DSL;No;No;Month-to-month;Electronic check;54.5;981.0;No
+3600-XSRWT;Male;0;No;4;DSL;No;No;Month-to-month;Credit card;52.6;210.4;Yes
+6523-HRQRP;Male;0;No;6;Fiber optic;No;No;Month-to-month;Bank transfer;77.0;462.0;Yes
+1518-LHBLG;Female;0;No;33;No;;;Two year;Electronic check;20.65;681.45;No
+1655-QQMSN;female;0;Yes;59;DSL;Yes;Yes;Two year;Bank transfer;49.85;2941.15;No
+8625-BWCHC;Male;0;Yes;59;DSL;Yes;No;One year;Credit card;66.25;3908.75;No
+6436-SNMZL;Female;0;No;43;No;;;One year;Bank transfer;19.6;842.8;No
+4348-MMCRZ;Male;0;Yes;48;DSL;No;No;One year;Bank transfer;56.7;2721.6;No
+6761-TRBPJ;Male;0;No;21;Fiber optic;No;No;Month-to-month;Electronic check;81.7;1715.7;Yes
+7496-HCDLK;Male;1;Yes;66;Fiber optic;No;No;Month-to-month;Electronic check;71.1;4692.6;No
+6859-CGJXP;Male;0;Yes;20;No;;;Month-to-month;Mailed check;19.55;391.0;No
+8223-DDKXM;Female;0;No;1;dsl;No;Yes;Month-to-month;Electronic check;61.8;61.8;No
+9756-JDQHK;Female;0;No;30;Fiber optic;No;No;Month-to-month;Mailed check;73.05;2191.5;Yes
+7945-CQDZJ;Female;1;No;15;DSL;No;No;Month-to-month;Mailed check;47.0;705.0;Yes
+5764-ZLGLB;Male;0;Yes;14;Fiber optic;Yes;No;Month-to-month;Electronic check;89.5;1253.0;No
+8494-CFQWP;Female;0;Yes;56;DSL;Yes;No;One year;Electronic check;64.4;3606.4;No
+2227-HMJQG;female;0;No;41;Fiber optic;No;Yes;One year;Bank transfer;82.8;3394.8;No
+2699-PPCLZ;Male;0;Yes;16;fiber optic;Yes;No;Month-to-month;Electronic check;103.0;1648.0;yes
+2473-BNPTZ;Male;0;No;3;Fiber optic;No;No;Month-to-month;Credit card;92.35;277.05;Yes
+4369-KSVSR;Female;1;No;64;fiber optic;No;No;One year;Bank transfer;86.75;5552.0;No
+2096-SDVGC;Male;0;Yes;15;DSL;No;No;Month-to-month;Bank transfer;58.8;882.0;Yes
+6151-WLZBK;Female;0;Yes;50;DSL;Yes;Yes;One year;Bank transfer;51.85;2592.5;No
+7196-WDTDZ;Female;0;No;40;DSL;No;Yes;One year;Credit card;50.8;2032.0;No
+7358-XHWJK;Female;0;Yes;42;DSL;Yes;Yes;Two year;Electronic check;57.2;2402.4;0
+4030-NZKSZ;Male;0;Yes;0;Fiber optic;No;Yes;Month-to-month;Bank transfer;74.6;0.0;No
+6103-DDCPL;F;0;No;14;DSL;No;No;Month-to-month;Electronic check;44.8;627.2;No
+2522-RGXNQ;Male;0;Yes;72;Fiber optic;Yes;Yes;Two year;Mailed check;101.95;7340.4;No
+1724-DFLLL;Female;0;No;53;No;;;One year;Credit card;20.7;1097.1;No
+9825-KKHJZ;Male;0;No;44;No;;;Two year;Credit card;20.95;921.8;No
+3229-DWJSK;Male;0;Yes;5;Fiber optic;Yes;No;Month-to-month;Electronic check;74.85;374.25;Yes
+6310-WTPNX;Female;0;No;27;Fiber optic;No;Yes;Month-to-month;Bank transfer;80.15;2164.05;No
+8385-ZZDTL;Male;0;Yes;55;No;;;Two year;Mailed check;21.0;1155.0;No
+7330-KSRGT;Male;0;Yes;9;Fiber optic;No;No;Month-to-month;Mailed check;76.95;692.55;Yes
+2061-GRSQD;Male;0;Yes;68;No;;;Two year;Credit card;19.25;1309.0;No
+3509-SGZXK;Male;0;Yes;72;DSL;No;No;Two year;Bank transfer;46.1;3319.2;No
+6793-QVWRT;Male;0;No;7;DSL;Yes;No;Month-to-month;Electronic check;54.15;379.05;Yes
+8902-LJPBC;Female;0;No;5;Fiber Optic;Yes;No;Month-to-month;Mailed check;85.05;425.25;Yes
+4444-JPNFC;Male;0;No;49;Fiber optic;No;Yes;Two year;Electronic check;98.7;4836.3;Yes
+1600-GMPRC;Female;0;Yes;6;DSL;No;Yes;Month-to-month;Credit card;45.0;270.0;No
+6489-BJKCX;Female;0;Yes;72;DSL;Yes;No;Month-to-month;Credit card;66.5;4788.0;No
+4858-KLDDN;Female;0;No;63;DSL;No;Yes;One year;Mailed check;47.95;3020.85;No
+6229-XSVDS;Female;0;No;25;DSL;No;Yes;Month-to-month;Electronic check;64.9;1622.5;No
+1759-LJKNL;Female;0;No;72;No;;;Two year;Credit card;20.0;1440.0;0
+7526-GJDQN;Male;0;Yes;23;DSL;No;Yes;One year;Electronic check;67.5;1552.5;No
+4406-RPDZK;Female;0;Yes;2;DSL;No;No;Month-to-month;Bank transfer;53.9;107.8;Yes
+3338-SJNMC;Female;0;No;10;No;;;Month-to-month;Mailed check;19.0;190.0;0
+7134-VBKTH;Female;0;Yes;58;Fiber optic;Yes;Yes;Two year;Mailed check;103.9;6026.2;No
+5407-TVFQV;Male;0;No;5;Fiber optic;No;Yes;Month-to-month;Electronic check;86.5;432.5;No
+9667-NNBFW;Female;0;No;30;No;;;Two year;Bank transfer;19.25;577.5;No
+9233-CHKQD;Female;0;Yes;58;No;;;Two year;Electronic check;20.5;1189.0;No
+7783-BWQHX;Female;0;Yes;56;DSL;Yes;Yes;Two year;Electronic check;56.65;3172.4;No
+9795-HHCGQ;Female;0;Yes;59;DSL;No;No;Two year;Bank transfer;43.6;2572.4;No
+7385-XFCLP;M;0;No;3;DSL;No;No;Month-to-month;Bank transfer;51.1;153.3;Yes
+1228-DXZTT;Female;1;No;61;No;;;One year;Bank transfer;20.75;1265.75;No
+1356-WDXGF;Male;0;No;7;Fiber optic;Yes;Yes;Month-to-month;Credit card;97.65;683.55;Yes
+7442-FNLGX;Female;0;Yes;46;DSL;Yes;Yes;Two year;Electronic check;69.9;3215.4;No
+9128-WKRGB;Male;1;No;7;DSL;No;No;Month-to-month;Mailed check;58.95;412.65;No
+9029-LPQBR;F;1;Yes;9;DSL;No;No;Month-to-month;Credit card;57.35;516.15;Yes
+3592-CVVJF;Male;0;Yes;59;DSL;No;Yes;Two year;Credit card;50.7;2991.3;No
+6178-NGTMX;Female;0;Yes;50;Fiber optic;No;No;Two year;Bank transfer;95.75;4787.5;No
+5289-VPMZV;M;0;No;57;Fiber optic;No;Yes;One year;Mailed check;83.55;4762.35;No
+2112-NTBMR;Female;0;Yes;72;DSL;No;Yes;Two year;Bank transfer;67.95;4892.4;no
+2306-QKXTM;Male;0;No;59;DSL;Yes;No;Two year;Bank transfer;49.7;2932.3;No
+2087-WXDHM;Male;1;Yes;4;No;;;Month-to-month;Bank transfer;19.1;76.4;Yes
+4872-QWZHS;Male;0;Yes;54;Fiber optic;No;No;Month-to-month;Bank transfer;93.7;5059.8;No
+9780-VCMTS;Female;0;No;9;Fiber optic;No;No;Month-to-month;Electronic check;100.4;903.6;Yes
+8935-QSTTG;Female;0;Yes;62;DSL;Yes;Yes;Two year;Electronic check;69.05;4281.1;No
+2615-VPPDT;Male;0;No;47;No;;;One year;Credit card;20.45;961.15;No
+4305-SXNTG;Female;1;Yes;50;No;;;Month-to-month;Mailed check;19.95;997.5;No
+8671-PZTVK;Male;0;Yes;34;Fiber optic;Yes;Yes;One year;Credit card;104.65;3558.1;No
+5850-HLGLG;Male;0;Yes;12;Fiber optic;No;Yes;Month-to-month;Electronic check;91.5;1098.0;Yes
+7865-LSXKB;Female;1;No;43;No;;;Two year;Credit card;20.45;879.35;No
+3679-NFVKH;Female;0;Yes;1;fiber optic;No;No;Month-to-month;Bank transfer;83.0;83.0;No
+6169-PFFLT;female;1;No;51;Fiber optic;Yes;No;Two year;Electronic check;84.4;4304.4;No
+6941-MQFDS;male;0;No;46;DSL;No;No;One year;Mailed check;54.1;2488.6;Yes
+7871-NGKDH;Male;0;No;35;Fiber optic;No;No;One year;Credit card;83.9;2936.5;No
+1022-PTXRC;Female;0;No;27;DSL;No;Yes;Month-to-month;Electronic check;50.25;1356.75;No
+7591-HQSWH;Male;1;No;11;DSL;Yes;Yes;M2M;Bank transfer;54.95;604.45;No
+5068-TCWVC;Male;1;No;29;Fiber optic;No;Yes;One year;Bank transfer;100.1;2902.9;No
+7107-RQXHD;Male;0;No;51;No;;;One year;Bank transfer;20.1;1025.1;No
+3122-JKPSP;Female;0;No;11;DSL;No;Yes;Month-to-month;Credit card;65.65;722.15;No
+2632-BLPMH;male;0;No;22;No;;;month-to-month;Electronic check;20.0;440.0;No
+1001-HPNWL;Male;1;No;19;DSL;No;No;Month-to-month;Bank transfer;60.85;1156.15;Yes
+1342-FHTBN;Male;0;Yes;2;Fiber optic;Yes;No;Month-to-month;Electronic check;81.8;163.6;Yes
+1451-LBZCX;Male;0;No;34;Fiber Optic;Yes;Yes;Two year;Bank transfer;77.75;2643.5;No
+7055-ZVBJX;Female;0;No;35;DSL;No;No;Month-to-month;Credit card;55.45;1940.75;No
+6114-BFDFD;Male;0;No;2;No;;;Month-to-month;Electronic check;20.15;40.3;Yes
+5107-RWBHX;Female;0;No;4;DSL;No;No;Month-to-month;Mailed check;44.25;177.0;Yes
+5162-WGWFC;male;0;No;59;No;;;One year;Bank transfer;19.4;1144.6;No
+8565-RZWVH;Male;0;Yes;4;DSL;Yes;No;Month-to-month;Electronic check;58.3;233.2;Yes
+2044-GZZVG;Female;0;No;57;No;;;Two year;Bank transfer;19.4;1105.8;No
+2124-BWSTL;Female;1;No;54;Fiber optic;Yes;No;one year;Credit card;89.2;4816.8;No
+7741-NVMQH;Male;0;Yes;34;DSL;No;No;One year;Credit card;54.55;1854.7;No
+2638-KVNRW;Female;0;No;16;No;;;Month-to-month;Credit card;19.55;312.8;No
+1648-FQWNP;Female;0;No;44;Fiber optic;No;Yes;Two year;Bank transfer;100.35;4415.4;No
+2429-WTMMB;Female;1;No;4;DSL;No;No;Month-to-month;Electronic check;53.75;215.0;Yes
+1709-HGBWT;Female;0;Yes;32;DSL;Yes;No;One year;Mailed check;56.35;1803.2;No
+3973-NPLNC;Female;1;Yes;53;No;;;One year;Mailed check;20.1;1065.3;0
+9074-RZSJN;F;0;No;63;Fiber optic;Yes;No;Month-to-month;Bank transfer;75.75;4772.25;No
+2873-GKBZX;Female;0;No;27;DSL;No;Yes;Month-to-month;Electronic check;54.25;1464.75;No
+2263-PDPLB;Female;0;No;65;DSL;No;No;One year;Mailed check;42.9;2788.5;No
+3900-JJDDR;Female;1;No;4;Fiber optic;No;No;Month-to-month;Mailed check;94.55;378.2;yes
+7096-WSHXV;Male;0;No;2;DSL;Yes;No;Month-to-month;Mailed check;54.1;108.2;Yes
+3144-MSDGP;Female;0;No;1;DSL;No;No;Month-to-month;Mailed check;59.05;59.05;Yes
+8486-HTRBT;Female;0;Yes;72;Fiber optic;No;No;Month-to-month;Bank transfer;99.2;7142.4;Yes
+5249-ZNPNL;Male;0;Yes;54;Fiber optic;No;Yes;Two year;Mailed check;84.55;4565.7;No
+8924-WSGLG;Female;0;Yes;13;Fiber optic;Yes;No;Month-to-month;Credit card;85.1;1106.3;yes
+6502-BZPSV;Female;0;Yes;22;Fiber optic;No;No;Month-to-month;Credit card;100.75;2216.5;No
+2337-JVZKJ;male;0;No;1;No;;;Month-to-month;Electronic check;20.85;20.85;Yes
+1635-MNWZM;Female;0;No;71;No;;;Two year;Mailed check;19.5;1384.5;No
+2615-MVJZW;Male;0;Yes;64;Fiber optic;Yes;Yes;Two year;Bank transfer;91.65;5865.6;No
+3641-LQBHH;Female;0;No;19;Fiber optic;No;No;Month-to-month;Mailed check;75.2;1428.8;Yes
+8496-DMJPM;Male;0;Yes;57;No;;;Two year;Credit card;20.15;1148.55;No
+1051-VBWZM;Male;0;No;41;DSL;Yes;Yes;Two year;Mailed check;56.65;2322.65;No
+2300-PGWVF;Female;0;No;2;Fiber optic;No;Yes;Month-to-month;Mailed check;90.7;181.4;Yes
+4502-JMDBC;Female;0;No;28;Fiber optic;No;No;Month-to-month;Mailed check;90.85;2543.8;Yes
+6230-MLVST;Male;0;No;3;Fiber optic;No;No;Month-to-month;Bank transfer;87.2;261.6;No
+8217-WBZXL;Male;0;Yes;4;Fiber optic;Yes;No;Month-to-month;Electronic check;79.95;319.8;Yes
+8349-CPPNG;Male;0;No;48;Fiber Optic;Yes;Yes;One year;Mailed check;79.0;3792.0;No
+4024-TWTJQ;Male;0;No;55;Fiber optic;No;No;One year;Mailed check;90.15;4958.25;Yes
+2468-PRHQJ;Female;0;Yes;68;No;;;Two year;Electronic check;20.7;1407.6;No
+8460-RTCVR;Female;1;Yes;3;DSL;No;No;Month-to-month;Bank transfer;46.35;139.05;Yes
+7614-TWNFD;M;1;No;70;Fiber optic;No;No;One year;Electronic check;87.25;6107.5;no
+6925-FBSFW;Female;0;Yes;37;DSL;Yes;No;Month-to-month;Bank transfer;61.65;2281.05;No
+7980-VFVRQ;Male;0;No;45;Fiber optic;No;Yes;Month-to-month;Electronic check;94.05;4232.25;no
+4056-SLVJG;Male;0;Yes;32;DSL;No;Yes;One year;Electronic check;56.65;1812.8;No
+2464-LDFKC;Male;0;Yes;59;DSL;Yes;No;One year;Credit card;46.9;2767.1;No
+4909-WVHVD;Female;0;No;14;Fiber optic;Yes;Yes;Month-to-month;Mailed check;84.95;1189.3;no
+4083-QVRTN;Female;0;No;64;Fiber optic;Yes;No;2 year;Credit card;94.6;6054.4;No
+1450-SCSVG;Female;0;Yes;56;DSL;Yes;Yes;One year;Credit card;47.95;2685.2;No
+2297-VVPRQ;F;0;Yes;41;DSL;Yes;No;Two year;Credit card;58.2;2386.2;No
+7719-PBWBN;Male;0;Yes;60;DSL;No;Yes;Two year;Credit card;60.65;3639.0;No
+2311-CJBGL;Male;0;No;8;Fiber optic;No;Yes;Month-to-month;Electronic check;79.35;634.8;No
+2322-NDJXK;Male;0;Yes;41;No;;;Two year;Bank transfer;19.8;811.8;no
+9120-NTVJC;Female;0;Yes;35;DSL;Yes;No;month-to-month;Mailed check;62.65;2192.75;0
+4053-DGQKH;Female;0;Yes;36;Fiber optic;No;Yes;Two year;Credit card;78.4;2822.4;no
+2465-LPNVT;Male;0;No;35;No;;;Two year;Bank transfer;20.1;703.5;No
+9549-DVMPF;Female;1;No;12;No;;;Month-to-month;Bank transfer;19.9;238.8;No
+9873-XLQNF;Male;0;Yes;15;DSL;No;Yes;Month-to-month;Mailed check;44.25;663.75;No
+1019-JWRDL;Male;0;Yes;11;Fiber optic;No;Yes;Month-to-month;Electronic check;95.3;1048.3;Yes
+6364-JHQTC;Male;0;No;72;Fiber optic;Yes;No;Month-to-month;Bank transfer;76.65;5518.8;No
+7028-GDLTH;Male;0;Yes;53;dsl;No;No;Month-to-month;Mailed check;46.9;2485.7;No
+2521-VRSDN;F;0;No;10;Fiber optic;No;No;Month-to-month;Mailed check;73.7;737.0;Yes
+6538-ZNMQC;F;1;Yes;33;Fiber optic;No;No;Month-to-month;Electronic check;72.4;2389.2;Yes
+3202-LSMWR;Male;0;No;11;Fiber optic;Yes;No;Month-to-month;Credit card;75.1;826.1;No
+4481-SSHTW;Male;0;Yes;5;Fiber optic;Yes;No;Month-to-month;Mailed check;79.45;397.25;Yes
+6581-VBQQJ;female;0;No;8;DSL;Yes;No;Month-to-month;Bank transfer;59.8;478.4;No
+7848-RVVGD;Male;1;Yes;11;Fiber optic;No;Yes;Month-to-month;Electronic check;92.45;1016.95;Yes
+7918-BRJGZ;Female;0;Yes;59;DSL;Yes;Yes;Two year;Electronic check;55.85;3295.15;No
+5748-LJDBL;Male;1;Yes;13;No;;;Month-to-month;Mailed check;20.35;264.55;0
+7214-JMGVH;Male;0;Yes;63;No;;;One year;Credit card;19.65;1237.95;0
+2461-BZNMK;Female;1;No;11;Fiber optic;Yes;No;Month-to-month;Mailed check;102.8;1130.8;Yes
+2166-LCTGN;Male;0;No;13;No;;;Month-to-month;Mailed check;20.3;263.9;No
+2660-JMTKV;Female;0;No;2;DSL;No;Yes;Month-to-month;Electronic check;58.1;116.2;Yes
+8836-GWJXN;Female;0;Yes;10;No;;;Month-to-month;Credit card;19.9;199.0;No
+2874-JPBPN;Male;1;No;25;DSL;No;Yes;Month-to-month;Electronic check;49.4;1235.0;No
+1984-NSTCZ;Female;0;No;25;DSL;Yes;No;Month-to-month;Electronic check;44.85;1121.25;No
+7939-PXJQP;Male;0;Yes;72;No;;;Month-to-month;Mailed check;19.35;1393.2;no
+4400-JBJPZ;Female;0;Yes;45;DSL;Yes;No;One year;Mailed check;63.85;2873.25;No
+8547-PXNBW;Male;0;Yes;12;DSL;Yes;Yes;Month-to-month;Mailed check;47.1;565.2;No
+6890-HHKVJ;Female;0;No;53;Fiber Optic;No;No;M2M;Mailed check;72.4;3837.2;No
+1092-KHQRH;Female;0;No;72;No;;;Two year;Electronic check;20.75;1494.0;No
+4544-RGVWL;Female;0;Yes;33;No;;;Two year;Bank transfer;19.2;633.6;No
+7023-TQSKG;male;0;No;34;Fiber optic;No;No;Month-to-month;Electronic check;90.4;3073.6;0
+3450-LBLCW;Female;0;Yes;48;Fiber optic;Yes;No;One year;Credit card;94.2;4521.6;Yes
+8065-JCQLL;Male;0;No;65;DSL;Yes;Yes;Two year;Electronic check;64.15;4169.75;No
+3976-GVRKN;Male;0;No;61;Fiber optic;No;Yes;M2M;Bank transfer;102.55;6255.55;No
+9351-JZZCZ;Female;0;Yes;72;No;;;Month-to-month;Bank transfer;20.2;1454.4;No
+4207-KGBVG;Male;0;Yes;11;DSL;No;No;Month-to-month;Electronic check;49.4;543.4;Yes
+1822-BVMFD;Female;1;Yes;16;DSL;No;No;Month-to-month;Electronic check;53.0;848.0;Yes
+4666-FZNMG;Male;0;Yes;51;Fiber optic;No;No;Month-to-month;Electronic check;94.85;4837.35;Yes
+7378-LWDFG;Female;0;Yes;41;DSL;Yes;No;Two year;Mailed check;67.65;2773.65;No
+2604-QSWCR;Male;0;Yes;50;Fiber optic;Yes;Yes;Two year;Mailed check;88.4;4420.0;No
+4820-XPPXQ;Female;0;No;3;Fiber optic;No;Yes;Month-to-month;Electronic check;75.0;225.0;Yes
+3233-XNBJW;Male;0;No;15;Fiber optic;No;No;Month-to-month;Electronic check;72.65;1089.75;Yes
+3435-VDMTW;M;0;No;54;DSL;Yes;No;Two year;Credit card;54.1;2921.4;No
+5076-VHFVH;Male;0;No;8;DSL;No;No;Monthly;Credit card;60.35;482.8;Yes
+5784-VQDPN;Female;0;No;5;Fiber optic;No;Yes;Month-to-month;Bank transfer;75.0;375.0;Yes
+6737-MQHCP;female;0;No;38;Fiber optic;No;No;Month-to-month;Credit card;91.3;3469.4;Yes
+4107-XSVWN;Male;0;No;30;Fiber optic;No;No;Month-to-month;Electronic check;80.55;2416.5;Yes
+8248-LWDWJ;Female;1;Yes;29;DSL;No;No;one year;Bank transfer;52.0;1508.0;No
+3464-MWRKR;Female;1;No;14;DSL;No;Yes;Month-to-month;Electronic check;65.15;912.1;Yes
+6347-NKZWC;Female;0;Yes;5;Fiber optic;No;No;Month-to-month;Bank transfer;86.95;434.75;Yes
+1868-LWSQT;Male;1;No;14;Fiber optic;Yes;Yes;Month-to-month;Electronic check;77.2;1080.8;No
+2216-DQLHH;Male;1;No;21;DSL;Yes;No;Month-to-month;Electronic check;46.2;970.2;No
+4553-SBFGM;Female;0;No;1;No;;;One year;Bank transfer;20.8;20.8;No
+2518-ZRZSN;M;0;Yes;2;Fiber optic;No;Yes;Month-to-month;Bank transfer;100.75;201.5;Yes
+7756-XQJWQ;Male;0;Yes;22;No;;;One year;Mailed check;20.0;440.0;No
+5096-ZRHJS;Male;0;No;72;DSL;Yes;No;One year;Bank transfer;58.0;4176.0;No
+1306-NFKLS;Male;0;No;2;Fiber optic;No;No;Month-to-month;Mailed check;89.65;179.3;Yes
+8322-NFKFJ;Female;0;No;37;Fiber optic;No;No;Month-to-month;Electronic check;98.9;3659.3;Yes
+5706-TTHDJ;Female;1;No;1;Fiber optic;No;No;Month-to-month;Electronic check;95.0;95.0;Yes
+6186-MRTNX;male;0;Yes;37;Fiber optic;Yes;No;2 year;Electronic check;90.25;3339.25;No
+6955-RTRPN;Male;1;Yes;37;Fiber optic;Yes;No;One year;Electronic check;82.2;3041.4;No
+9399-KRKTH;Female;0;No;36;DSL;No;No;Month-to-month;Electronic check;43.2;1555.2;No
+2578-XKHBP;Female;0;Yes;72;No;;;One year;Mailed check;20.05;1443.6;No
+7812-WLWZD;Male;0;No;49;DSL;Yes;Yes;Two year;Mailed check;62.35;3055.15;No
+3871-MWDVF;Female;0;Yes;57;DSL;Yes;Yes;Two year;Credit card;68.65;3913.05;No
+2571-KVBLR;Male;0;No;57;DSL;No;Yes;1 year;Mailed check;55.3;3152.1;No
+5119-BBMZP;Female;0;No;31;Fiber optic;Yes;Yes;One year;Mailed check;92.75;2875.25;No
+3265-DHJPG;Female;0;Yes;9;Fiber Optic;No;Yes;Month-to-month;Bank transfer;90.35;813.15;No
+1932-HPKTZ;Female;0;No;6;Fiber optic;No;No;Month-to-month;Electronic check;95.0;570.0;Yes
+2351-KCKTR;Female;0;No;72;dsl;Yes;Yes;M2M;Mailed check;66.35;4777.2;No
+2707-CLGPN;Male;0;No;45;Fiber optic;No;No;Month-to-month;Electronic check;90.8;4086.0;Yes
+9119-BGHTC;Female;0;Yes;42;Fiber Optic;No;Yes;Month-to-month;Mailed check;100.8;4233.6;Yes
+7300-XPZCT;F;0;No;13;Fiber optic;No;No;month-to-month;Electronic check;100.3;1303.9;Yes
+7599-XCQJF;Female;1;Yes;13;Fiber Optic;No;No;M2M;Electronic check;91.8;1193.4;Yes
+1483-GLCPT;Male;0;Yes;50;Fiber optic;Yes;Yes;one year;Bank transfer;80.85;4042.5;Yes
+9607-JXLMR;female;0;Yes;22;No;;;One year;Electronic check;19.2;422.4;No
+3990-KVBZV;female;1;Yes;1;Fiber optic;No;No;Month-to-month;Credit card;81.2;81.2;No
+3506-VFLNH;Female;0;No;1;DSL;Yes;No;Month-to-month;Credit card;61.1;61.1;No
+2062-MWCZF;Male;0;No;13;Fiber optic;No;No;Month-to-month;Credit card;76.05;988.65;Yes
+4742-SFQWX;male;0;No;66;No;;;Two year;Credit card;19.6;1293.6;No
+8444-QFGKW;Male;0;No;22;Fiber optic;Yes;Yes;One year;Bank transfer;103.75;2282.5;No
+8915-SSMJB;Female;0;No;4;DSL;No;Yes;month-to-month;Electronic check;48.25;193.0;Yes
+7602-GXQPV;Male;0;No;13;DSL;No;No;Monthly;Electronic check;54.6;709.8;Yes
+1667-MSZJH;Female;0;Yes;1;DSL;No;No;Month-to-month;Electronic check;63.6;63.6;No
+8688-BWZDW;Male;0;Yes;52;Fiber optic;Yes;Yes;Two year;Electronic check;101.7;5288.4;No
+2832-JQCTW;Male;0;Yes;33;Fiber optic;No;Yes;One year;Mailed check;94.05;3103.65;No
+8831-ZLGDF;Male;0;No;48;DSL;Yes;Yes;One year;Bank transfer;60.15;2887.2;No
+2558-RTHBN;Male;0;Yes;50;Fiber optic;No;No;One year;Electronic check;91.95;4597.5;No
+6860-GZGBB;Female;0;Yes;47;No;;;Two year;Bank transfer;19.65;923.55;No
+4801-QQFZB;Female;0;No;26;Fiber optic;No;No;Month-to-month;Mailed check;91.5;2379.0;Yes
+2841-RMXHM;Male;0;Yes;11;No;;;One year;Credit card;20.2;222.2;Yes
+5611-WPMBL;Female;0;No;13;No;;;One year;Mailed check;20.65;268.45;No
+7685-FQFFK;M;0;No;72;DSL;No;Yes;One year;Credit card;55.7;4010.4;No
+2305-CQWCZ;Female;0;No;8;Fiber optic;No;No;Month-to-month;Electronic check;82.2;657.6;Yes
+7901-DJKBM;Female;0;Yes;11;Fiber optic;No;No;month-to-month;Electronic check;88.45;972.95;Yes
+1195-XMFDS;Female;0;Yes;39;No;;;One year;Mailed check;19.15;746.85;No
+1166-GKPSP;Male;0;Yes;12;Fiber Optic;No;No;Month-to-month;Electronic check;72.4;868.8;Yes
+5335-RJLXK;Male;0;No;22;No;;;One year;Mailed check;19.8;435.6;No
+4076-ZKMPH;Male;0;No;9;Fiber optic;No;Yes;Month-to-month;Electronic check;93.5;841.5;No
+2216-MCQMC;Male;0;No;59;Fiber optic;No;No;One year;Electronic check;-85.2;5026.8;No
+4972-QZLFR;Male;0;No;18;DSL;No;No;Month-to-month;Mailed check;51.95;935.1;No
+9058-BFVMT;Male;0;Yes;48;DSL;No;No;Month-to-month;Electronic check;47.05;2258.4;yes
+5398-KSTRD;Male;0;Yes;4;Fiber optic;No;No;Month-to-month;Mailed check;84.45;337.8;Yes
+3827-NZQDG;Male;0;No;11;Fiber optic;No;No;Month-to-month;Mailed check;73.25;805.75;Yes
+7801-MWFMG;Male;0;Yes;57;Fiber optic;No;No;One year;Bank transfer;100.9;5751.3;0
+9628-PZQPV;Male;0;No;37;DSL;Yes;Yes;Month-to-month;Mailed check;63.15;2336.55;No
+7759-ZLJPP;Male;0;No;33;DSL;No;No;One year;Mailed check;43.1;1422.3;No
+3148-JLCTN;Male;0;Yes;19;No;;;Month-to-month;Electronic check;20.95;398.05;Yes
+7167-ZRSSN;Female;0;Yes;17;DSL;No;Yes;Month-to-month;Electronic check;48.15;818.55;No
+1983-GZGRT;Female;0;No;24;DSL;No;No;Month-to-month;Mailed check;42.7;1024.8;Yes
+4964-LLCGW;Female;0;No;32;Fiber optic;No;No;Month-to-month;Electronic check;100.7;3222.4;Yes
+2069-KQLXG;Female;0;Yes;41;Fiber optic;No;No;Month-to-month;Credit card;94.05;3856.05;Yes
+6275-CHVZR;Male;0;Yes;47;fiber optic;No;Yes;Two year;Electronic check;88.45;4157.15;No
+7973-RMMMB;Female;0;Yes;38;No;;;One year;Bank transfer;20.8;790.4;No
+6424-HHZXP;Female;0;No;13;DSL;No;No;Month-to-month;Electronic check;58.45;759.85;Yes
+3256-JZCKT;Male;0;No;69;DSL;Yes;Yes;Two year;Credit card;60.05;4143.45;0
+3484-ZLCBN;Female;1;No;1;Fiber optic;No;Yes;Month-to-month;Electronic check;98.3;98.3;Yes
+7619-GRMZQ;M;0;Yes;45;Fiber optic;Yes;No;two year;Bank transfer;87.85;3953.25;No
+6842-MHGNG;Male;0;No;44;DSL;Yes;No;Two year;Bank transfer;53.9;2371.6;No
+4495-BFJJG;Male;0;No;25;Fiber optic;No;Yes;Month-to-month;Mailed check;74.55;1863.75;no
+8114-QSSZC;Male;0;Yes;57;Fiber optic;Yes;Yes;Two year;Credit card;76.35;4351.95;No
+5565-JCCXT;Male;1;No;25;fiber optic;No;No;Month-to-month;Electronic check;88.45;2211.25;No
+3493-NLMLV;Male;0;Yes;36;DSL;Yes;Yes;One year;Mailed check;60.2;2167.2;No
+7361-SWWFW;Female;1;No;68;DSL;Yes;Yes;Two year;Bank transfer;68.2;4637.6;No
+3647-WTCQV;Female;1;No;68;DSL;No;No;One year;Bank transfer;54.9;3733.2;No
+7373-FMWHW;Female;1;No;36;Fiber optic;Yes;No;Month-to-month;Mailed check;90.85;3270.6;Yes
+5604-RTBLT;Female;0;Yes;61;No;;;Two year;Bank transfer;20.6;1256.6;No
+5504-KRCMS;Female;0;Yes;54;No;;;One year;Mailed check;19.6;1058.4;No
+1642-XBNZG;Female;1;Yes;40;Fiber optic;Yes;Yes;month-to-month;Electronic check;103.2;4128.0;No
+7137-WXQGH;Male;0;No;65;No;;;One year;Bank transfer;19.7;1280.5;No
+9653-FWCKS;Female;0;Yes;24;DSL;No;No;One year;Mailed check;59.2;1420.8;Yes
+7471-CFXBG;Female;0;No;58;No;;;One year;Mailed check;20.65;1197.7;No
+8445-SJPBG;Male;1;Yes;15;DSL;No;No;Month-to-month;Mailed check;51.0;765.0;No
+8025-NCCCT;Male;1;No;1;No;;;One year;Credit card;20.0;20.0;No
+4796-SSCKF;Female;0;No;56;Fiber optic;Yes;Yes;Two year;Mailed check;98.95;5541.2;Yes
+9962-MNWDQ;Female;1;Yes;26;DSL;Yes;No;Month-to-month;Mailed check;55.6;1445.6;No
+1106-HKBZZ;Male;0;Yes;67;No;;;Two year;Credit card;19.5;1306.5;No
+3075-PKDVW;male;0;No;72;Fiber optic;Yes;No;One year;Credit card;87.45;6296.4;No
+7324-VVWMV;Male;0;Yes;14;DSL;Yes;Yes;Two year;Bank transfer;54.95;769.3;No
+8894-NGKKZ;Female;0;Yes;49;DSL;No;Yes;one year;Electronic check;57.65;2824.85;No
+8524-ZMZCP;Female;0;No;44;fiber optic;No;Yes;Month-to-month;Credit card;92.15;4054.6;No
+4905-MFWFD;Female;0;No;2;Fiber optic;No;No;Month-to-month;Mailed check;95.95;191.9;Yes
+5984-RHLGG;Male;0;No;65;Fiber optic;Yes;Yes;One year;Mailed check;82.7;5375.5;No
+3346-TDCHF;F;0;No;5;DSL;No;No;Month-to-month;Mailed check;62.05;310.25;Yes
+6601-FFMQJ;Female;0;No;48;No;;;One year;Credit card;20.5;984.0;No
+6291-SRZFC;Male;0;Yes;41;No;;;Two year;Bank transfer;19.35;793.35;No
+2441-RZQRD;Female;0;Yes;41;DSL;Yes;Yes;One year;Credit card;54.65;2240.65;No
+2501-NHDJW;Male;0;Yes;13;DSL;No;No;One year;Credit card;59.25;770.25;No
+3469-ZZXLG;Female;0;No;60;Fiber optic;No;No;One year;Credit card;72.1;4326.0;No
+6581-FZPDJ;M;0;Yes;20;Fiber optic;No;Yes;Month-to-month;Bank transfer;89.1;1782.0;No
+6069-JBHGF;Male;0;Yes;1;Fiber optic;No;Yes;One year;Bank transfer;74.9;74.9;No
+5433-MXRQC;Male;0;Yes;32;DSL;No;Yes;Month-to-month;Electronic check;52.9;1692.8;No
+1041-LVJTF;Male;0;Yes;53;Fiber optic;Yes;No;Two year;Electronic check;82.95;4396.35;No
+7503-VJMXJ;Male;0;Yes;13;Fiber optic;No;No;Month-to-month;Mailed check;85.55;1112.15;Yes
+8491-HBRWX;Female;0;Yes;15;Fiber optic;No;No;Month-to-month;Electronic check;91.6;1374.0;No
+1876-CPLHH;Female;0;No;12;No;;;Month-to-month;Electronic check;19.0;228.0;yes
+5386-XHKSN;Male;1;No;28;No;;;Two year;Credit card;19.5;546.0;No
+5555-HLWSH;female;0;No;72;No;;;Two year;Credit card;20.2;1454.4;No
+5078-ZDWMW;Female;0;Yes;5;Fiber optic;Yes;No;Month-to-month;Electronic check;87.6;438.0;Yes
+9380-DGZQC;Male;0;No;14;Fiber optic;No;No;Month-to-month;Electronic check;98.45;1378.3;Yes
+1291-WXPRH;Male;1;Yes;53;Fiber Optic;No;No;Two year;Credit card;84.25;4465.25;No
+8963-MBDQZ;Female;0;Yes;65;No;;;Two year;Mailed check;19.15;1244.75;No
+8156-XMCST;Female;0;Yes;45;Fiber optic;No;Yes;One year;Credit card;94.95;4272.75;0
+9377-QRLKB;Female;0;No;6;Fiber optic;Yes;No;Month-to-month;Credit card;75.45;452.7;No
+3554-GSKGF;Female;0;Yes;21;Fiber optic;No;No;Month-to-month;Electronic check;71.05;1492.05;No
+5228-FLKFV;Male;0;Yes;28;Fiber optic;No;No;Month-to-month;Electronic check;74.65;2090.2;No
+7799-CQFQM;Female;0;No;50;Fiber optic;No;Yes;Two year;Electronic check;89.55;4477.5;No
+7442-WDRZV;Female;1;Yes;12;DSL;No;No;Month-to-month;Mailed check;59.5;714.0;No
+4658-KDDRP;Female;0;No;49;Fiber optic;No;No;Two year;Electronic check;75.0;3675.0;No
+3349-MKZRW;Male;0;No;46;DSL;Yes;Yes;Two year;Mailed check;63.85;2937.1;no
+3062-SLJQC;Male;0;Yes;23;Fiber Optic;No;Yes;Month-to-month;Electronic check;85.0;1955.0;Yes
+6775-FZTQQ;Male;0;Yes;62;Fiber optic;No;No;Month-to-month;Mailed check;72.15;4473.3;Yes
+8210-KTTPR;Male;0;Yes;26;DSL;No;No;M2M;Credit card;59.25;1540.5;Yes
+9052-RJXQK;Female;0;Yes;0;Fiber optic;Yes;Yes;Month-to-month;Mailed check;86.25;0.0;No
+3072-DXKPN;Male;0;No;18;No;;;Month-to-month;Electronic check;19.05;342.9;No
+2785-XCHFR;Female;0;Yes;9;Fiber optic;No;No;Month-to-month;Bank transfer;77.0;693.0;Yes
+1312-DZFCJ;Female;0;No;53;No;;;Two year;Bank transfer;20.0;1060.0;No
+1423-ZPJZS;Male;0;No;4;Fiber optic;Yes;Yes;month-to-month;Mailed check;76.8;307.2;Yes
+1275-HZBHL;Male;0;No;37;No;;;2 year;Bank transfer;21.0;777.0;No
+4509-CNMXM;Male;0;Yes;44;Fiber optic;Yes;No;2 year;Credit card;92.25;4059.0;No
+8757-RPLHW;female;0;Yes;31;Fiber optic;Yes;No;one year;Bank transfer;97.55;3024.05;no
+3834-VRTGZ;Male;0;No;61;Fiber optic;No;Yes;Two year;Bank transfer;89.4;5453.4;No
+1571-MDKLL;Female;0;No;27;Fiber optic;No;No;Month-to-month;Credit card;98.25;2652.75;No
+3628-PHPZL;Female;0;No;33;DSL;Yes;Yes;Two year;Electronic check;47.65;1572.45;No
+6292-NPDMW;Female;0;Yes;53;DSL;Yes;No;Two year;Electronic check;60.4;3201.2;No
+7489-CLGFF;Female;0;No;35;Fiber optic;No;Yes;Two year;Electronic check;77.6;2716.0;No
+3309-SXCXT;Male;0;Yes;42;No;;;Two year;Bank transfer;19.9;835.8;No
+5131-WCQQZ;Male;0;No;29;DSL;No;No;month-to-month;Electronic check;45.4;1316.6;Yes
+4819-JQPSR;Female;0;No;6;Fiber Optic;No;No;Month-to-month;Electronic check;81.8;490.8;Yes
+2523-FFQBL;Male;0;Yes;4;DSL;No;No;Month-to-month;Mailed check;44.9;179.6;No
+7824-WMHDV;Female;0;Yes;49;No;;;Two year;Electronic check;20.8;1019.2;0
+4017-XPHNF;Male;0;Yes;36;DSL;Yes;No;One year;Credit card;58.4;2102.4;No
+7256-RXKBB;Female;0;Yes;47;DSL;No;No;One year;Bank transfer;47.25;2220.75;No
+7410-JPDJW;Female;0;Yes;5;Fiber Optic;No;No;Month-to-month;Electronic check;72.1;360.5;Yes
+5450-ZLWTR;Male;0;No;1;Fiber optic;Yes;No;Month-to-month;Electronic check;102.1;102.1;Yes
+6644-TQXKN;Male;0;No;66;No;;;Month-to-month;Electronic check;19.35;1277.1;No
+6643-MSXWR;Male;0;No;72;No;;;2 year;Mailed check;20.65;1486.8;No
+5943-ZRDCJ;Female;0;No;25;No;;;Month-to-month;Electronic check;19.05;476.25;No
+2574-JWWQX;Female;0;Yes;72;No;;;Month-to-month;Bank transfer;19.55;1407.6;No
+1540-XSXRT;Female;0;No;43;Fiber optic;Yes;Yes;Month-to-month;Mailed check;98.5;4235.5;Yes
+9046-TPHVG;Male;0;Yes;45;dsl;No;No;One year;Mailed check;52.8;2376.0;0
+3491-LMJBP;Female;0;Yes;39;Fiber optic;No;No;Two year;Bank transfer;90.25;3519.75;No
+4341-ZCCSZ;M;0;Yes;57;Fiber optic;Yes;Yes;Two year;Mailed check;89.95;5127.15;No
+6473-FDBNB;Female;0;No;2;DSL;No;Yes;Month-to-month;Mailed check;48.0;96.0;Yes
+2790-TMSPR;Male;0;Yes;47;dsl;Yes;No;One year;Mailed check;53.2;2500.4;No
+8580-QJDTC;Female;0;Yes;4;DSL;Yes;No;Month-to-month;Electronic check;51.1;204.4;Yes
+3849-HJMHQ;Male;0;No;5;No;;;Month-to-month;Credit card;19.35;96.75;No
+4494-LQSKN;Female;0;Yes;55;No;;;Two year;Credit card;20.4;1122.0;no
+5491-MXHBX;Male;1;No;27;No;;;One year;Mailed check;20.55;554.85;No
+8579-CFGNP;F;0;No;20;Fiber optic;No;Yes;Month-to-month;Bank transfer;88.8;1776.0;Yes
+6348-VRZWP;Male;0;Yes;53;Fiber optic;No;Yes;One year;Electronic check;74.55;3951.15;No
+4958-NQVKW;Female;0;No;13;Fiber optic;No;No;Month-to-month;Bank transfer;95.85;1246.05;no
+4821-TDMZQ;Male;0;Yes;72;DSL;Yes;Yes;One year;Bank transfer;55.55;3999.6;0
+4998-MMRQD;M;0;No;6;Fiber optic;No;Yes;Month-to-month;Electronic check;79.25;475.5;No
+3789-GGRKG;Male;0;Yes;37;No;;;1 year;Credit card;19.5;721.5;No
+5759-DHPWG;Female;0;Yes;15;DSL;No;No;Month-to-month;Electronic check;50.95;764.25;No
+1848-PDSTP;Female;0;No;32;No;;;One year;Credit card;19.7;630.4;No
+9486-CSGVQ;Male;0;Yes;1;dsl;No;Yes;Month-to-month;Electronic check;56.1;56.1;Yes
+5337-VVCTR;Male;0;Yes;17;Fiber optic;No;Yes;Month-to-month;Credit card;91.2;1550.4;Yes
+4791-QTFLK;Female;0;No;40;DSL;No;Yes;Two year;Credit card;63.5;2540.0;no
+1974-ZVFZL;Male;0;No;72;No;;;One year;Mailed check;19.95;1436.4;No
+2771-LXCZG;Female;0;No;1;No;;;Month-to-month;Mailed check;20.5;20.5;1
+7545-JMVWD;Male;0;No;23;DSL;Yes;No;Month-to-month;Electronic check;67.35;1549.05;No
+3664-HGJLW;Female;0;Yes;29;Fiber optic;Yes;Yes;Two year;Credit card;102.85;2982.65;No
+2783-MBSRF;Female;0;Yes;39;DSL;Yes;No;One year;Mailed check;63.05;2458.95;No
+8864-BQRFR;Female;0;No;24;No;;;One year;Electronic check;20.85;500.4;No
+6397-NCXZW;Female;0;Yes;40;Fiber optic;No;Yes;One year;Bank transfer;96.15;3846.0;No
+1246-WWFCM;female;0;No;35;Fiber optic;Yes;Yes;One year;Electronic check;82.35;2882.25;No
+7211-KBKBF;Female;0;No;3;Fiber optic;Yes;Yes;Month-to-month;Electronic check;95.4;286.2;No
+2285-GTBPJ;Female;1;Yes;19;DSL;Yes;Yes;Month-to-month;Mailed check;68.2;1295.8;No
+6148-PKDMX;male;1;No;12;DSL;Yes;No;Month-to-month;Mailed check;55.3;663.6;1
+2780-SWVVC;Male;0;No;46;No;;;Two year;Electronic check;19.85;913.1;No
+1087-LPXNT;Male;0;Yes;60;DSL;No;Yes;Two year;Mailed check;62.95;3777.0;No
+6936-GTXRC;Female;0;Yes;7;Fiber optic;Yes;No;Month-to-month;Mailed check;95.25;666.75;Yes
+1052-DPFCK;Female;0;Yes;6;No;;;Month-to-month;Electronic check;19.4;116.4;No
+1580-TGXGR;Female;0;No;63;Fiber optic;No;No;Two year;Credit card;96.4;6073.2;No
+4989-PRBBR;Male;0;No;72;DSL;No;No;Month-to-month;Bank transfer;52.95;3812.4;Yes
+3553-KZJGH;Male;0;No;10;Fiber optic;Yes;No;Month-to-month;Mailed check;76.3;763.0;Yes
+3282-NSXCS;Male;1;Yes;67;Fiber optic;No;Yes;Two year;Credit card;94.35;6321.45;Yes
+1605-SKLFN;Female;1;No;4;DSL;Yes;Yes;Month-to-month;Electronic check;52.6;210.4;No
+5289-NMTBF;Male;0;Yes;15;No;;;Month-to-month;Bank transfer;20.0;300.0;No
+7331-KTKDB;Male;0;Yes;46;DSL;No;No;Month-to-month;Mailed check;47.3;2175.8;No
+3589-QQGTD;Male;1;No;45;DSL;Yes;Yes;One year;Mailed check;62.95;2832.75;No
+5743-HDSQS;Male;0;Yes;48;DSL;Yes;No;One year;Credit card;44.1;2116.8;No
+3032-BDDDP;Female;0;No;59;Fiber optic;No;No;Month-to-month;Electronic check;76.5;4513.5;Yes
+2228-BWCKS;Male;0;Yes;41;Fiber optic;No;Yes;Month-to-month;Electronic check;97.85;4011.85;No
+5480-MZKMK;Female;0;Yes;6;No;;;Month-to-month;Mailed check;20.65;123.9;Yes
+5631-WJJBT;M;0;No;55;Fiber optic;Yes;No;Month-to-month;Electronic check;97.65;5370.75;0
+2843-LTTTF;Female;0;No;55;Fiber optic;Yes;No;One year;Bank transfer;83.25;4578.75;No
+6188-VGHCS;Female;0;No;5;Fiber Optic;Yes;Yes;Month-to-month;Mailed check;82.4;412.0;0
+7120-HBLPL;Female;0;No;43;DSL;Yes;No;Two year;Electronic check;65.55;2818.65;No
+3799-ZJTLQ;M;0;No;58;DSL;Yes;No;One year;Mailed check;62.6;3630.8;No
+7630-VTNTV;Female;0;Yes;58;No;;;One year;Mailed check;19.95;1157.1;No
+6403-GQPXJ;Female;0;No;49;DSL;Yes;No;One year;Credit card;51.4;2518.6;No
+8646-DZDCS;Female;0;No;62;fiber optic;No;No;One year;Mailed check;90.35;5601.7;No
+9677-LNWGG;Female;0;No;23;DSL;Yes;No;Month-to-month;Bank transfer;44.7;1028.1;No
+4195-CMLNB;Male;0;No;14;DSL;Yes;No;Month-to-month;Bank transfer;54.35;760.9;No
+5241-NGCWV;Male;0;Yes;53;No;;;Two year;Bank transfer;19.95;1057.35;No
+7271-FQTFL;Male;0;No;10;No;;;Month-to-month;Mailed check;19.65;196.5;No
+8593-GBVZJ;Female;0;Yes;60;dsl;Yes;Yes;two year;Electronic check;65.35;3921.0;No
+4186-BNSLB;Male;0;No;18;DSL;No;Yes;One year;Bank transfer;68.0;1224.0;No
+2382-DQTKQ;Female;0;Yes;70;DSL;No;No;Two year;Bank transfer;58.5;4095.0;No
+7779-PQVZS;Female;0;No;31;Fiber optic;No;No;Month-to-month;Bank transfer;93.75;2906.25;yes
+2936-FKZXW;Female;0;Yes;72;DSL;No;No;Two year;Credit card;57.6;4147.2;No
+2859-ZFKRG;Female;1;Yes;34;DSL;Yes;Yes;Month-to-month;Electronic check;63.95;2174.3;No
+4802-WZHNV;Male;0;Yes;42;Fiber optic;No;No;Month-to-month;Electronic check;99.1;4162.2;No
+5546-DPJSL;Female;0;No;31;DSL;No;No;Month-to-month;Credit card;51.3;1590.3;No
+9296-THBMF;Male;0;No;4;Fiber optic;No;No;Month-to-month;Bank transfer;96.95;387.8;Yes
+2660-JMTKV;F;0;No;2;DSL;No;Yes;Month-to-month;Electronic check;58.1;116.2;Yes
+7063-FMNTW;Male;0;Yes;6;Fiber optic;Yes;No;Month-to-month;Credit card;98.65;591.9;Yes
+4607-JQHML;Female;0;Yes;53;Fiber optic;Yes;No;One year;Credit card;75.15;3982.95;No
+1632-ZTZZD;Female;0;No;50;DSL;No;Yes;Two year;Bank transfer;52.1;2605.0;No
+1908-SMFMX;Female;1;Yes;72;Fiber optic;No;Yes;two year;Mailed check;82.6;5947.2;No
+1088-MGRTP;Male;0;Yes;12;Fiber optic;No;No;Month-to-month;Credit card;81.0;972.0;Yes
+3327-NGHGN;Male;0;No;52;DSL;No;Yes;Two year;Electronic check;64.1;3333.2;No
+2722-FPGTG;Male;0;No;10;DSL;Yes;No;One year;Mailed check;55.7;557.0;Yes
+1361-QBTKB;Male;0;Yes;1;No;;;Month-to-month;Electronic check;19.9;19.9;No
+2149-SSMXR;Male;1;No;12;Fiber optic;No;Yes;Month-to-month;Credit card;76.75;921.0;Yes
+5644-LTNMV;Male;0;Yes;34;Fiber optic;No;No;Month-to-month;Bank transfer;78.15;2657.1;No
+8477-VPNPT;Female;0;No;8;DSL;No;Yes;Month-to-month;Credit card;44.7;357.6;Yes
+4986-SCVHD;Male;0;No;72;No;;;Two year;Credit card;19.1;1375.2;No
+7581-LQVBR;Female;0;No;2;Fiber optic;No;No;Month-to-month;Electronic check;75.0;150.0;No
+9105-NRDGD;Male;0;No;55;Fiber optic;Yes;No;Two year;Electronic check;97.45;5359.75;No
+2935-HNWKG;Female;1;No;72;DSL;Yes;No;Month-to-month;Electronic check;49.05;3531.6;No
+2916-BDKZB;Male;0;Yes;3;Fiber optic;No;Yes;month-to-month;Electronic check;93.1;279.3;Yes
+2432-BZXPN;Male;0;No;72;Fiber optic;Yes;No;Month-to-month;Mailed check;89.7;6458.4;No
+3514-XTCPN;Female;0;Yes;25;Fiber optic;No;No;One year;Mailed check;89.85;2246.25;Yes
+5454-TJKQF;Female;0;No;41;DSL;Yes;Yes;One year;Credit card;49.95;2047.95;No
+6261-LBMJZ;Female;0;No;29;No;;;Two year;Mailed check;19.25;558.25;No
+9591-TTNRG;Male;1;No;16;DSL;No;No;Month-to-month;Bank transfer;56.25;900.0;No
+3882-MSMQT;Female;0;No;10;Fiber optic;Yes;No;Month-to-month;Electronic check;102.85;1028.5;No
+7811-RKZJQ;Female;0;No;22;DSL;No;Yes;Month-to-month;Credit card;56.6;1245.2;No
+9068-NGPDR;Female;0;No;13;dsl;Yes;Yes;Month-to-month;Electronic check;64.95;844.35;No
+6878-MWGCD;Male;0;Yes;36;No;;;Month-to-month;Electronic check;20.0;720.0;No
+5073-FBRNG;Female;0;No;23;Fiber optic;Yes;No;Monthly;Mailed check;95.05;2186.15;No
+3231-KRKFL;Male;0;Yes;19;No;;;month-to-month;Electronic check;19.25;365.75;No
+6919-XTTWZ;Female;0;Yes;72;Fiber optic;Yes;No;Two year;Bank transfer;-81.35;5857.2;No
+7985-XGXJW;Female;1;No;0;DSL;No;No;Month-to-month;Electronic check;44.4;0.0;No
+9390-GNPWK;Male;0;No;13;DSL;No;No;month-to-month;Electronic check;63.3;822.9;No
+6855-RSQJW;Female;0;No;71;No;;;One year;Mailed check;20.55;1459.05;No
+8114-ZKJVK;Female;0;No;42;DSL;Yes;Yes;Two year;Bank transfer;69.8;2931.6;No
+7228-GSFNF;Female;0;Yes;43;DSL;No;No;Two year;Credit card;42.95;1846.85;No
+7721-CJHZM;F;0;Yes;1;Fiber optic;Yes;No;Monthly;Mailed check;79.1;79.1;Yes
+7141-MZQFK;Male;0;Yes;10;Fiber optic;Yes;No;Month-to-month;Bank transfer;80.35;803.5;No
+4821-BMKMG;Male;0;No;33;Fiber Optic;Yes;No;M2M;Bank transfer;87.7;2894.1;No
+5943-ZRDCJ;F;0;No;25;No;;;Month-to-month;Electronic check;19.05;476.25;No
+7507-MRNHM;male;1;No;16;No;;;Month-to-month;Mailed check;19.7;315.2;No
+8763-XQLPM;Male;1;No;33;fiber optic;No;No;Month-to-month;Electronic check;72.0;2376.0;Yes
+4555-QSZST;Female;1;Yes;3;fiber optic;No;No;Month-to-month;Electronic check;72.7;218.1;Yes
+1600-RXHZK;Male;0;No;11;Fiber optic;No;Yes;Month-to-month;Bank transfer;85.4;939.4;no
+7755-NHBZJ;male;0;Yes;9;Fiber optic;No;No;Monthly;Credit card;91.45;823.05;No
+8581-QNCZR;Male;0;No;62;DSL;No;No;One year;Credit card;43.05;2669.1;No
+4481-RWNQD;Female;0;Yes;41;No;;;One year;Credit card;20.95;858.95;No
+2795-NRPVN;Male;0;Yes;61;DSL;Yes;Yes;One year;Credit card;55.95;3412.95;No
+5492-PDNLJ;Female;0;No;5;Fiber optic;No;No;Month-to-month;Bank transfer;98.8;494.0;Yes
+3598-GQJSD;Male;0;Yes;8;Fiber optic;No;Yes;One year;Credit card;93.15;745.2;No
+1064-HHXJD;Male;0;No;22;Fiber optic;No;Yes;One year;Mailed check;88.0;1936.0;No
+4207-KGBVG;Male;0;Yes;11;DSL;No;No;Month-to-month;Electronic check;49.4;543.4;Yes
+6688-GDQBM;Male;0;No;61;DSL;Yes;No;One year;Credit card;44.5;2714.5;No
+5925-TNRRH;Female;0;No;4;DSL;No;Yes;Month-to-month;Mailed check;4845;193.8;Yes
+8124-LZPFF;Female;0;No;53;Fiber optic;No;No;Month-to-month;Electronic check;81.05;4295.65;Yes
+4482-LBRVN;Female;0;Yes;52;DSL;No;No;Two year;Electronic check;60.05;3122.6;No
+1047-QGDGB;Female;1;No;48;DSL;Yes;No;Two year;Electronic check;59.1;2836.8;No
+9395-FDTMN;Male;0;No;36;DSL;Yes;Yes;Two year;Credit card;64.7;2329.2;No
+7069-ZJGDH;Male;1;Yes;72;Fiber optic;Yes;Yes;Two year;Credit card;94.85;6829.2;No
+5207-DGKNT;Male;0;Yes;54;Fiber optic;No;Yes;Two year;Credit card;90.6;4892.4;No
+8800-HNLCX;Female;0;Yes;71;DSL;No;No;Month-to-month;Bank transfer;60.1;4267.1;No
+1428-WVSTQ;Female;1;No;58;DSL;No;No;Month-to-month;Electronic check;56.95;3303.1;No
+9159-FGZPM;Male;0;Yes;32;Fiber optic;Yes;No;M2M;Electronic check;88.1;2819.2;0
+4966-PQXLL;Female;1;Yes;50;No;;;Two year;Bank transfer;20.8;1040.0;No
+4275-MTRXS;Male;1;No;51;No;;;Two year;Bank transfer;19.45;991.95;No
+7667-ZDTNV;F;0;Yes;3;Fiber optic;Yes;No;Month-to-month;Electronic check;85.75;257.25;1
+3216-PLGTH;Male;1;Yes;46;Fiber optic;Yes;Yes;Two year;Mailed check;102.7;4724.2;No
+5221-ZZNRK;female;1;No;46;DSL;No;No;Month-to-month;Electronic check;53.1;2442.6;1
+6351-FCQXN;female;1;No;25;Fiber optic;Yes;No;Month-to-month;Electronic check;80.4;2010.0;No
+3133-FJQPT;Male;0;No;49;Fiber optic;Yes;Yes;Two year;Bank transfer;76.1;3728.9;No
+1572-FVMZH;Female;0;Yes;3;Fiber optic;No;No;Month-to-month;Credit card;92.9;278.7;Yes
+4942-NGCRQ;Female;0;No;72;Fiber optic;Yes;Yes;Two year;Credit card;87.85;6325.2;No
+9243-QTVRD;Male;0;Yes;72;No;;;Two year;Credit card;19.25;1386.0;No
+8318-HBJGC;Female;0;No;14;DSL;No;No;Month-to-month;Electronic check;53.8;753.2;Yes
+6061-GDPXK;Male;0;No;60;Fiber optic;No;No;Two year;Mailed check;98.8;5928.0;No
+6736-PCWJL;Female;0;No;20;Fiber optic;No;Yes;1 year;Mailed check;74.2;1484.0;No
+9145-JKHFP;female;0;Yes;9;DSL;Yes;Yes;Month-to-month;Electronic check;49.3;443.7;No
+7890-GWCDB;Male;0;Yes;72;No;;;Two year;Mailed check;20.4;1468.8;No
+5596-ZJNJN;Female;0;Yes;57;DSL;Yes;No;Two year;Bank transfer;54.7;3117.9;No
+1120-SSXJR;Male;0;No;41;Fiber optic;Yes;Yes;One year;Credit card;96.85;3970.85;No
+5368-PHVGK;Male;0;No;22;No;;;One year;Credit card;20.75;456.5;No
+7423-QQGJL;Female;0;Yes;57;No;;;Two year;Credit card;20.3;1157.1;No
+4524-SRWLZ;Male;0;No;16;No;;;Month-to-month;Electronic check;20.9;334.4;No
+4223-JCLRZ;Male;0;No;38;No;;;Two year;Mailed check;19.15;727.7;No
+1005-DFQRV;Female;1;No;4;Fiber optic;No;No;Month-to-month;Credit card;90.1;360.4;yes
+1057-SDBSJ;Female;0;Yes;26;Fiber optic;Yes;Yes;Two year;Credit card;97.75;2541.5;No
+1493-GWMFW;Male;1;Yes;53;DSL;No;No;Month-to-month;Bank transfer;65.65;3479.45;Yes
+4989-DLTRZ;Female;0;Yes;31;Fiber optic;Yes;No;Month-to-month;Mailed check;86.75;2689.25;Yes
+2695-RVXLP;M;0;Yes;27;DSL;Yes;Yes;One year;Credit card;58.3;1574.1;No
+9742-CNJML;Male;0;No;68;DSL;No;No;1 year;Electronic check;57.0;3876.0;No
+6386-MDKKH;Male;0;No;55;DSL;Yes;Yes;Two year;Bank transfer;55.3;3041.5;No
+6419-CCGKP;Female;0;No;14;Fiber optic;No;No;Month-to-month;Mailed check;76.4;1069.6;No
+8654-XBWPG;Male;0;No;19;Fiber optic;No;No;Month-to-month;Electronic check;84.55;1606.45;Yes
+1633-WBDLZ;Male;0;Yes;45;Fiber optic;Yes;No;Two year;Credit card;98.45;4430.25;No
+4608-HHRFW;Male;1;Yes;44;DSL;Yes;No;One year;Credit card;45.55;2004.2;No
+3243-ZFJKV;Female;0;No;72;No;;;Month-to-month;Mailed check;19.15;1378.8;No
+6700-DZTGP;Male;0;Yes;61;Fiber optic;No;Yes;One year;Mailed check;100.2;6112.2;No
+4792-SZXSN;Female;0;Yes;49;Fiber optic;Yes;No;Two year;Bank transfer;99.9;4895.1;No
+2760-FSDPV;Female;0;No;60;DSL;Yes;No;Two year;Credit card;57.75;3465.0;No
+3339-XNFSS;Female;0;No;71;DSL;Yes;No;One year;Mailed check;67.85;4817.35;No
+4609-CWMFR;M;0;Yes;6;DSL;No;No;Month-to-month;Electronic check;64.1;384.6;No
+7206-XLXTZ;M;0;No;16;No;;;Month-to-month;Credit card;20.25;324.0;1
+1589-JNFPG;Male;1;No;69;DSL;No;No;Two year;Credit card;58.55;4039.95;No
+4523-ZZPGH;Male;0;No;72;Fiber Optic;Yes;No;Two year;Credit card;80.45;5792.4;No
+8704-NQRGR;Female;0;No;47;DSL;No;No;One year;Mailed check;52.5;2467.5;No
+1342-LRVZH;Male;0;No;6;DSL;Yes;No;Month-to-month;Electronic check;64.0;384.0;No
+9457-QBRVR;Female;0;Yes;4;DSL;No;No;Month-to-month;Mailed check;62.6;250.4;1
+5963-CKZPZ;Male;1;No;20;DSL;No;No;Month-to-month;Mailed check;49.35;987.0;No
+4569-JFDQJ;Male;1;No;56;Fiber optic;No;Yes;Two year;Mailed check;90.25;5054.0;No
+4828-VWKCG;Male;0;Yes;58;Fiber optic;Yes;No;Two year;Credit card;94.5;5481.0;No
+7482-LXHBV;Male;1;No;4;Fiber optic;No;No;Month-to-month;Electronic check;90.45;361.8;Yes
+9860-LWXXZ;Female;0;No;39;Fiber optic;Yes;No;One year;Mailed check;80.2;3127.8;Yes
+1162-MXWJX;Female;1;No;4;DSL;No;Yes;Month-to-month;Electronic check;58.05;232.2;No
+4418-TLZKN;Female;0;Yes;8;Fiber optic;No;Yes;Month-to-month;Electronic check;102.95;823.6;Yes
+2890-NPNGW;Female;0;No;44;Fiber optic;Yes;Yes;One year;Credit card;91.25;4015.0;No
+2116-DMJGR;Female;0;Yes;34;DSL;No;Yes;Month-to-month;Bank transfer;52.95;1800.3;No
+5149-NDDGJ;Female;0;Yes;49;DSL;Yes;No;One year;Bank transfer;49.0;2401.0;No
+6565-LBFGC;Male;0;No;34;DSL;No;No;One year;Electronic check;49.25;1674.5;No
+1497-ZDVSG;Male;0;No;37;Fiber optic;No;No;Month-to-month;Bank transfer;92.75;3431.75;Yes
+6919-TQQNG;Female;0;No;14;Fiber optic;No;No;M2M;Mailed check;92.5;1295.0;No
+3603-CLGXZ;M;0;No;28;Fiber optic;No;No;M2M;Electronic check;80.75;2261.0;Yes
+7243-WTLLN;Female;1;Yes;19;DSL;No;No;Month-to-month;Mailed check;50.05;950.95;Yes
+2560-NKNKS;Male;0;No;72;Fiber optic;No;Yes;Two year;Credit card;81.7;5882.4;No
+6522-BHNCB;Female;0;No;22;DSL;No;No;Month-to-month;Mailed check;51.8;1139.6;No
+9964-GMSLK;Male;1;No;60;No;;;One year;Bank transfer;20.95;1257.0;No
+3845-PHBZN;Male;1;No;5;Fiber optic;No;No;Month-to-month;Electronic check;75.6;378.0;Yes
+9069-JXKQL;Female;0;No;26;Fiber optic;No;No;Month-to-month;Electronic check;99.8;2594.8;Yes
+7533-TZQRZ;Male;0;Yes;72;DSL;No;Yes;One year;Bank transfer;56.65;4078.8;No
+7129-WDCRB;Female;0;No;52;Fiber optic;No;No;One year;Bank transfer;96.0;4992.0;Yes
+1198-XRLKW;Female;0;No;20;DSL;No;No;Month-to-month;Electronic check;52.5;1050.0;Yes
+9066-KRXVQ;Male;0;Yes;24;No;;;One year;Credit card;20.15;483.6;No
+2624-XBSVD;Male;0;No;31;DSL;No;No;Month-to-month;Bank transfer;65.7;2036.7;yes
+4219-WJNWB;Male;1;Yes;72;DSL;Yes;No;Month-to-month;Credit card;64.65;4654.8;Yes
+5826-CPTLG;female;0;Yes;31;DSL;Yes;No;Month-to-month;Electronic check;58.35;1808.85;Yes
+6098-RPBLR;Male;0;No;47;DSL;No;Yes;One year;Electronic check;45.35;2131.45;No
+8749-CQNHF;Female;1;No;27;Fiber optic;No;No;Month-to-month;Electronic check;78.45;2118.15;No
+8100-CTHHV;Male;0;No;72;No;;;Two year;Bank transfer;20.65;1486.8;no
+6607-GFHTL;Male;0;No;64;Fiber optic;No;Yes;Two year;Credit card;89.45;5724.8;No
+1961-PKZWR;Male;0;No;48;No;;;One year;Mailed check;19.6;940.8;No
+6688-WLWSX;Female;0;Yes;22;No;;;Two year;Bank transfer;20.7;455.4;No
+9550-DNXNN;female;0;Yes;48;Fiber optic;Yes;Yes;One year;Mailed check;92.05;4418.4;No
+6801-ZQJHK;Male;0;Yes;16;DSL;No;No;Month-to-month;Bank transfer;65.05;1040.8;No
+6866-ZQQCQ;Female;0;No;8;DSL;No;No;Month-to-month;Electronic check;50.2;401.6;No
+8074-BFXVH;Male;0;No;45;DSL;Yes;No;Month-to-month;Bank transfer;60.5;2722.5;No
+5668-XGDPV;Female;0;Yes;32;DSL;No;No;Month-to-month;Electronic check;50.3;1609.6;No
+7735-CLCCC;Male;0;No;72;DSL;Yes;Yes;One year;Bank transfer;62.25;4482.0;No
+8144-CGSQG;Male;1;No;10;No;;;Month-to-month;Mailed check;20.25;202.5;No
+9337-XJBFP;Female;0;Yes;40;No;;;Two year;Mailed check;20.75;830.0;No
+1091-LXXPF;Male;1;No;72;DSL;No;Yes;one year;Credit card;57.1;4111.2;No
+2707-CLGPN;Male;0;No;45;Fiber optic;No;No;Month-to-month;Electronic check;90.8;4086.0;Yes
+3536-FJZCB;Male;0;Yes;2;No;;;Month-to-month;Electronic check;20.85;41.7;Yes
+2676-MXDJF;Female;1;No;12;Fiber optic;No;No;Month-to-month;Bank transfer;76.45;917.4;Yes
+8792-HSZCJ;Female;0;Yes;34;Fiber optic;No;Yes;Month-to-month;Electronic check;86.05;2925.7;No
+9194-PRQLJ;Male;0;No;7;DSL;No;No;One year;Electronic check;49.4;345.8;No

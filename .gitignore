@@ -1,0 +1,24 @@
+# Local course materials
+materiales/
+
+# Local tool settings
+.claude/
+
+# System and temporary files
+Thumbs.db
+desktop.ini
+.DS_Store
+__pycache__/
+
+# Private working notes
+PROGRESO.md
+SPEC.md
+GUION.md
+CLAUDE.md
+comprobar_copias.py
+notas/
+
+# Local tools
+noche.ps1
+noche.log
+noche.parar

@@ -1,0 +1,901 @@
+track_name,artist(s)_name,released_year,released_month,released_day,in_spotify_playlists,danceability_%,energy_%
+Azotea y Marea,Iker Baeza,2003,1,1,5085,51,63
+Niebla y Pólvora,Bruna Cienfuegos Jr.,2022,5,21,720,78,50
+Satélite y Sal,"Runa Cienfuegos Jr., Teo Cienfuegos Jr.",1993,1,1,4937,32,38
+Cristales y Sal,Teo Quiroga Sur,2022,11,5,3378,65,76
+Vértigo sin Ti,"Greta Baeza, Runa Zafiro",2021,11,10,247,67,63
+Coral y Semáforo,Runa Norte,2021,12,17,37792,63,69
+Domingo en el Coche,Oriol Del Faro,2017,6,3,447,59,45
+Carrusel y Relámpago,"Oriol Brisa, Amaro Quiroga Sur",2021,11,4,4191,60,65
+Marea para Dos,Bruna Cienfuegos Jr.,2020,3,13,1085,90,90
+Brújula y Papel,"Dario Norte, Vera Zafiro",2021,2,18,1241,83,97
+Vértigo Prestada,"Noa Quiroga Sur, Greta Valdelirio",2021,1,27,320,50,74
+Girasoles y Terciopelo,Greta Baeza,2021,6,2,63,69,74
+Azotea y Tormenta,Elio Valdelirio,1991,6,21,14527,71,49
+Brújula Final,"Nilo Cienfuegos Jr., Iker Del Faro",2022,4,12,6838,56,25
+Papel y Postales,Lía Quiroga Sur,2023,3,27,812,72,45
+Limonada a Medias,Oriol Altamar,2004,12,25,6732,53,55
+Neón de Barrio,Iker Montmar,2022,7,8,2937,83,70
+Brújula en Marzo,"Runa Zafiro, Zoe Tresluces",2021,2,15,2796,71,35
+Mudanza y Postales,Vera Tresluces,2016,11,2,790,51,69
+Ceniza de Plata,Kai Olmedo Club,2022,11,8,916,69,35
+Medianoche y Verbena,Noa Cienfuegos Jr.,2022,6,5,5465,71,88
+Semáforo a las Tres,"Vera Montmar, Teo Valdelirio",2019,1,4,1013,72,66
+Brújula y Marea,Teo Olmedo Club,2021,3,22,6594,64,82
+Ceniza y Relámpago,Runa Altamar,2016,1,2,6299,72,52
+Semáforo y Verbena,"Oriol Montmar, Kai Norte",2007,4,11,4480,54,72
+Semáforo sin Ti,Runa Quiroga Sur,2023,7,9,3082,75,77
+Ceniza a las Tres,Oriol Quiroga Sur,2023,3,6,2139,80,65
+Agosto y Verbena,Zoe Del Faro,2019,12,28,1277,67,67
+Vértigo sin Prisa,"Iker Norte, Elio Cienfuegos Jr.",2022,12,13,25473,41,52
+Coral y Niebla,Lía Cienfuegos Jr.,2022,5,6,601,76,69
+Ceniza al Revés,"Mirta Zafiro, Elio Cienfuegos Jr.",2023,1,25,924,86,72
+Farolas sin Ti,Lía Cienfuegos Jr.,2022,5,6,12981,38,51
+Satélite Final,Mirta Tresluces,2022,10,14,1470,60,34
+Azotea y Mudanza,Elio Tresluces,2021,12,13,4446,51,17
+Satélite otra Vez,Elio Norte,1997,1,1,1001,49,58
+Brújula y Ceniza,Dario Norte,2022,4,2,3459,76,32
+Domingo para Dos,Dario Quiroga Sur,2019,12,11,1016,47,37
+Espejismo y Semáforo,Amaro Valdelirio,2022,5,20,551,75,47
+Pólvora sin Ti,Iker Quiroga Sur,2023,7,22,1277,66,39
+Azotea en Marzo,Noa Olmedo Club,2022,11,24,4805,62,50
+Niebla del Sur,"Iker Brisa, Iker Tresluces",2021,5,13,544,62,58
+Ceniza otra Vez,Iker Del Faro,1994,1,1,3747,59,53
+Papel del Sur,"Zoe Montmar, Runa Zafiro",2022,11,7,722,88,72
+Semáforo Prestada,"Lía Del Faro, Noa Montmar",2022,12,15,749,73,60
+Mudanza de Barrio,"Kai Olmedo Club, Runa Cienfuegos Jr.",2007,1,1,3229,69,72
+Invierno sin Ti,"Bruna Del Faro, Nilo Del Faro",2022,9,23,3031,74,61
+Neón y Papel,Dario Altamar,2022,5,13,3492,83,53
+Domingo y Satélite,Dario Quiroga Sur,2022,11,7,979,69,74
+Semáforo bajo Cero,"Amaro Del Faro, Vera Del Faro",2022,9,10,1069,61,68
+Agosto a las Tres,"Zoe Cienfuegos Jr., Dario Cienfuegos Jr.",2004,1,1,8413,57,36
+Niebla y Semáforo,Kai Cienfuegos Jr.,2022,10,28,2825,77,54
+Marea a Medias,Noa Quiroga Sur,2020,11,17,1492,72,64
+Papel Prestada,Oriol Valdelirio,2010,1,1,7439,58,40
+Brújula a Medias,Bruna Zafiro,2019,1,13,6231,60,76
+Farolas otra Vez,"Elio Altamar, Oriol Del Faro",2021,3,6,3776,46,80
+Pólvora y Semáforo,Runa Valdelirio,2015,2,12,1164,62,66
+Domingo en Marzo,"Noa Montmar, Kai Tresluces",2020,1,17,2441,82,59
+Relámpago y Satélite,Bruna Norte,2022,5,22,189,57,52
+Niebla otra Vez,Noa Altamar,1999,1,1,5686,33,75
+Niebla y Tormenta,Elio Montmar,2022,12,10,403,90,46
+Semáforo de Plata,Zoe Altamar,1990,6,28,10895,72,63
+Agosto y Terciopelo,Elio Tresluces,2020,1,4,2205,81,57
+Bicicleta otra Vez,Iker Cienfuegos Jr.,2022,10,3,206,80,68
+Domingo en Bucle,Oriol Norte,2011,1,1,4684,58,37
+Domingo sin Ti,Nilo Altamar,2022,10,16,366,81,73
+Carrusel y Satélite,Zoe Tresluces,2022,3,4,8753,82,57
+Agosto en Bucle,Lía Cienfuegos Jr.,2022,5,6,359,82,51
+Cristales y Postales,"Bruna Altamar, Vera Norte",2022,11,24,4708,62,42
+Coral en Marzo,Zoe Cienfuegos Jr.,2022,1,16,812,83,42
+Espejismo en Bucle,Lía Cienfuegos Jr.,2022,5,6,2009,74,68
+Bicicleta y Marea,Bruna Tresluces,2003,5,28,8564,39,49
+Neón a Medias,Amaro Norte,2009,1,1,5473,69,39
+Domingo y Limonada,Bruna Montmar,2022,9,11,3564,74,66
+Terciopelo Final,Oriol Tresluces,2022,9,19,371,68,70
+Agosto bajo Cero,Runa Baeza,2022,8,17,956,75,44
+Azotea que Vuelve,Oriol Brisa,2001,2,12,11678,62,77
+Azotea y Invierno,"Kai Norte, Oriol Valdelirio",2021,4,20,1981,59,78
+Bicicleta de Plata,Amaro Valdelirio,2022,5,20,4814,73,63
+Satélite en Marzo,Vera Valdelirio,2022,12,9,3973,69,38
+Cristales del Sur,"Lía Olmedo Club, Zoe Del Faro",2022,1,2,193,93,59
+Medianoche Prestada,Bruna Baeza,2020,1,26,7083,69,66
+Terciopelo para Dos,Dario Altamar,2022,5,13,2186,71,94
+Neón bajo Cero,Vera Del Faro,2021,5,15,5358,72,64
+Invierno para Dos,"Mirta Norte, Kai Tresluces",2020,4,18,10374,96,46
+Girasoles bajo Cero,Nilo Valdelirio,2020,12,23,1342,78,66
+Gasolina Rosa y Postales,Elio Valdelirio,2022,1,14,1051,54,73
+Farolas y Satélite,Kai Baeza,2023,6,9,1497,66,94
+Terciopelo de Barrio,"Teo Norte, Vera Brisa",1989,1,17,9335,59,53
+Semáforo en el Coche,Teo Quiroga Sur,2022,7,14,727,61,84
+Postales Final,"Runa Zafiro, Nilo Cienfuegos Jr.",2021,10,10,679,74,83
+Azotea y Espejismo,Teo Tresluces,2022,4,14,974,81,48
+Agosto y Domingo,"Amaro Baeza, Amaro Del Faro",2021,6,17,2028,77,54
+Farolas y Girasoles,Greta Tresluces,2022,11,16,932,67,47
+Espejismo Lenta,"Runa Baeza, Zoe Baeza",2000,2,3,6353,67,59
+Satélite sin Prisa,"Greta Zafiro, Vera Tresluces",2022,4,16,2427,68,62
+Postales en Bucle,Vera Altamar,2023,7,16,52000,76,24
+Coral del Sur,Amaro Valdelirio,2022,5,20,731,80,56
+Postales sin Ti,Dario Del Faro,2022,11,14,11378,79,93
+Verbena otra Vez,Nilo Brisa,2018,2,19,570,70,46
+Tormenta para Dos,Amaro Tresluces,2022,9,14,1772,77,62
+Domingo y Niebla,Lía Valdelirio,2023,6,5,439,71,63
+Girasoles y Verbena,"Greta Altamar, Zoe Norte",2021,10,10,1504,46,46
+Agosto y Girasoles,"Teo Zafiro, Amaro Cienfuegos Jr.",2023,3,10,2158,36,57
+Ceniza del Sur,Elio Brisa,2006,9,17,7354,62,68
+Cristales y Niebla,Iker Zafiro,2022,10,27,8317,61,65
+Carrusel y Postales,"Amaro Cienfuegos Jr., Lía Altamar",2021,10,10,5193,68,71
+Neón en Bucle,Lía Zafiro,2003,1,1,5246,51,65
+Invierno y Sal,"Greta Valdelirio, Vera Valdelirio",2023,6,12,894,73,76
+Girasoles y Tormenta,Teo Brisa,2022,11,13,340,77,67
+Neón Prestada,Greta Norte,2019,7,3,751,74,73
+Marea y Relámpago,Runa Tresluces,2022,3,24,2088,77,68
+Azotea de Plata,Dario Altamar,2022,5,13,6289,56,66
+Coral sin Prisa,Bruna Altamar,2022,10,16,4463,81,95
+Marea al Revés,Kai Baeza,2023,3,2,4477,47,87
+Limonada y Relámpago,"Kai Olmedo Club, Mirta Quiroga Sur",2022,3,22,222,50,33
+Limonada bajo Cero,Noa Quiroga Sur,2021,3,6,460,74,67
+Girasoles y Vértigo,"Dario Tresluces, Noa Cienfuegos Jr.",2016,7,24,1484,84,97
+Semáforo y Sal,Bruna Olmedo Club,2020,7,11,5191,81,61
+Bicicleta y Sal,Lía Brisa,2022,11,20,725,57,70
+Brújula y Cristales,"Runa Cienfuegos Jr., Noa Zafiro",2021,7,19,997,63,58
+Espejismo y Relámpago,"Amaro Quiroga Sur, Oriol Norte",2006,12,15,7447,61,64
+Domingo y Medianoche,Lía Olmedo Club,2022,5,18,3181,64,56
+Mudanza otra Vez,Greta Brisa,2021,12,13,524,96,62
+Invierno del Sur,Nilo Altamar,1995,1,1,30085,71,86
+Brújula para Dos,Greta Montmar,2021,4,25,2023,76,55
+Vértigo otra Vez,"Zoe Altamar, Greta Baeza",2022,9,10,986,54,49
+Ceniza y Verbena,Teo Baeza,2022,8,26,613,74,58
+Pólvora y Relámpago,"Mirta Quiroga Sur, Dario Cienfuegos Jr.",2023,5,12,358,57,65
+Farolas y Postales,Mirta Valdelirio,2021,11,22,3600,63,58
+Girasoles a las Tres,Kai Cienfuegos Jr.,2022,7,18,1700,65,52
+Azotea y Ceniza,"Vera Norte, Noa Del Faro",2018,3,21,1763,86,77
+Marea y Mudanza,Lía Montmar,2022,9,17,949,75,80
+Postales y Verbena,Vera Zafiro,2022,11,22,413,85,60
+Ceniza Prestada,Bruna Baeza,2022,1,25,720,61,61
+Gasolina Rosa Final,Vera Olmedo Club,2022,11,13,8287,60,81
+Mudanza en el Coche,"Nilo Zafiro, Oriol Brisa",2018,6,24,312,88,53
+Farolas de Barrio,"Noa Altamar, Amaro Zafiro",2019,11,11,357,64,67
+Farolas y Marea,"Bruna Olmedo Club, Iker Montmar",2008,1,1,3541,62,72
+Ceniza y Espejismo,"Runa Norte, Elio Brisa",2022,2,4,12049,83,77
+Farolas en Bucle,Nilo Valdelirio,2017,9,19,2441,72,65
+Medianoche para Dos,Vera Montmar,2017,11,6,3113,78,69
+Marea Prestada,Vera Tresluces,2021,5,19,557,70,55
+Mudanza y Verbena,Oriol Altamar,2022,9,11,1692,81,60
+Cristales y Papel,Runa Quiroga Sur,2022,4,28,1999,72,59
+Marea y Medianoche,Kai Brisa,2022,3,10,1229,92,59
+Tormenta bajo Cero,Bruna Zafiro,2022,1,8,8995,79,70
+Niebla y Vértigo,"Noa Brisa, Bruna Del Faro",2022,4,11,3154,73,57
+Ceniza y Pólvora,"Oriol Quiroga Sur, Nilo Quiroga Sur",2019,6,6,399,62,77
+Neón y Semáforo,Runa Tresluces,2021,7,23,6101,75,63
+Tormenta que Vuelve,Nilo Valdelirio,2010,12,7,27176,58,58
+Agosto y Neón,Iker Norte,2021,9,26,1947,84,36
+Relámpago del Sur,"Noa Valdelirio, Nilo Montmar",2020,6,19,1332,50,59
+Brújula y Limonada,Vera Quiroga Sur,2022,12,10,1610,80,84
+Girasoles y Pólvora,Oriol Baeza,2015,2,19,4296,40,61
+Marea de Plata,"Mirta Altamar, Bruna Zafiro",2019,9,15,1061,68,60
+Agosto en el Coche,Lía Olmedo Club,2022,8,21,8077,72,60
+Tormenta en el Coche,Iker Del Faro,2023,5,26,1740,78,48
+Tormenta sin Prisa,Lía Cienfuegos Jr.,2022,5,6,5345,92,72
+Agosto y Sal,Zoe Baeza,2018,9,28,927,90,81
+Coral y Domingo,Amaro Cienfuegos Jr.,2022,3,6,10675,61,78
+Mudanza y Niebla,Oriol Del Faro,2023,3,15,4518,91,41
+Pólvora que Vuelve,Lía Cienfuegos Jr.,2022,5,6,525,82,70
+Agosto al Revés,Teo Quiroga Sur,2022,6,20,713,67,73
+Girasoles al Revés,"Vera Baeza, Elio Altamar",2020,4,24,18597,81,56
+Ceniza y Vértigo,"Elio Norte, Oriol Norte",2021,4,15,2397,60,75
+Carrusel y Neón,Mirta Tresluces,2021,4,15,3508,64,58
+Mudanza de Nadie,"Dario Montmar, Dario Baeza",2001,1,3,9209,42,83
+Relámpago a las Tres,Teo Norte,2019,10,5,2041,75,55
+Ceniza de Nadie,Greta Olmedo Club,2022,12,27,980,72,58
+Mudanza y Neón,Lía Cienfuegos Jr.,2022,5,6,1013,56,86
+Marea otra Vez,"Amaro Cienfuegos Jr., Bruna Baeza",2010,11,15,16838,33,46
+Ceniza Lenta,Amaro Valdelirio,2022,5,20,2836,54,38
+Domingo y Verbena,Zoe Norte,2022,6,21,8898,61,63
+Domingo de Plata,"Oriol Altamar, Kai Del Faro",2023,3,2,1143,71,50
+Ceniza y Marea,Kai Quiroga Sur,2021,9,20,1573,55,55
+Gasolina Rosa y Limonada,"Mirta Zafiro, Iker Norte",2012,1,6,6898,52,65
+Bicicleta y Brújula,Elio Del Faro,2022,7,6,8371,74,45
+Invierno y Vértigo,Greta Brisa,2020,12,13,730,91,80
+Agosto otra Vez,Runa Brisa,2022,10,26,1152,86,47
+Domingo de Nadie,Dario Altamar,2022,5,13,1104,78,84
+Azotea bajo Cero,"Oriol Quiroga Sur, Zoe Norte",2022,2,24,1952,77,66
+Brújula del Sur,Elio Del Faro,2023,1,15,711,77,53
+Girasoles Lenta,"Vera Olmedo Club, Noa Quiroga Sur",2022,10,22,2362,72,72
+Medianoche del Sur,Teo Del Faro,2021,10,12,2005,68,42
+Vértigo Lenta,Noa Zafiro,2023,2,19,18190,72,74
+Tormenta de Plata,Kai Tresluces,2022,4,8,6228,71,68
+Ceniza a Medias,Noa Zafiro,1986,1,1,12810,66,83
+Postales y Sal,Kai Brisa,2022,12,21,969,64,82
+Gasolina Rosa y Tormenta,Amaro Norte,2020,11,11,129,58,48
+Tormenta Prestada,Oriol Altamar,2022,11,13,2042,82,64
+Ceniza en Marzo,Greta Montmar,2021,1,22,2071,77,60
+Azotea y Girasoles,Nilo Baeza,2022,9,16,752,68,78
+Cristales para Dos,"Greta Quiroga Sur, Runa Altamar",2021,1,27,8911,67,64
+Medianoche en Bucle,Greta Olmedo Club,2022,6,21,3315,72,50
+Invierno Final,Kai Del Faro,1992,10,20,9669,60,74
+Marea en el Coche,Lía Brisa,2022,7,12,847,72,57
+Relámpago y Sal,Iker Montmar,2022,12,4,1424,82,59
+Ceniza y Terciopelo,"Lía Brisa, Elio Montmar",2022,1,28,1803,85,70
+Coral Final,"Oriol Norte, Iker Baeza",2022,11,11,1418,52,64
+Coral y Tormenta,Kai Altamar,2023,7,15,4416,72,83
+Ceniza y Gasolina Rosa,Vera Brisa,2022,11,11,1361,82,95
+Ceniza y Domingo,"Zoe Tresluces, Amaro Montmar",2022,6,13,333,84,62
+Bicicleta y Coral,Greta Montmar,2022,3,17,2233,50,90
+Carrusel y Marea,Nilo Olmedo Club,2020,7,9,4727,78,50
+Pólvora a las Tres,Elio Brisa,2018,3,28,4301,56,61
+Ceniza y Satélite,Elio Olmedo Club,2021,5,19,1800,71,87
+Cristales y Vértigo,Lía Del Faro,2019,4,18,231,67,71
+Carrusel en Bucle,Oriol Del Faro,2021,10,9,1679,68,54
+Ceniza sin Prisa,Greta Montmar,2022,5,11,937,65,63
+Papel y Verbena,Zoe Zafiro,2022,5,14,500,57,64
+Farolas y Neón,Kai Quiroga Sur,2021,1,1,1084,70,64
+Limonada para Dos,Noa Montmar,2021,12,22,3395,54,49
+Verbena del Sur,Teo Cienfuegos Jr.,2023,4,17,841,69,69
+Domingo a las Tres,Dario Valdelirio,2023,6,19,631,73,62
+Carrusel y Tormenta,Teo Norte,2023,3,8,2618,78,77
+Brújula y Girasoles,Greta Montmar,1998,1,1,8921,64,72
+Brújula y Espejismo,Bruna Valdelirio,2022,3,22,1247,49,32
+Bicicleta y Pólvora,Oriol Brisa,2023,4,2,554,67,60
+Semáforo del Sur,"Dario Tresluces, Nilo Zafiro",2021,11,21,459,88,86
+Limonada al Revés,"Nilo Del Faro, Lía Norte",2023,2,24,1716,73,55
+Agosto y Espejismo,Oriol Zafiro,2013,6,13,2994,70,75
+Farolas y Limonada,"Runa Cienfuegos Jr., Zoe Norte",2021,9,8,189,90,68
+Espejismo y Postales,"Mirta Baeza, Noa Valdelirio",2022,11,23,371,61,83
+Tormenta y Vértigo,Iker Baeza,2023,2,20,615,70,64
+Coral y Espejismo,Vera Baeza,2021,5,19,3974,84,58
+Terciopelo a las Tres,Zoe Altamar,2021,9,17,1296,45,59
+Semáforo y Tormenta,Nilo Zafiro,2019,7,24,4731,80,59
+Terciopelo en el Coche,Zoe Zafiro,2022,7,18,1138,67,59
+Domingo y Terciopelo,Elio Valdelirio,2017,10,17,1195,63,67
+Farolas al Revés,"Noa Cienfuegos Jr., Lía Tresluces",2008,9,19,8471,63,87
+Neón a las Tres,"Nilo Brisa, Bruna Quiroga Sur",2022,2,24,499,86,67
+Brújula de Plata,Noa Zafiro,2023,7,7,2426,87,59
+Coral otra Vez,Dario Altamar,2022,5,13,12087,77,71
+Tormenta y Sal,"Teo Cienfuegos Jr., Oriol Valdelirio",2021,5,5,3801,72,81
+Satélite de Nadie,Dario Quiroga Sur,2022,12,28,481,69,54
+Domingo y Neón,Vera Zafiro,2022,1,7,774,82,67
+Bicicleta en el Coche,Nilo Montmar,2023,7,23,1112,77,75
+Ceniza y Papel,"Runa Cienfuegos Jr., Vera Zafiro",2022,9,10,603,77,56
+Girasoles en Marzo,"Amaro Zafiro, Noa Brisa",2022,8,3,66,82,65
+Medianoche y Semáforo,"Lía Baeza, Oriol Del Faro",2022,1,14,1236,57,46
+Bicicleta y Invierno,Vera Del Faro,2021,6,19,818,63,76
+Gasolina Rosa y Papel,Lía Norte,2023,6,4,282,90,81
+Semáforo y Terciopelo,"Kai Altamar, Amaro Montmar",2022,2,12,200,78,53
+Medianoche y Relámpago,Vera Zafiro,2022,2,24,1144,75,97
+Farolas Final,Oriol Del Faro,1981,1,1,8288,41,45
+Pólvora y Vértigo,"Lía Del Faro, Dario Montmar",2018,1,24,1885,64,60
+Neón y Sal,Teo Norte,2016,9,18,414,59,69
+Azotea en el Coche,Teo Tresluces,2022,4,8,1107,68,74
+Papel y Satélite,Vera Zafiro,2023,7,20,785,83,81
+Ceniza y Medianoche,Amaro Baeza,1987,10,4,17646,44,61
+Gasolina Rosa y Medianoche,Dario Altamar,2022,5,13,1870,68,46
+Mudanza y Vértigo,Zoe Cienfuegos Jr.,2022,6,21,584,67,67
+Vértigo al Revés,Amaro Valdelirio,2022,5,20,606,66,87
+Espejismo y Terciopelo,Vera Norte,2022,12,4,1690,85,76
+Invierno de Nadie,Zoe Quiroga Sur,2015,4,3,3266,55,58
+Bicicleta y Papel,Greta Del Faro,2022,12,27,1746,88,88
+Carrusel Prestada,Runa Quiroga Sur,2022,11,17,4374,73,67
+Domingo y Pólvora,Dario Altamar,2022,5,13,1642,84,89
+Marea Final,Greta Altamar,2022,7,23,4346,73,78
+Brújula y Pólvora,"Greta Brisa, Bruna Cienfuegos Jr.",2020,3,22,8451,85,52
+Mudanza bajo Cero,Iker Montmar,2015,12,9,1228,61,55
+Brújula y Semáforo,Greta Olmedo Club,1995,1,1,3325,69,50
+Brújula y Medianoche,Nilo Montmar,2022,6,19,5153,69,31
+Marea y Terciopelo,Lía Baeza,2020,1,6,2793,79,85
+Domingo y Relámpago,Bruna Baeza,2022,12,15,25319,56,68
+Medianoche en el Coche,"Greta Del Faro, Oriol Cienfuegos Jr.",2015,1,7,352,86,83
+Agosto y Niebla,Mirta Olmedo Club,2018,8,8,7808,56,73
+Relámpago Prestada,Elio Montmar,2023,6,25,2431,67,49
+Domingo al Revés,Amaro Del Faro,2021,11,19,409,60,90
+Relámpago sin Ti,Iker Brisa,2022,11,3,3617,64,77
+Ceniza y Girasoles,Runa Del Faro,2022,11,21,1436,66,55
+Vértigo Final,Oriol Baeza,2020,11,3,424,64,57
+Azotea a las Tres,Lía Altamar,2017,1,25,1047,82,47
+Carrusel y Sal,"Teo Altamar, Iker Olmedo Club",2021,4,19,1632,73,55
+Gasolina Rosa bajo Cero,"Greta Tresluces, Runa Norte",2022,7,26,10406,56,69
+Marea y Neón,Nilo Brisa,2022,6,3,1395,59,55
+Bicicleta a Medias,"Mirta Quiroga Sur, Zoe Valdelirio",2023,6,7,421,68,88
+Marea sin Ti,Dario Quiroga Sur,2019,3,13,3990,70,90
+Brújula y Postales,"Nilo Olmedo Club, Oriol Del Faro",2019,9,7,3874,95,88
+Azotea sin Prisa,Noa Norte,2022,9,28,458,65,54
+Espejismo y Girasoles,"Zoe Brisa, Mirta Altamar",2017,1,13,2003,96,59
+Cristales al Revés,Elio Zafiro,2022,9,9,268,82,58
+Azotea otra Vez,Bruna Cienfuegos Jr.,2022,6,4,1409,54,62
+Domingo Final,"Kai Baeza, Elio Valdelirio",2022,8,14,3249,59,58
+Agosto y Coral,"Nilo Valdelirio, Noa Olmedo Club",2022,10,9,654,58,67
+Gasolina Rosa en Bucle,Elio Valdelirio,1996,12,22,7568,55,61
+Espejismo Prestada,Elio Altamar,2020,4,21,1401,58,92
+Marea y Semáforo,Nilo Del Faro,2021,1,21,5068,86,96
+Espejismo y Neón,"Bruna Baeza, Mirta Quiroga Sur",2023,5,22,706,92,78
+Marea y Satélite,"Nilo Altamar, Zoe Cienfuegos Jr.",2011,1,1,9212,33,59
+Brújula y Domingo,Amaro Valdelirio,2022,5,20,3222,75,62
+Relámpago que Vuelve,"Oriol Cienfuegos Jr., Greta Brisa",2011,8,15,8800,48,66
+Mudanza a Medias,"Noa Del Faro, Kai Valdelirio",2022,11,16,1749,71,82
+Invierno sin Prisa,Lía Brisa,2022,6,6,1459,50,63
+Relámpago y Verbena,Nilo Montmar,2021,9,14,3181,75,60
+Domingo y Gasolina Rosa,Nilo Quiroga Sur,2022,8,22,1336,71,83
+Niebla sin Ti,Teo Valdelirio,2021,4,2,3191,52,37
+Espejismo y Sal,Amaro Valdelirio,2022,5,20,1179,76,69
+Limonada Final,Mirta Brisa,1988,4,18,4433,69,54
+Vértigo en Marzo,Dario Olmedo Club,2023,5,9,9254,61,69
+Brújula Prestada,Vera Altamar,2022,5,12,7689,96,70
+Farolas sin Prisa,Lía Altamar,2022,2,16,763,69,61
+Farolas a las Tres,Iker Altamar,2023,6,28,398,57,50
+Niebla y Satélite,Nilo Montmar,2022,6,23,752,81,58
+Limonada y Papel,Amaro Quiroga Sur,2021,9,20,695,91,59
+Limonada en Bucle,"Kai Altamar, Dario Montmar",2012,1,1,4005,50,74
+Girasoles Final,Amaro Montmar,2022,2,11,689,66,41
+Girasoles Prestada,Kai Tresluces,2022,10,8,627,54,51
+Coral de Nadie,Bruna Quiroga Sur,2018,3,15,2139,66,75
+Postales y Relámpago,"Noa Zafiro, Vera Brisa",2012,6,13,7129,83,52
+Bicicleta y Medianoche,Kai Baeza,2010,1,1,3568,73,50
+Cristales otra Vez,"Elio Valdelirio, Lía Baeza",2013,1,27,11936,52,53
+Bicicleta Lenta,Nilo Altamar,2006,4,10,10143,51,65
+Girasoles de Barrio,Kai Norte,2011,1,1,10661,46,73
+Tormenta a las Tres,Oriol Tresluces,2023,1,8,5882,92,90
+Azotea y Papel,"Runa Cienfuegos Jr., Noa Altamar",2022,10,4,260,66,49
+Agosto para Dos,"Oriol Del Faro, Nilo Brisa",2019,3,11,5461,70,71
+Bicicleta al Revés,Iker Valdelirio,2022,5,12,5273,95,72
+Tormenta Final,Kai Brisa,2015,11,19,5614,62,84
+Semáforo Lenta,Noa Valdelirio,2022,1,4,694,61,57
+Cristales sin Prisa,"Mirta Quiroga Sur, Elio Olmedo Club",2021,2,4,202,90,64
+Niebla Lenta,Teo Norte,2021,1,1,661,78,72
+Limonada y Pólvora,Dario Cienfuegos Jr.,2022,1,15,350,75,93
+Coral Lenta,Greta Tresluces,2022,6,4,785,66,80
+Agosto y Ceniza,"Lía Valdelirio, Noa Brisa",2022,5,26,1078,61,72
+Satélite para Dos,"Lía Zafiro, Runa Del Faro",1994,7,4,3360,24,26
+Niebla que Vuelve,Runa Del Faro,1999,1,1,3473,55,61
+Espejismo de Plata,"Teo Quiroga Sur, Zoe Del Faro",2021,2,6,1431,80,60
+Papel para Dos,Lía Cienfuegos Jr.,2022,5,6,642,63,47
+Girasoles y Neón,Zoe Cienfuegos Jr.,2022,3,23,2493,61,92
+Pólvora y Verbena,Amaro Montmar,2019,10,17,2259,68,51
+Bicicleta y Postales,Oriol Montmar,2023,6,8,2239,77,55
+Domingo y Mudanza,Dario Altamar,2022,5,13,5512,64,55
+Carrusel y Ceniza,Elio Montmar,2022,6,20,10712,76,53
+Verbena en el Coche,Runa Baeza,2021,2,4,106,60,83
+Espejismo para Dos,Mirta Altamar,2022,3,22,4671,54,50
+Bicicleta para Dos,"Zoe Valdelirio, Teo Norte",2022,10,12,247,55,47
+Farolas y Semáforo,"Kai Cienfuegos Jr., Greta Montmar",2021,5,4,296,69,55
+Carrusel y Verbena,"Vera Norte, Noa Del Faro",2021,7,17,11005,79,80
+Girasoles y Papel,Iker Tresluces,2005,1,1,19515,63,62
+Gasolina Rosa y Terciopelo,Dario Zafiro,2022,9,10,335,80,54
+Mudanza del Sur,Vera Quiroga Sur,2021,11,23,1105,79,66
+Limonada y Postales,"Teo Norte, Teo Olmedo Club",2022,1,8,2512,57,84
+Carrusel y Invierno,"Dario Brisa, Dario Cienfuegos Jr.",2000,1,1,4387,57,82
+Terciopelo de Plata,Bruna Del Faro,2017,9,7,1314,73,64
+Agosto y Semáforo,Bruna Zafiro,2022,1,2,639,55,52
+Azotea al Revés,Nilo Cienfuegos Jr.,2016,7,14,3606,68,51
+Verbena al Revés,Elio Olmedo Club,2018,3,4,243,50,54
+Papel bajo Cero,Amaro Montmar,2023,1,12,2976,65,70
+Gasolina Rosa y Girasoles,Bruna Norte,2022,8,5,1458,81,64
+Bicicleta de Barrio,"Vera Norte, Oriol Norte",2021,9,11,1707,69,75
+Carrusel en Marzo,Elio Olmedo Club,2022,6,4,1642,50,52
+Pólvora en Bucle,Bruna Quiroga Sur,2023,6,25,623,70,66
+Medianoche que Vuelve,Oriol Zafiro,2022,5,17,1351,68,38
+Postales a Medias,Iker Olmedo Club,1998,1,1,14854,48,59
+Bicicleta en Marzo,Runa Altamar,2023,4,14,2065,67,42
+Semáforo para Dos,Zoe Baeza,2022,12,24,2040,64,47
+Mudanza que Vuelve,Elio Valdelirio,2005,1,1,9988,44,56
+Espejismo sin Prisa,Bruna Norte,2022,1,17,870,67,51
+Coral a las Tres,Zoe Brisa,2022,8,6,1125,73,77
+Papel al Revés,Oriol Altamar,2022,3,3,5126,87,76
+Brújula y Verbena,Kai Norte,2022,12,17,3256,73,50
+Limonada Lenta,"Runa Del Faro, Runa Montmar",2017,4,10,3368,76,47
+Coral y Terciopelo,"Dario Norte, Kai Tresluces",2019,8,23,3034,90,52
+Neón y Tormenta,"Noa Brisa, Teo Norte",2022,11,21,3315,83,59
+Neón al Revés,Vera Montmar,2006,1,1,20545,57,45
+Medianoche y Mudanza,Oriol Quiroga Sur,2023,2,18,10834,80,82
+Invierno y Verbena,Kai Baeza,2022,7,14,6249,86,68
+Pólvora para Dos,"Runa Valdelirio, Amaro Del Faro",2022,3,27,2914,75,50
+Azotea de Barrio,Runa Norte,2021,8,14,718,79,80
+Farolas y Tormenta,"Bruna Tresluces, Noa Altamar",1989,1,1,13024,68,61
+Girasoles del Sur,Dario Altamar,2022,5,13,2235,83,69
+Espejismo y Marea,"Vera Altamar, Teo Zafiro",2015,4,16,429,75,72
+Gasolina Rosa y Satélite,Dario Valdelirio,2023,1,10,1987,69,54
+Mudanza y Tormenta,Elio Baeza,2022,12,25,3120,48,75
+Agosto y Pólvora,Kai Altamar,2023,3,10,4297,66,84
+Brújula en Bucle,Oriol Quiroga Sur,2022,8,25,2529,70,54
+Cristales y Invierno,Dario Altamar,2022,5,13,3688,70,74
+Carrusel y Farolas,"Noa Baeza, Dario Montmar",2022,2,24,2537,61,67
+Carrusel y Cristales,Runa Del Faro,2022,3,4,2355,51,71
+Postales y Semáforo,Runa Olmedo Club,2022,10,28,829,72,63
+Relámpago Final,Oriol Valdelirio,2023,2,28,1589,77,87
+Agosto y Satélite,Greta Zafiro,2022,11,7,3662,77,63
+Limonada y Neón,"Greta Montmar, Lía Valdelirio",2022,11,10,6088,90,76
+Coral y Postales,"Greta Brisa, Nilo Cienfuegos Jr.",2021,12,4,638,61,51
+Agosto sin Prisa,Lía Zafiro,2009,1,1,6812,83,95
+Agosto y Mudanza,"Greta Cienfuegos Jr., Elio Del Faro",2014,1,1,33534,52,53
+Niebla y Sal,Lía Norte,2015,5,21,4978,68,80
+Satélite de Plata,Oriol Altamar,2023,1,1,566,88,75
+Mudanza sin Ti,Amaro Valdelirio,2022,5,20,8627,70,18
+Girasoles y Sal,Nilo Del Faro,1988,5,17,12926,33,53
+Espejismo y Mudanza,Lía Cienfuegos Jr.,2022,5,6,1137,82,63
+Azotea y Relámpago,Iker Del Faro,2020,8,25,1262,54,47
+Vértigo a las Tres,Nilo Tresluces,1997,10,18,3525,50,63
+Carrusel otra Vez,"Kai Altamar, Zoe Montmar",2021,9,13,1129,58,73
+Farolas y Niebla,Kai Del Faro,2022,6,9,1176,73,72
+Limonada sin Prisa,"Runa Cienfuegos Jr., Kai Cienfuegos Jr.",2016,9,25,1511,81,65
+Carrusel bajo Cero,Greta Tresluces,2018,12,6,743,69,76
+Coral y Verbena,Teo Quiroga Sur,2023,4,19,1209,76,76
+Azotea y Vértigo,Vera Zafiro,2016,8,5,1305,61,62
+Ceniza y Coral,"Noa Zafiro, Nilo Norte",2007,1,1,3175,56,56
+Carrusel y Gasolina Rosa,Iker Del Faro,2022,8,11,1975,60,81
+Gasolina Rosa que Vuelve,"Iker Quiroga Sur, Zoe Zafiro",2022,10,15,2051,69,65
+Pólvora bajo Cero,Lía Cienfuegos Jr.,2022,5,6,533,78,57
+Papel en Bucle,Lía Cienfuegos Jr.,2022,5,6,5381,77,49
+Marea Lenta,Lía Brisa,2022,3,24,8377,54,78
+Invierno a Medias,Vera Baeza,2022,11,23,1236,48,67
+Carrusel y Pólvora,Lía Quiroga Sur,1996,10,25,2411,56,88
+Agosto y Brújula,Elio Altamar,2022,11,15,3310,82,71
+Domingo que Vuelve,Zoe Baeza,2023,3,18,1789,82,72
+Espejismo de Nadie,Noa Brisa,2020,4,13,314,68,47
+Espejismo y Satélite,Mirta Altamar,2021,6,16,1073,77,75
+Semáforo y Vértigo,"Greta Baeza, Oriol Zafiro",2022,5,7,2333,66,62
+Azotea y Gasolina Rosa,Greta Olmedo Club,2023,7,28,4610,71,47
+Marea del Sur,Nilo Tresluces,2022,5,19,155,69,73
+Mudanza y Sal,"Dario Quiroga Sur, Lía Tresluces",2023,1,19,401,80,52
+Neón de Plata,Oriol Tresluces,1975,10,8,16859,50,70
+Brújula de Nadie,"Runa Zafiro, Amaro Quiroga Sur",2021,2,4,2038,69,74
+Semáforo en Bucle,Mirta Zafiro,2022,8,2,1585,69,88
+Carrusel a las Tres,Dario Altamar,2022,5,13,272,80,64
+Coral y Neón,Dario Brisa,2021,1,12,9496,78,37
+Limonada y Niebla,Iker Brisa,2022,8,6,2168,91,84
+Neón y Niebla,Dario Altamar,2022,5,13,945,67,51
+Verbena Final,Mirta Tresluces,2019,10,4,1855,68,47
+Invierno en Marzo,"Mirta Cienfuegos Jr., Dario Del Faro",2020,11,16,4141,59,86
+Terciopelo y Vértigo,Greta Quiroga Sur,2023,7,16,1310,80,67
+Neón y Satélite,Amaro Norte,2022,4,3,3154,79,97
+Tormenta sin Ti,Bruna Altamar,1995,10,6,13398,54,60
+Ceniza para Dos,"Kai Altamar, Teo Brisa",2021,10,4,3556,83,63
+Farolas de Nadie,Zoe Montmar,2022,2,12,1167,67,47
+Terciopelo que Vuelve,"Greta Baeza, Noa Brisa",2023,4,14,2730,73,74
+Farolas a Medias,"Oriol Olmedo Club, Oriol Cienfuegos Jr.",1992,1,1,9797,52,55
+Carrusel que Vuelve,Runa Tresluces,2022,3,6,185,77,86
+Marea sin Prisa,Runa Baeza,2017,3,2,1340,63,73
+Espejismo y Niebla,Amaro Quiroga Sur,2018,4,13,1182,56,49
+Relámpago y Vértigo,Vera Quiroga Sur,2022,10,23,5938,60,68
+Bicicleta bajo Cero,"Kai Baeza, Zoe Montmar",2020,12,24,5318,76,62
+Papel y Terciopelo,Dario Baeza,2010,10,12,7203,61,53
+Bicicleta Prestada,"Amaro Cienfuegos Jr., Runa Altamar",1997,11,6,5993,55,61
+Brújula y Vértigo,"Nilo Quiroga Sur, Runa Norte",2022,11,24,1676,63,64
+Invierno y Niebla,Nilo Valdelirio,2020,8,17,2206,77,75
+Postales en Marzo,Oriol Zafiro,2022,4,27,281,79,69
+Gasolina Rosa a Medias,"Amaro Quiroga Sur, Greta Valdelirio",1996,4,14,25438,55,77
+Semáforo Final,"Zoe Tresluces, Bruna Baeza",2022,9,27,1379,68,67
+Coral y Girasoles,"Amaro Altamar, Elio Quiroga Sur",2022,9,28,1917,58,52
+Cristales Lenta,"Greta Montmar, Zoe Del Faro",2020,6,27,2302,96,75
+Medianoche y Satélite,Iker Norte,2022,8,18,3374,68,76
+Espejismo y Papel,Zoe Tresluces,2020,3,15,512,74,74
+Brújula y Carrusel,Nilo Altamar,2017,3,19,32741,83,68
+Niebla en Bucle,Oriol Olmedo Club,2019,10,5,138,68,92
+Mudanza y Terciopelo,Elio Tresluces,1989,11,28,11117,34,58
+Invierno que Vuelve,"Bruna Altamar, Dario Zafiro",2023,1,18,556,90,61
+Terciopelo del Sur,Elio Montmar,2019,1,12,1192,86,85
+Relámpago en Bucle,Zoe Zafiro,2016,1,27,3179,88,61
+Carrusel Final,Runa Altamar,2019,2,2,11099,76,58
+Papel y Vértigo,Oriol Zafiro,2022,8,7,3334,58,64
+Relámpago Lenta,Bruna Olmedo Club,2022,11,4,746,67,73
+Coral y Cristales,Kai Montmar,2023,3,8,2967,74,48
+Invierno y Satélite,"Elio Norte, Iker Brisa",2022,11,10,3215,62,76
+Domingo Lenta,Oriol Valdelirio,2022,11,12,2373,62,61
+Neón para Dos,Amaro Olmedo Club,2015,11,9,9741,51,66
+Ceniza y Cristales,Nilo Zafiro,1996,1,1,3664,56,43
+Gasolina Rosa al Revés,Greta Tresluces,1985,10,2,7168,59,63
+Espejismo al Revés,Runa Cienfuegos Jr.,2023,4,27,1955,55,37
+Agosto y Vértigo,"Greta Brisa, Bruna Del Faro",2000,7,6,22714,41,64
+Semáforo que Vuelve,"Greta Del Faro, Elio Zafiro",2017,12,21,3758,74,55
+Mudanza de Plata,Dario Altamar,2022,5,13,4474,71,61
+Carrusel sin Prisa,Oriol Montmar,2022,9,18,1455,54,50
+Bicicleta y Cristales,Dario Valdelirio,2020,10,4,874,62,74
+Semáforo otra Vez,"Iker Norte, Noa Quiroga Sur",2022,1,7,3526,84,81
+Pólvora de Barrio,Zoe Montmar,2022,12,22,909,65,64
+Satélite y Tormenta,"Iker Norte, Noa Del Faro",2022,8,19,685,68,71
+Carrusel a Medias,"Noa Del Faro, Mirta Montmar",2023,1,20,1134,80,59
+Girasoles a Medias,"Zoe Tresluces, Runa Baeza",2021,9,19,855,73,80
+Gasolina Rosa de Plata,Runa Montmar,2022,11,4,2937,81,85
+Agosto que Vuelve,Kai Norte,2022,9,19,5151,62,80
+Medianoche de Nadie,Amaro Zafiro,2022,6,7,1107,78,51
+Relámpago en Marzo,Iker Del Faro,2022,11,19,274,74,90
+Domingo y Girasoles,Vera Baeza,2019,3,5,2456,70,81
+Pólvora sin Prisa,Zoe Tresluces,2022,12,24,6673,71,64
+Marea y Vértigo,"Greta Tresluces, Lía Zafiro",2023,5,4,5269,84,57
+Invierno y Terciopelo,Dario Altamar,2022,5,13,1644,72,61
+Satélite de Barrio,"Amaro Baeza, Nilo Tresluces",2022,6,8,871,73,65
+Invierno Prestada,Runa Norte,2022,11,8,2910,69,50
+Agosto y Relámpago,Elio Norte,2021,9,12,2653,66,62
+Pólvora del Sur,Amaro Montmar,2022,12,23,1369,75,62
+Coral que Vuelve,Zoe Brisa,2021,10,16,884,71,63
+Niebla de Barrio,Oriol Brisa,2023,2,6,777,71,62
+Terciopelo y Verbena,Lía Cienfuegos Jr.,2022,5,6,1924,66,45
+Niebla de Nadie,"Bruna Norte, Elio Brisa",2020,3,21,12083,67,66
+Terciopelo en Bucle,Oriol Norte,2023,6,15,1931,70,90
+Gasolina Rosa Prestada,Dario Altamar,2022,5,13,1323,39,48
+Brújula Lenta,Teo Brisa,2022,12,22,1841,52,67
+Cristales y Farolas,Oriol Olmedo Club,2023,4,10,4887,57,84
+Cristales y Verbena,Bruna Baeza,2021,6,9,1829,57,80
+Agosto y Bicicleta,"Greta Montmar, Mirta Tresluces",2021,2,12,592,72,35
+Niebla y Terciopelo,"Kai Zafiro, Lía Zafiro",2022,12,3,4394,79,59
+Espejismo Final,"Teo Olmedo Club, Elio Valdelirio",2022,2,25,1417,96,80
+Relámpago y Semáforo,Kai Cienfuegos Jr.,2021,9,22,1195,76,54
+Medianoche y Sal,"Vera Brisa, Mirta Valdelirio",2022,2,3,1443,65,62
+Verbena Prestada,Runa Quiroga Sur,2021,8,13,5065,56,47
+Espejismo a las Tres,Lía Cienfuegos Jr.,2022,5,6,3475,68,63
+Farolas y Relámpago,Oriol Quiroga Sur,2022,11,19,1587,79,62
+Marea a las Tres,Zoe Altamar,2022,12,5,1373,67,76
+Espejismo a Medias,Iker Brisa,2022,9,16,2651,65,54
+Carrusel y Niebla,"Bruna Del Faro, Mirta Olmedo Club",2022,1,18,1766,89,68
+Vértigo bajo Cero,Noa Baeza,2022,11,15,3221,93,97
+Gasolina Rosa en Marzo,Amaro Valdelirio,2022,5,20,594,66,57
+Espejismo sin Ti,"Lía Brisa, Oriol Zafiro",2021,11,16,1314,82,88
+Vértigo del Sur,Teo Zafiro,1991,1,1,6617,65,49
+Marea en Marzo,Runa Montmar,2022,10,20,366,46,68
+Domingo y Semáforo,"Mirta Tresluces, Runa Brisa",2004,4,18,6296,58,49
+Satélite en Bucle,Iker Zafiro,2021,5,7,610,70,72
+Gasolina Rosa sin Ti,Lía Cienfuegos Jr.,2022,5,6,3901,69,72
+Bicicleta y Ceniza,Amaro Cienfuegos Jr.,2019,1,25,9314,65,66
+Niebla y Relámpago,"Teo Zafiro, Teo Cienfuegos Jr.",1995,1,1,42712,44,79
+Farolas y Verbena,Bruna Cienfuegos Jr.,2016,12,28,3238,96,79
+Vértigo de Plata,Zoe Quiroga Sur,2018,12,27,607,79,56
+Pólvora al Revés,"Oriol Tresluces, Runa Quiroga Sur",2022,11,19,4113,57,41
+Vértigo de Barrio,Bruna Valdelirio,2022,8,5,4137,86,72
+Invierno a las Tres,Nilo Valdelirio,2013,1,19,27755,54,56
+Girasoles de Nadie,Noa Altamar,2011,11,14,13961,42,31
+Marea y Tormenta,Greta Olmedo Club,2022,12,18,5262,65,46
+Pólvora de Nadie,Greta Olmedo Club,2023,4,27,737,60,54
+Carrusel y Semáforo,Dario Baeza,2023,6,22,3073,53,72
+Vértigo para Dos,"Runa Baeza, Vera Cienfuegos Jr.",2021,3,3,574,51,27
+Terciopelo y Tormenta,Zoe Baeza,2021,3,14,3379,60,66
+Semáforo sin Prisa,Vera Zafiro,2022,3,28,1440,70,48
+Espejismo bajo Cero,Nilo Norte,2021,10,7,1878,65,54
+Medianoche y Niebla,Lía Cienfuegos Jr.,2022,5,6,612,72,69
+Relámpago de Nadie,Teo Valdelirio,2022,12,25,4769,96,94
+Coral en el Coche,Teo Cienfuegos Jr.,2020,3,20,1860,74,84
+Neón Lenta,Teo Montmar,2015,10,21,485,78,76
+Semáforo de Nadie,Noa Zafiro,2023,4,10,1930,72,46
+Espejismo y Farolas,"Dario Montmar, Greta Zafiro",2022,5,20,2088,51,25
+Brújula y Satélite,Vera Cienfuegos Jr.,2019,3,6,544,77,52
+Papel a las Tres,Greta Valdelirio,2023,4,8,1651,80,55
+Invierno y Pólvora,Mirta Olmedo Club,2022,2,19,3052,69,74
+Gasolina Rosa y Mudanza,Lía Cienfuegos Jr.,2022,5,6,350,73,61
+Invierno y Postales,Bruna Brisa,2022,8,2,751,73,37
+Espejismo y Verbena,Vera Del Faro,2019,3,10,1669,73,73
+Azotea en Bucle,Kai Brisa,2019,11,22,3823,69,85
+Girasoles y Satélite,"Runa Olmedo Club, Elio Baeza",2022,1,20,5157,66,79
+Terciopelo bajo Cero,Teo Valdelirio,2016,3,10,355,78,69
+Medianoche de Plata,Runa Altamar,1992,11,11,13798,60,49
+Gasolina Rosa y Neón,Bruna Cienfuegos Jr.,2021,10,18,1058,90,61
+Niebla Prestada,Iker Brisa,2023,7,16,1668,57,46
+Medianoche Final,"Kai Altamar, Amaro Del Faro",2022,3,12,2428,73,69
+Cristales Final,"Greta Valdelirio, Bruna Cienfuegos Jr.",2022,5,26,363,66,83
+Carrusel y Mudanza,Teo Baeza,2021,3,13,2148,61,63
+Medianoche y Papel,Lía Cienfuegos Jr.,2022,5,6,1509,66,54
+Papel y Relámpago,Bruna Quiroga Sur,2021,5,10,2944,67,66
+Cristales y Neón,Bruna Del Faro,2022,12,2,166,52,45
+Domingo y Vértigo,"Nilo Norte, Zoe Brisa",2022,1,24,2403,46,54
+Azotea y Domingo,"Dario Valdelirio, Iker Zafiro",2019,10,17,4961,77,71
+Postales y Terciopelo,"Zoe Brisa, Elio Baeza",2021,9,20,4943,82,42
+Carrusel y Domingo,Kai Cienfuegos Jr.,2004,2,7,33826,53,66
+Relámpago sin Prisa,Lía Tresluces,2021,3,24,2433,96,63
+Terciopelo Lenta,"Vera Valdelirio, Mirta Baeza",2022,8,24,3992,62,71
+Postales y Satélite,Amaro Valdelirio,2022,5,20,5406,68,46
+Satélite sin Ti,"Noa Del Faro, Runa Brisa",2021,6,2,4850,83,71
+Agosto Lenta,Nilo Baeza,2022,10,2,9433,77,80
+Ceniza y Farolas,"Amaro Altamar, Elio Olmedo Club",1999,3,28,21145,58,66
+Pólvora y Terciopelo,Bruna Cienfuegos Jr.,2020,3,24,3205,81,70
+Satélite y Vértigo,Mirta Olmedo Club,2022,11,4,1105,68,66
+Coral Prestada,"Noa Montmar, Teo Norte",2023,1,12,4576,70,54
+Cristales que Vuelve,Zoe Brisa,2019,9,9,1208,88,97
+Farolas y Medianoche,"Elio Zafiro, Kai Olmedo Club",2022,8,6,2174,75,55
+Postales que Vuelve,Teo Olmedo Club,2018,12,10,4487,70,71
+Espejismo y Invierno,Vera Zafiro,2021,4,28,169,62,77
+Satélite y Terciopelo,"Vera Quiroga Sur, Kai Valdelirio",2023,7,3,10759,73,54
+Postales y Tormenta,"Runa Altamar, Oriol Altamar",2008,10,25,2455,55,81
+Neón de Nadie,"Teo Valdelirio, Mirta Zafiro",2022,2,24,10317,84,53
+Tormenta y Verbena,Oriol Brisa,2020,10,27,4550,66,82
+Neón sin Prisa,Greta Norte,2023,4,13,1383,60,55
+Bicicleta del Sur,Elio Brisa,2021,12,26,8643,83,85
+Carrusel y Coral,Zoe Baeza,1992,1,1,7554,74,67
+Azotea y Farolas,Greta Tresluces,2004,12,18,2225,78,65
+Limonada y Mudanza,"Noa Baeza, Vera Del Faro",2022,11,16,1134,71,57
+Bicicleta sin Ti,"Nilo Valdelirio, Zoe Baeza",2006,11,4,24671,72,70
+Farolas que Vuelve,"Vera Brisa, Bruna Olmedo Club",2022,12,12,273,77,62
+Domingo y Tormenta,Nilo Montmar,2021,11,28,40760,86,67
+Coral y Sal,Dario Valdelirio,2022,8,10,3527,70,83
+Invierno de Plata,Noa Norte,2023,1,19,3330,72,76
+Vértigo que Vuelve,Runa Norte,2022,9,22,3220,53,53
+Invierno Lenta,Dario Valdelirio,2022,12,8,2951,62,72
+Coral en Bucle,Runa Brisa,1993,1,1,16362,57,64
+Domingo y Farolas,"Noa Altamar, Kai Montmar",2019,9,19,1917,76,77
+Marea y Niebla,Mirta Olmedo Club,2022,3,10,3109,71,59
+Tormenta del Sur,"Iker Quiroga Sur, Bruna Montmar",2022,6,13,3501,87,96
+Relámpago al Revés,"Kai Del Faro, Bruna Olmedo Club",2023,2,23,1702,96,61
+Papel en el Coche,Runa Montmar,2019,11,18,1819,66,70
+Coral a Medias,"Mirta Cienfuegos Jr., Dario Valdelirio",2022,6,17,229,77,59
+Brújula sin Ti,"Oriol Tresluces, Vera Quiroga Sur",2018,10,27,7971,82,76
+Gasolina Rosa y Relámpago,"Kai Cienfuegos Jr., Oriol Baeza",2018,3,21,3810,62,51
+Medianoche y Postales,Nilo Brisa,2012,9,14,28552,69,64
+Invierno y Marea,Mirta Cienfuegos Jr.,2021,6,27,1243,83,64
+Marea y Sal,Iker Del Faro,2021,12,15,2834,58,57
+Postales Lenta,Dario Quiroga Sur,2017,10,23,1002,66,80
+Niebla para Dos,"Kai Quiroga Sur, Dario Zafiro",2022,6,10,4420,67,70
+Limonada a las Tres,Mirta Quiroga Sur,2022,7,18,449,65,66
+Niebla a Medias,Oriol Quiroga Sur,2023,6,12,984,63,54
+Cristales a Medias,Zoe Cienfuegos Jr.,2010,1,18,8354,75,62
+Limonada y Marea,Noa Valdelirio,2023,3,17,882,72,81
+Invierno otra Vez,Nilo Cienfuegos Jr.,2021,12,13,13382,73,67
+Satélite en el Coche,Bruna Valdelirio,2022,10,12,427,83,92
+Azotea y Cristales,"Mirta Del Faro, Elio Quiroga Sur",2018,12,5,11198,65,73
+Gasolina Rosa del Sur,Bruna Montmar,1989,1,1,8574,87,69
+Satélite y Semáforo,Iker Brisa,1977,1,1,10556,43,77
+Brújula y Mudanza,Elio Brisa,2021,11,25,1015,84,61
+Postales y Vértigo,Runa Brisa,2022,4,19,1280,39,55
+Farolas Lenta,Greta Zafiro,2022,5,4,265,45,40
+Niebla a las Tres,Elio Valdelirio,2018,3,15,1362,80,72
+Papel sin Prisa,"Oriol Zafiro, Nilo Altamar",2016,4,21,1611,67,91
+Papel de Plata,Greta Quiroga Sur,1991,4,24,3835,56,47
+Satélite Prestada,Nilo Olmedo Club,2022,10,16,7933,94,49
+Papel y Tormenta,Zoe Olmedo Club,2008,1,1,44152,48,91
+Espejismo en el Coche,Vera Brisa,2015,6,7,4688,62,55
+Farolas y Mudanza,Dario Quiroga Sur,1992,1,1,8736,48,55
+Azotea y Satélite,Iker Del Faro,2022,2,15,1048,63,73
+Cristales sin Ti,Mirta Norte,2022,4,21,26002,75,44
+Marea y Postales,Zoe Tresluces,2022,5,18,2423,59,73
+Marea en Bucle,Lía Cienfuegos Jr.,2022,5,6,6048,69,78
+Papel que Vuelve,Lía Del Faro,2019,1,23,774,95,76
+Relámpago de Barrio,Noa Valdelirio,2022,12,11,2719,85,69
+Postales sin Prisa,Iker Del Faro,2021,10,17,9170,84,88
+Verbena para Dos,"Runa Del Faro, Dario Olmedo Club",2022,1,1,1433,79,68
+Bicicleta y Niebla,Zoe Olmedo Club,2023,4,13,1559,68,81
+Cristales y Medianoche,Elio Montmar,2016,7,17,1165,33,54
+Invierno bajo Cero,"Greta Olmedo Club, Dario Cienfuegos Jr.",2017,3,8,278,77,59
+Satélite al Revés,"Runa Tresluces, Iker Valdelirio",2012,1,1,19643,67,89
+Limonada Prestada,Elio Montmar,2023,3,9,1692,70,78
+Agosto y Postales,"Zoe Montmar, Dario Cienfuegos Jr.",2023,3,15,3747,91,62
+Terciopelo al Revés,"Noa Zafiro, Kai Altamar",2022,1,25,2724,86,51
+Cristales de Plata,"Zoe Quiroga Sur, Amaro Brisa",2022,7,6,974,83,79
+Verbena de Nadie,Amaro Valdelirio,2022,5,20,3396,71,92
+Coral y Satélite,Zoe Brisa,2021,10,8,498,63,76
+Carrusel y Medianoche,Vera Altamar,2022,7,6,27748,79,79
+Postales y Pólvora,Vera Montmar,2022,10,15,1560,61,66
+Brújula y Niebla,Zoe Brisa,2021,6,24,6402,54,55
+Pólvora de Plata,Iker Del Faro,2021,10,6,9359,96,74
+Neón Final,Lía Cienfuegos Jr.,2022,5,6,584,88,66
+Farolas de Plata,Greta Tresluces,2023,4,8,13221,63,83
+Satélite y Verbena,Amaro Valdelirio,2022,5,20,1116,64,50
+Medianoche sin Ti,Amaro Valdelirio,2022,5,20,9816,76,71
+Coral y Farolas,Iker Quiroga Sur,1991,3,6,17890,53,44
+Domingo de Barrio,Mirta Altamar,2016,11,11,4174,55,64
+Coral al Revés,"Kai Brisa, Greta Del Faro",2022,5,7,4489,60,42
+Cristales y Pólvora,Dario Norte,1997,1,1,4633,51,76
+Neón otra Vez,"Greta Baeza, Mirta Cienfuegos Jr.",2015,8,15,2627,57,41
+Agosto y Carrusel,Lía Cienfuegos Jr.,2022,5,6,1179,73,46
+Cristales y Semáforo,Greta Zafiro,2023,7,3,2082,68,81
+Limonada sin Ti,Dario Altamar,2022,5,13,2256,55,76
+Cristales y Marea,Dario Altamar,2022,5,13,1622,53,88
+Cristales en el Coche,Vera Del Faro,2022,7,6,2796,79,83
+Papel Lenta,Lía Altamar,2022,9,14,3761,77,55
+Pólvora Final,Dario Del Faro,2022,9,12,829,76,55
+Coral y Gasolina Rosa,Elio Cienfuegos Jr.,2015,8,8,417,93,66
+Papel de Barrio,Iker Zafiro,2023,6,21,5926,62,33
+Gasolina Rosa y Pólvora,Teo Olmedo Club,2010,11,18,21379,74,52
+Ceniza de Barrio,"Nilo Brisa, Amaro Norte",2019,10,5,2315,58,70
+Invierno al Revés,Mirta Altamar,2022,10,5,13963,73,75
+Espejismo que Vuelve,Amaro Valdelirio,2022,5,20,2083,65,49
+Cristales de Barrio,Elio Norte,2022,9,14,1505,66,48
+Pólvora en Marzo,Oriol Baeza,2019,2,17,817,74,66
+Espejismo y Pólvora,Amaro Tresluces,2022,12,7,10366,79,56
+Cristales y Limonada,Dario Altamar,2022,5,13,1477,70,48
+Mudanza y Papel,Bruna Altamar,2015,9,8,5268,57,82
+Bicicleta y Relámpago,"Teo Quiroga Sur, Zoe Valdelirio",2022,3,6,2603,59,71
+Coral y Invierno,Dario Altamar,2022,5,13,1740,64,51
+Terciopelo de Nadie,Nilo Altamar,2022,12,12,6481,42,63
+Gasolina Rosa de Nadie,"Oriol Zafiro, Kai Valdelirio",2021,1,19,3617,69,67
+Agosto y Medianoche,Runa Valdelirio,2022,10,13,1486,77,59
+Girasoles y Semáforo,"Runa Montmar, Bruna Brisa",2013,1,1,6595,66,67
+Brújula en el Coche,"Noa Valdelirio, Vera Montmar",2022,9,16,681,59,70
+Farolas y Invierno,Iker Del Faro,2022,9,7,8404,65,54
+Satélite a las Tres,Runa Altamar,2022,1,20,2595,68,56
+Niebla en Marzo,Oriol Norte,2022,11,19,742,80,97
+Semáforo a Medias,"Bruna Valdelirio, Runa Olmedo Club",2020,2,15,759,73,78
+Brújula que Vuelve,"Nilo Valdelirio, Iker Quiroga Sur",2021,11,28,1077,79,84
+Bicicleta y Verbena,Greta Montmar,2014,1,1,5789,72,70
+Medianoche al Revés,Dario Baeza,2022,3,24,5185,72,78
+Azotea Prestada,Runa Valdelirio,2005,11,23,5624,53,50
+Ceniza y Niebla,Runa Quiroga Sur,2020,9,15,913,90,68
+Postales al Revés,Zoe Zafiro,2020,3,26,1272,57,48
+Pólvora y Tormenta,Iker Norte,2023,4,15,1841,80,82
+Cristales y Relámpago,Amaro Quiroga Sur,2021,3,8,9575,73,79
+Cristales y Terciopelo,Noa Montmar,2022,12,22,1298,87,65
+Carrusel de Plata,Greta Norte,2022,9,12,4664,75,73
+Neón en el Coche,Vera Valdelirio,1996,1,1,5432,52,36
+Ceniza y Mudanza,Runa Tresluces,2022,6,13,2648,74,38
+Gasolina Rosa de Barrio,Dario Valdelirio,2022,12,4,146,63,65
+Papel a Medias,Runa Cienfuegos Jr.,2023,1,10,1098,67,57
+Girasoles de Plata,Bruna Norte,2021,3,19,1762,55,35
+Agosto y Limonada,Dario Zafiro,1989,1,26,4886,60,71
+Gasolina Rosa para Dos,Mirta Norte,2021,6,13,2881,71,51
+Limonada de Barrio,"Mirta Brisa, Elio Cienfuegos Jr.",2018,8,2,2449,67,55
+Domingo Prestada,Iker Brisa,2018,5,26,1465,87,69
+Relámpago de Plata,Teo Brisa,2012,1,1,6845,60,63
+Girasoles y Niebla,"Oriol Del Faro, Elio Brisa",2023,5,19,854,49,51
+Gasolina Rosa otra Vez,Mirta Brisa,2022,3,27,1578,71,76
+Agosto y Marea,Amaro Valdelirio,2022,5,20,1920,68,66
+Relámpago bajo Cero,Vera Cienfuegos Jr.,1995,1,1,4310,49,33
+Terciopelo a Medias,Teo Quiroga Sur,2023,6,26,7366,70,56
+Neón y Terciopelo,Nilo Olmedo Club,1982,1,1,8386,61,22
+Girasoles otra Vez,Nilo Altamar,2022,9,4,1047,62,11
+Invierno y Relámpago,Zoe Montmar,2021,11,19,233,53,68
+Limonada y Tormenta,Runa Quiroga Sur,1994,8,10,13255,54,47
+Terciopelo Prestada,Mirta Brisa,2021,10,2,1040,45,60
+Bicicleta y Semáforo,Teo Altamar,2022,5,17,3504,72,79
+Postales para Dos,Amaro Valdelirio,2022,5,20,1791,87,47
+Marea y Pólvora,Runa Tresluces,2021,1,1,2616,76,63
+Coral de Barrio,Oriol Valdelirio,2023,7,19,1436,87,59
+Invierno y Mudanza,Vera Norte,2022,3,6,5008,54,50
+Tormenta de Barrio,Mirta Altamar,2015,12,2,4647,72,80
+Marea bajo Cero,Vera Montmar,2018,3,14,4103,60,79
+Brújula al Revés,Amaro Valdelirio,2022,5,20,4336,58,49
+Bicicleta y Terciopelo,Amaro Baeza,2022,7,19,1365,76,52
+Neón sin Ti,"Dario Baeza, Amaro Tresluces",2022,2,15,3619,65,56
+Girasoles y Relámpago,"Kai Del Faro, Kai Tresluces",2018,12,23,2493,73,54
+Ceniza en el Coche,Teo Olmedo Club,2022,5,26,2220,79,51
+Marea de Nadie,Kai Zafiro,1986,7,12,8267,65,71
+Cristales bajo Cero,Amaro Valdelirio,2022,5,20,1218,74,69
+Carrusel y Vértigo,Teo Quiroga Sur,2022,4,27,430,76,57
+Bicicleta y Espejismo,Noa Norte,2022,10,4,2567,83,72
+Neón y Vértigo,Runa Montmar,2022,2,13,3234,43,43
+Cristales en Bucle,"Nilo Cienfuegos Jr., Runa Norte",2018,11,7,1249,78,76
+Girasoles y Invierno,Oriol Cienfuegos Jr.,1993,12,24,26602,53,42
+Farolas en el Coche,Noa Del Faro,2021,10,11,2201,67,71
+Domingo del Sur,Greta Montmar,2017,11,8,2381,59,64
+Satélite del Sur,Oriol Norte,2016,1,25,1737,72,28
+Neón y Pólvora,Nilo Quiroga Sur,2021,3,13,1082,70,69
+Domingo y Papel,Dario Zafiro,2021,1,18,1140,59,73
+Niebla y Papel,"Lía Olmedo Club, Oriol Quiroga Sur",2022,8,12,450,74,55
+Papel en Marzo,Dario Del Faro,2023,1,21,181,75,65
+Girasoles sin Ti,"Bruna Zafiro, Nilo Quiroga Sur",2022,5,20,1526,63,61
+Invierno y Limonada,Bruna Quiroga Sur,2017,4,17,897,88,87
+Terciopelo sin Prisa,Kai Altamar,2022,12,7,3203,72,80
+Espejismo de Barrio,"Teo Norte, Dario Quiroga Sur",2019,1,2,1654,58,55
+Azotea y Terciopelo,"Zoe Altamar, Runa Brisa",2021,6,10,655,73,60
+Limonada del Sur,Nilo Brisa,2022,11,15,647,63,51
+Niebla Final,Lía Brisa,2022,11,20,400,56,66
+Gasolina Rosa en el Coche,Mirta Del Faro,2021,4,6,930,68,70
+Carrusel para Dos,Dario Baeza,1996,1,17,16765,53,83
+Papel y Semáforo,Teo Cienfuegos Jr.,2021,12,9,2179,65,72
+Niebla y Postales,Bruna Tresluces,2019,3,4,4741,57,76
+Brújula y Sal,"Runa Norte, Vera Olmedo Club",2021,10,18,361,78,61
+Medianoche a las Tres,Noa Tresluces,2017,6,26,9892,68,58
+Domingo y Espejismo,"Greta Montmar, Zoe Montmar",2003,6,23,8539,57,64
+Domingo sin Prisa,Kai Del Faro,2022,1,16,1078,73,55
+Satélite a Medias,Vera Brisa,2003,4,21,14938,38,50
+Azotea y Sal,Vera Brisa,2023,5,6,9192,67,72
+Ceniza y Semáforo,Runa Baeza,2004,9,18,12098,56,78
+Brújula a las Tres,"Dario Valdelirio, Kai Olmedo Club",2021,4,18,9684,39,72
+Niebla sin Prisa,Runa Del Faro,2022,9,19,2000,84,65
+Postales otra Vez,Elio Zafiro,2022,7,3,4215,79,74
+Coral de Plata,Bruna Norte,2022,10,9,1751,66,71
+Agosto del Sur,Nilo Tresluces,2022,12,9,1689,63,54
+Verbena sin Ti,"Nilo Montmar, Dario Brisa",2022,3,21,1707,73,62
+Vértigo a Medias,Greta Montmar,2022,4,9,1920,71,41
+Invierno y Papel,Greta Quiroga Sur,2011,1,1,6006,64,44
+Limonada y Medianoche,"Lía Norte, Kai Montmar",2022,4,21,1370,63,62
+Tormenta en Bucle,Greta Valdelirio,2023,3,4,15786,62,56
+Agosto sin Ti,Mirta Altamar,2015,3,18,1176,91,78
+Brújula y Neón,Teo Brisa,1979,4,10,9448,67,69
+Bicicleta a las Tres,"Lía Quiroga Sur, Zoe Cienfuegos Jr.",2018,3,27,7210,78,46
+Verbena Lenta,"Zoe Baeza, Kai Baeza",2019,7,24,652,80,43
+Neón y Postales,Noa Zafiro,2019,10,2,4672,84,45
+Invierno de Barrio,Elio Zafiro,2021,11,14,674,84,70
+Terciopelo sin Ti,Amaro Valdelirio,2022,5,20,1437,68,67
+Agosto y Farolas,Dario Zafiro,2018,6,7,12783,49,53
+Farolas y Sal,Teo Brisa,2023,4,14,352,70,50
+Terciopelo otra Vez,Mirta Baeza,2021,10,2,4938,78,57
+Azotea del Sur,Lía Cienfuegos Jr.,2022,5,6,5107,51,52
+Carrusel del Sur,Teo Cienfuegos Jr.,2022,9,19,406,51,68
+Satélite Lenta,Amaro Valdelirio,2022,5,20,4746,65,62
+Agosto y Cristales,"Runa Olmedo Club, Iker Norte",2021,4,3,495,77,65
+Espejismo y Vértigo,"Greta Olmedo Club, Kai Quiroga Sur",2022,8,2,1720,69,79
+Mudanza a las Tres,Amaro Baeza,2022,5,6,1587,65,73
+Marea y Papel,Lía Norte,2023,1,19,2954,47,58
+Carrusel y Terciopelo,"Mirta Olmedo Club, Elio Montmar",2022,1,16,1273,80,49
+Brújula otra Vez,"Teo Quiroga Sur, Elio Del Faro",2021,3,5,1205,69,63
+Limonada que Vuelve,"Kai Baeza, Oriol Norte",2023,3,17,2116,55,59
+Ceniza Final,Lía Del Faro,2022,4,22,1958,72,85
+Papel y Sal,Lía Cienfuegos Jr.,2022,5,6,2236,69,65
+Satélite bajo Cero,Runa Olmedo Club,2022,9,25,824,88,71
+Mudanza para Dos,"Vera Valdelirio, Bruna Valdelirio",2023,4,18,2498,64,92
+Coral y Vértigo,"Noa Tresluces, Amaro Norte",2021,9,6,915,61,65
+Pólvora y Sal,"Bruna Zafiro, Greta Del Faro",2022,8,23,1864,69,35
+Espejismo otra Vez,"Elio Altamar, Elio Montmar",2022,9,11,1090,79,72
+Invierno en Bucle,Noa Montmar,2022,9,10,3652,43,45
+Ceniza y Limonada,"Bruna Zafiro, Nilo Valdelirio",2021,2,15,2581,87,75
+Invierno y Tormenta,Lía Norte,2023,3,27,3472,73,45
+Mudanza y Pólvora,"Noa Cienfuegos Jr., Vera Baeza",2019,6,10,1181,87,84
+Postales en el Coche,Greta Tresluces,2023,3,13,627,82,56
+Farolas bajo Cero,"Teo Norte, Noa Zafiro",2022,9,13,216,74,34
+Farolas en Marzo,Nilo Valdelirio,2018,9,24,5850,80,38
+Coral y Relámpago,Dario Altamar,2022,5,13,361,70,79
+Marea y Verbena,Bruna Brisa,2022,3,6,4345,72,38
+Invierno en el Coche,Greta Baeza,2016,12,14,5035,75,75
+Azotea y Carrusel,"Zoe Quiroga Sur, Nilo Tresluces",2022,7,27,2754,72,69
+Azotea y Semáforo,Iker Zafiro,2021,1,25,694,69,42
+Brújula y Farolas,Oriol Valdelirio,2022,4,15,9114,70,77
+Agosto a Medias,Vera Quiroga Sur,2021,10,14,499,60,56
+Coral y Pólvora,Noa Montmar,2020,11,11,4490,69,75
+Azotea para Dos,Nilo Del Faro,2022,5,17,798,82,74
+Azotea y Coral,Nilo Quiroga Sur,2001,10,19,10375,80,72
+Relámpago en el Coche,Teo Zafiro,2022,3,2,6588,64,44
+Agosto en Marzo,Kai Valdelirio,2011,10,18,14101,64,63
+Gasolina Rosa y Marea,Iker Altamar,2021,4,18,5232,71,52
+Bicicleta y Carrusel,Vera Tresluces,2009,1,1,3071,67,56
+Girasoles y Medianoche,"Oriol Norte, Dario Valdelirio",2022,10,4,2644,61,83
+Girasoles y Postales,Bruna Del Faro,2022,8,3,2023,63,80
+Invierno y Medianoche,Noa Del Faro,1977,8,3,11984,82,34
+Relámpago a Medias,Dario Norte,2022,9,5,669,53,56
+Papel de Nadie,Lía Valdelirio,1991,1,1,7658,36,70
+Azotea y Niebla,Zoe Altamar,2020,6,20,9240,63,89
+Bicicleta de Nadie,Kai Cienfuegos Jr.,2021,4,6,5420,62,64
+Azotea y Verbena,Oriol Valdelirio,2022,2,9,2172,84,82
+Mudanza y Relámpago,Bruna Cienfuegos Jr.,2021,5,3,761,78,57
+Medianoche y Terciopelo,Nilo Zafiro,2022,10,20,8177,61,96
+Agosto de Plata,Mirta Montmar,2022,7,5,3341,71,93
+Medianoche sin Prisa,"Zoe Valdelirio, Iker Norte",1999,5,3,8418,71,71
+Azotea Lenta,Lía Baeza,2022,7,6,1934,63,57
+Girasoles para Dos,Nilo Baeza,2006,1,1,18818,57,63
+Cristales y Satélite,Bruna Olmedo Club,2022,4,23,2026,72,70
+Coral sin Ti,Amaro Tresluces,2019,9,21,10209,72,67
+Vértigo en el Coche,Lía Olmedo Club,2023,5,8,4203,63,65
+Bicicleta Final,Iker Baeza,2022,9,8,1740,64,70
+Azotea y Medianoche,Oriol Montmar,2021,6,21,663,61,66
+Carrusel en el Coche,Amaro Altamar,2021,10,16,453,77,74
+Bicicleta y Girasoles,Amaro Quiroga Sur,2022,1,14,2416,80,86
+Cristales Prestada,Noa Brisa,2022,2,28,3972,62,44
+Bicicleta sin Prisa,"Noa Zafiro, Elio Altamar",2020,7,16,1494,57,63
+Agosto de Nadie,Bruna Brisa,2017,8,12,3910,94,75
+Cristales de Nadie,"Nilo Cienfuegos Jr., Greta Valdelirio",2007,2,8,18246,62,44
+Agosto y Invierno,"Vera Quiroga Sur, Dario Olmedo Club",2021,2,26,3923,58,57
+Papel y Pólvora,Vera Norte,2023,3,22,771,65,51
+Mudanza sin Prisa,Noa Montmar,2022,12,21,547,54,45
+Carrusel y Espejismo,Greta Valdelirio,2001,9,27,12954,55,48
+Papel otra Vez,Iker Tresluces,2022,11,19,1257,63,41
+Limonada y Vértigo,Noa Valdelirio,2006,7,7,2770,65,75
+Azotea de Nadie,"Iker Brisa, Runa Montmar",1999,12,11,2764,49,84
+Ceniza y Sal,"Elio Altamar, Amaro Olmedo Club",2021,6,13,494,59,91
+Neón del Sur,Runa Olmedo Club,2018,8,19,2040,66,75
+Vértigo y Sal,Dario Brisa,2021,9,19,573,85,72
+Azotea y Postales,Dario Baeza,2022,3,16,419,76,48
+Medianoche en Marzo,Nilo Montmar,2022,7,15,1351,45,73
+Coral para Dos,Amaro Baeza,2020,9,18,13164,49,44
+Niebla y Verbena,Runa Olmedo Club,2021,2,23,823,81,47
+Postales del Sur,Elio Brisa,2022,4,24,1846,46,56
+Postales a las Tres,Amaro Tresluces,2023,2,4,772,77,67
+Coral y Limonada,Dario Quiroga Sur,2002,4,20,4603,47,54
+Neón que Vuelve,"Vera Olmedo Club, Iker Valdelirio",1997,1,1,15442,62,75
+Farolas del Sur,Mirta Baeza,2022,1,11,1597,74,62
+Gasolina Rosa y Verbena,Iker Tresluces,2022,12,6,664,72,72
+Farolas y Papel,Dario Quiroga Sur,2021,1,20,1128,63,50
+Pólvora otra Vez,Zoe Valdelirio,2022,5,10,2251,96,45
+Gasolina Rosa Lenta,"Iker Brisa, Mirta Altamar",2009,1,1,11582,60,60
+Cristales a las Tres,Noa Cienfuegos Jr.,2021,4,18,2936,81,77
+Satélite que Vuelve,"Bruna Cienfuegos Jr., Zoe Brisa",1995,8,7,7465,49,75
+Tormenta al Revés,Dario Zafiro,2022,6,23,1310,74,54
+Ceniza sin Ti,Zoe Brisa,2014,1,1,2424,68,64
+Limonada y Verbena,Greta Brisa,2021,6,17,2207,61,73
+Gasolina Rosa y Vértigo,Bruna Montmar,2021,7,8,5088,80,57
+Mudanza Lenta,"Nilo Montmar, Mirta Del Faro",2021,1,16,1915,79,85
+Espejismo y Gasolina Rosa,"Nilo Norte, Amaro Altamar",2022,3,9,3647,77,81
+Ceniza en Bucle,Kai Cienfuegos Jr.,2022,7,11,907,86,78
+Semáforo en Marzo,"Vera Zafiro, Dario Cienfuegos Jr.",2022,7,21,1494,84,73
+Semáforo de Barrio,Amaro Valdelirio,2022,5,20,2744,78,51
+Agosto y Gasolina Rosa,"Kai Altamar, Runa Altamar",2006,4,8,840,66,65
+Limonada y Satélite,Vera Baeza,2021,9,24,203,66,64
+Invierno y Neón,Noa Brisa,2022,2,8,643,63,75
+Brújula y Relámpago,"Bruna Norte, Teo Valdelirio",2021,3,3,684,78,46
+Girasoles en Bucle,Elio Zafiro,2023,2,7,8331,56,62
+Neón en Marzo,"Oriol Montmar, Oriol Norte",2022,5,3,2007,68,76
+Gasolina Rosa y Semáforo,Dario Zafiro,2022,1,13,595,70,50
+Tormenta a Medias,"Mirta Valdelirio, Greta Brisa",2023,7,22,1132,54,51
+Cristales y Gasolina Rosa,Oriol Cienfuegos Jr.,2022,12,25,3856,73,55
+Girasoles que Vuelve,Dario Olmedo Club,2022,8,17,1266,82,94
+Verbena de Barrio,Noa Del Faro,2021,6,5,786,79,26
+Limonada otra Vez,"Elio Zafiro, Greta Zafiro",1981,6,9,4487,50,54
+Azotea y Neón,Dario Altamar,2022,5,13,4305,65,37
+Medianoche bajo Cero,Noa Zafiro,2023,7,10,957,79,53
+Brújula y Tormenta,Elio Baeza,2022,8,21,3016,85,53
+Verbena a las Tres,Bruna Zafiro,2019,6,25,4335,63,52
+Papel Final,Oriol Tresluces,2022,10,27,2770,63,66
+Ceniza y Postales,"Zoe Montmar, Kai Montmar",2021,8,13,685,71,96
+Girasoles y Marea,Kai Del Faro,2007,2,15,7884,79,81
+Brújula y Coral,"Dario Quiroga Sur, Bruna Tresluces",2023,1,1,1811,63,76
+Girasoles y Limonada,Iker Olmedo Club,2022,11,24,5236,80,50
+Espejismo en Marzo,Dario Altamar,2022,5,13,2333,53,47
+Bicicleta que Vuelve,Bruna Montmar,2021,2,4,5196,57,65
+Cristales y Espejismo,Mirta Brisa,2021,6,4,1636,68,83
+Niebla bajo Cero,Mirta Del Faro,2022,11,3,1799,67,77
+Farolas y Terciopelo,Bruna Quiroga Sur,2022,5,23,5406,75,82
+Agosto y Papel,Bruna Del Faro,2023,2,10,1311,80,51
+Neón y Relámpago,Nilo Cienfuegos Jr.,1983,1,1,2277,52,45
+Bicicleta y Tormenta,Dario Tresluces,2016,12,10,1143,69,33
+Tormenta de Nadie,Amaro Valdelirio,2022,5,20,198,73,65

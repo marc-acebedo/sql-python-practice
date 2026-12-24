@@ -1,0 +1,1322 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pruebas · Práctica SQL y Python</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    .prueba { font-family: var(--mono); font-size: .85rem; padding: 2px 0; }
+    .prueba.ok::before { content: "✓ "; color: var(--ok); font-weight: 700; }
+    .prueba.mal { color: var(--mal); }
+    .prueba.mal::before { content: "✗ "; font-weight: 700; }
+    #resumen { font-size: 1.2rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Pruebas de la app</h1>
+  <p class="sub">Comprueba que el corrector funciona y que todo el contenido es correcto. Ábrela después de cada cambio.</p>
+  <p id="resumen">Ejecutando…</p>
+  <div id="lista"></div>
+</main>
+<script type="module">
+  import * as sql from './js/sql.js';
+  import * as python from './js/python.js';
+  import * as progreso from './js/progreso.js';
+  import { TEMAS } from './contenido/temas.js';
+  import { pintarTema } from './js/tema.js';
+
+  const lista = document.getElementById('lista');
+  let ok = 0, mal = 0, grupo;
+  const seccion = (t) => { grupo = document.createElement('section'); grupo.className = 'tarjeta'; grupo.innerHTML = `<h2>${t}</h2>`; lista.append(grupo); };
+  const prueba = (nombre, cumple, detalle = '') => {
+    cumple ? ok++ : mal++;
+    grupo.insertAdjacentHTML('beforeend', `<div class="prueba ${cumple ? 'ok' : 'mal'}">${nombre}${!cumple && detalle ? ` → ${detalle}` : ''}</div>`);
+  };
+
+  // Con ?parte=motores, ?parte=sql o ?parte=python se pasa solo esa parte. Con &trozo=1/2, solo la mitad de sus temas
+  // (1, 3, 5…; el trozo 2/2 pasa los demás). Sin nada, se pasan todas. pruebas.py lanza todos los trozos a la vez:
+  // entre ellos suman exactamente las mismas pruebas.
+  const parametros = new URLSearchParams(location.search);
+  const parte = parametros.get('parte');
+  if (parte && !['motores', 'sql', 'python'].includes(parte)) throw new Error(`No existe la parte "${parte}"`);
+  const [trozo, trozos] = (parametros.get('trozo') ?? '1/1').split('/').map(Number);
+  if (!(trozo >= 1 && trozo <= trozos)) throw new Error('El trozo se escribe así: 1/2');
+  // Los motores tienen cuatro trozos fijos: 1/4, SQL y progreso; 2/4, los errores de Python; 3/4, el resto de Python;
+  // 4/4, el bucle infinito (hay que esperar a que se corte).
+  if (parte === 'motores' && ![1, 4].includes(trozos)) throw new Error('Los motores se dividen en 4 trozos: 1/4, 2/4, 3/4 y 4/4');
+  const toca = (n) => trozos === 1 || trozo === n;
+
+  // Lo que tiene que cumplir un tema según su tipo (ver temas.js). Devuelve una lista de [nombre, si se cumple, detalle].
+  // Los códigos de los tres tipos se ejecutan igual, más abajo: aquí solo se mira cómo está montado el tema.
+  const REGLAS = {
+    practica(tema) {
+      const ej = tema.ejercicios, deEscribir = ej.filter((e) => e.tipo === 'escribir').length, deTest = ej.filter((e) => e.tipo === 'test').length;
+      return [
+        [`Tiene entre 8 y 12 ejercicios (${ej.length})`, ej.length >= 8 && ej.length <= 12],
+        [`La mayoría son de escribir desde cero (${deEscribir} de ${ej.length})`, deEscribir >= Math.ceil(ej.length / 2)],
+        [`Los de tipo test son minoría (${deTest})`, deTest <= 3],
+        ['Tiene los 5 niveles', [1, 2, 3, 4, 5].every((n) => ej.some((e) => e.nivel === n))],
+      ];
+    },
+    // Teoría: todo de tipo test, primero para entender (nivel 1) y después para decidir en una situación real (nivel 5).
+    teoria(tema) {
+      const ej = tema.ejercicios, conContexto = ej.filter((e) => e.contexto).length;
+      return [
+        [`Tiene entre 8 y 12 preguntas (${ej.length})`, ej.length >= 8 && ej.length <= 12],
+        ['Teoría: todas son de tipo test', ej.every((e) => e.tipo === 'test')],
+        ['Teoría: hay preguntas de nivel 1 y de nivel 5, y de ningún otro', [1, 5].every((n) => ej.some((e) => e.nivel === n)) && ej.every((e) => [1, 5].includes(e.nivel))],
+        [`Teoría: al menos la mitad parte de una situación real, con \`contexto\` (${conContexto})`, conContexto >= Math.ceil(ej.length / 2)],
+        ['Teoría: cada pregunta tiene 3 o 4 opciones', ej.every((e) => [3, 4].includes(e.opciones?.length))],
+        ['Teoría: las tablas dibujadas en `codigo` caben en el móvil (36 caracteres de ancho como mucho)', ej.every((e) => !e.codigo || e.codigo.split('\n').every((linea) => linea.length <= 36))],
+        ['Teoría: explica las ideas (4 bullets o más) y los errores típicos', tema.explicacion.bullets?.length >= 4 && tema.explicacion.erroresTipicos?.length >= 2],
+      ];
+    },
+    // Caso real (SPEC 2.7): un encargo, varios pasos de escribir código y, al final, qué le dirías a quien lo pide.
+    caso(tema, meta) {
+      const ej = tema.ejercicios, deEscribir = ej.filter((e) => e.tipo === 'escribir').length, ultimo = ej.at(-1);
+      return [
+        [`Caso: tiene entre 6 y 10 pasos (${ej.length})`, ej.length >= 6 && ej.length <= 10],
+        ['Caso: el encargo dice quién lo pide, qué necesita y qué decisión depende de ello', !!(tema.encargo?.quien && tema.encargo.pide && tema.encargo.decision)],
+        ['Caso: cada paso tiene su título y su nivel', ej.every((e) => e.titulo && e.nivel >= 1 && e.nivel <= 5)],
+        [`Caso: la mayoría son de escribir desde cero (${deEscribir} de ${ej.length})`, deEscribir >= Math.ceil(ej.length / 2)],
+        ['Caso: el último paso es de interpretar (tipo test: ¿qué le dirías al responsable?)', ultimo.tipo === 'test' && !!ultimo.contexto],
+        ['Caso: trabaja con datos (una base o archivos CSV)', meta.itinerario === 'sql' ? !!tema.base : ej.some((e) => e.archivos?.length)],
+      ];
+    },
+  };
+
+  if (!parte || parte === 'motores') {
+  if (toca(1)) {
+  // ---------- 0. Temas de teoría y casos reales, con dos temas de mentira ----------
+  seccion('Tipos de tema: teoría y caso real');
+  {
+    const veces = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+    const pregunta = (i, nivel) => ({ id: `e${i + 1}`, nivel, tipo: 'test', titulo: `Paso ${i + 1}`, contexto: 'Una tienda.', enunciado: '¿Qué haces?', correcta: 0, opciones: veces(3, (k) => ({ texto: `Opción ${k}`, porque: 'Por esto.' })) });
+    const comun = { origen: ['Prueba'], paraQue: 'Para probar.', chuleta: { bullets: veces(5, (i) => `Idea ${i}`) }, test: veces(5, () => ({ pregunta: '¿?', opciones: ['a', 'b'], correcta: 0, explicacion: 'x' })) };
+    const ideas = { bullets: veces(4, (i) => `Idea ${i}`), erroresTipicos: ['Uno', 'Dos'] };
+    const teoria = { id: 'x', itinerario: 'sql', tipo: 'teoria', titulo: 'Teoría', ...comun, explicacion: { ...ideas, operadores: [{ op: 'OLTP', significa: 'El día a día', ejemplo: 'La **caja**' }] }, ejercicios: veces(8, (i) => pregunta(i, i < 4 ? 1 : 5)) };
+    const paso = (i) => ({ id: `e${i + 1}`, nivel: 3, tipo: 'escribir', titulo: `Contar ${i}`, enunciado: 'Cuenta.', solucion: 'SELECT 1', pistas: ['a', 'b'], explicacion: [['SELECT 1', 'x']] });
+    const caso = { id: 'y', itinerario: 'sql', tipo: 'caso', titulo: 'Caso', base: 'northwind', ...comun, encargo: { quien: 'La directora', pide: 'Un número', decision: 'Contratar' }, explicacion: { ...ideas, ejemplos: [] }, ejercicios: [...veces(5, paso), pregunta(5, 5)] };
+    const fallan = (tema) => REGLAS[tema.tipo](tema, tema).filter(([, bien]) => !bien).length;
+    prueba('Un tema de teoría bien hecho cumple sus reglas', fallan(teoria) === 0);
+    prueba('Un caso real bien hecho cumple las suyas', fallan(caso) === 0);
+    prueba('Teoría con un ejercicio de código → no vale', fallan({ ...teoria, ejercicios: [...teoria.ejercicios.slice(1), { ...paso(0), nivel: 1 }] }) > 0);
+    prueba('Teoría con una tabla dibujada que no cabe en el móvil → no vale', fallan({ ...teoria, ejercicios: [...teoria.ejercicios.slice(1), { ...pregunta(0, 1), codigo: 'x'.repeat(37) }] }) === 1);
+    prueba('Caso sin encargo → no vale', fallan({ ...caso, encargo: undefined }) === 1);
+    prueba('Caso que no acaba interpretando → no vale', fallan({ ...caso, ejercicios: veces(6, paso) }) === 1);
+    prueba('Todos los temas de la lista tienen un tipo conocido', TEMAS.every((t) => REGLAS[t.tipo]));
+    for (const tema of [teoria, caso]) for (const pantalla of ['aprende', 'practica', 'chuleta', 'test']) {
+      const caja = document.createElement('div');
+      let fallo = '';
+      try { await pintarTema(caja, tema, pantalla, '1'); } catch (err) { fallo = err.message; }
+      prueba(`La pantalla "${pantalla}" de un tema de tipo ${tema.tipo} se pinta`, !fallo && !/undefined/.test(caja.textContent), fallo || caja.textContent.replace(/\s+/g, ' ').slice(0, 200));
+      if (tema === teoria) prueba(`… sin el botón de las tablas ni nada que ejecutar`, !caja.querySelector('.boton-esquema, [data-ejecutar]'));
+      if (tema === caso && pantalla === 'practica') prueba('… y dice qué paso es', /Paso 1 de 6 · Contar 0/.test(caja.textContent));
+    }
+  }
+
+  // ---------- 1. El corrector, con casos conocidos ----------
+  seccion('Corrector de SQL (casos conocidos)');
+  const T = (columnas, filas) => ({ columnas, filas });
+  const esp = T(['titulo', 'anio'], [['A', 2010], ['B', 2012], ['C', 2014]]);
+  const casos = [
+    ['Otros alias y otro orden de columnas → bien', T(['y', 't'], [[2010, 'A'], [2012, 'B'], [2014, 'C']]), {}, true],
+    ['Otro orden de filas, sin ORDER BY pedido → bien', T(['titulo', 'anio'], [['C', 2014], ['A', 2010], ['B', 2012]]), {}, true],
+    ['Otro orden de filas, con ORDER BY pedido → mal', T(['titulo', 'anio'], [['C', 2014], ['A', 2010], ['B', 2012]]), { ordenImporta: true }, false, /orden/],
+    ['Una fila de más → "sobra 1"', T(['titulo', 'anio'], [['A', 2010], ['B', 2012], ['C', 2014], ['D', 2016]]), {}, false, /sobra 1/],
+    ['Dos filas de menos → "faltan 2"', T(['titulo', 'anio'], [['A', 2010]]), {}, false, /faltan 2/],
+    ['Ninguna fila → mensaje de 0 filas', T(['titulo', 'anio'], []), {}, false, /ninguna fila/],
+    ['Una columna de más → se piden 2', T(['titulo', 'anio', 'x'], [['A', 2010, 1], ['B', 2012, 1], ['C', 2014, 1]]), {}, false, /se piden 2/],
+    ['Columna equivocada → la nombra', T(['titulo', 'otra'], [['A', 1], ['B', 2], ['C', 3]]), {}, false, /`anio`/],
+    ['Mismas columnas pero filas cruzadas → mal', T(['titulo', 'anio'], [['A', 2012], ['B', 2010], ['C', 2014]]), {}, false, /no coinciden/],
+    ['Números iguales escritos distinto (107.990 = 107.99) → bien', T(['n'], [['107.990']]), {}, true, null, T(['n'], [[107.99]])],
+    ['NULL se compara bien con NULL → bien', T(['n'], [[null], [1]]), {}, true, null, T(['n'], [[1], [null]])],
+    ['Filas repetidas cuentan (2 iguales ≠ 1) → mal', T(['n'], [[1], [1]]), {}, false, /sobra 1/, T(['n'], [[1]])],
+    // Resultados de una sola fila (funciones de agregado)
+    ['Un solo valor distinto → "da 830 y debería dar 37"', T(['count'], [[830]]), {}, false, /da \*\*830\*\* y debería dar \*\*37\*\*/, T(['count'], [[37]])],
+    ['Un solo valor de más → pista del WHERE', T(['count'], [[830]]), {}, false, /de más/, T(['count'], [[37]]), 'detalle'],
+    ['Un solo valor de menos → pista de los nulos', T(['count'], [[809]]), {}, false, /no cuenta los nulos/, T(['count'], [[830]]), 'detalle'],
+    ['Valor bueno sin redondear → pide ROUND(…, 2)', T(['avg'], [['28.83389609200614']]), {}, false, /ROUND\(…, 2\)/, T(['avg'], [['28.83']]), 'detalle'],
+    ['Varias columnas, una sin redondear → la nombra', T(['a', 'b'], [[77, '28.8338']]), {}, false, /`media`.*ROUND/, T(['n', 'media'], [[77, '28.83']]), 'detalle'],
+  ];
+  for (const [nombre, usuario, opciones, debeSerOk, patron, esperado = esp, campo = 'mensaje'] of casos) {
+    const c = sql.comparar(usuario, esperado, opciones);
+    prueba(nombre, c.ok === debeSerOk && (!patron || patron.test(c[campo])), c[campo]);
+  }
+  // Muchas filas cuando se pide un solo total → sugiere la función de agregado (con datos reales).
+  {
+    const muchas = await sql.ejecutar('SELECT order_id FROM orders', 'northwind');
+    const una = await sql.ejecutar('SELECT COUNT(*) FROM orders', 'northwind');
+    const c = sql.comparar(muchas, una, { sql: 'SELECT order_id FROM orders' });
+    prueba('Muchas filas y se pide un total → "¿te falta una función de agregado?"', !c.ok && /función de agregado/.test(c.detalle), c.detalle);
+  }
+  // Columnas de etiquetas con CASE (tema 8), con datos reales.
+  {
+    const bueno = "SELECT product_name, CASE WHEN units_in_stock = 0 THEN 'Agotado' ELSE 'Disponible' END AS estado FROM products";
+    const esperado = await sql.ejecutar(bueno, 'northwind');
+    const casosCase = [
+      ['Etiquetas en minúscula → "exactamente igual"', bueno.replace("'Agotado'", "'agotado'").replace("'Disponible'", "'disponible'"), /exactamente/],
+      ['Etiquetas distintas → las enseña', bueno.replace("'Disponible'", "'Hay stock'"), /`'Hay stock'`/],
+      ['Sin ELSE → avisa de los NULL', bueno.replace(" ELSE 'Disponible'", ''), /vacías \(`NULL`\)/],
+      ['Condición al revés → revisa los WHEN', bueno.replace('= 0', '> 0'), /orden/],
+    ];
+    for (const [nombre, consulta, patron] of casosCase) {
+      const c = sql.comparar(await sql.ejecutar(consulta, 'northwind'), esperado, { sql: consulta });
+      prueba(nombre, !c.ok && patron.test(c.detalle), c.detalle);
+    }
+    const tf = "SELECT order_id, CASE WHEN DATE_PART('month', order_date) = 12 THEN True ELSE False END AS x FROM orders";
+    const conComillas = tf.replace('THEN True ELSE False', "THEN 'True' ELSE 'False'");
+    const c = sql.comparar(await sql.ejecutar(conComillas, 'northwind'), await sql.ejecutar(tf, 'northwind'), { sql: conComillas });
+    prueba("'True' entre comillas → explica que es un texto", !c.ok && /sin comillas/.test(c.detalle), c.detalle);
+    const grupos = "SELECT CASE WHEN unit_price < 20 THEN 'Barato' WHEN unit_price < 50 THEN 'Medio' ELSE 'Caro' END AS gama, COUNT(*) FROM products GROUP BY gama";
+    const porPrecio = grupos.replace('GROUP BY gama', 'GROUP BY unit_price');
+    const g = sql.comparar(await sql.ejecutar(porPrecio, 'northwind'), await sql.ejecutar(grupos, 'northwind'), { sql: porPrecio });
+    prueba('CASE + GROUP BY con otros grupos → habla de las etiquetas del CASE', !g.ok && /etiqueta distinta/.test(g.detalle), g.detalle);
+    // Rangos de edad con los BETWEEN solapados: los recuentos no cuadran.
+    const rangos = "SELECT CASE WHEN Edad >= 60 THEN '60+' WHEN Edad >= 40 THEN '40-60' WHEN Edad >= 30 THEN '30-40' ELSE 'Menos de 30' END AS r, COUNT(*) FROM Empleados GROUP BY r";
+    const solapados = "SELECT CASE WHEN Edad BETWEEN 30 AND 40 THEN '30-40' WHEN Edad BETWEEN 40 AND 60 THEN '40-60' WHEN Edad > 60 THEN '60+' ELSE 'Menos de 30' END AS r, COUNT(*) FROM Empleados GROUP BY r";
+    const s = sql.comparar(await sql.ejecutar(solapados, 'empleados'), await sql.ejecutar(rangos, 'empleados'), { sql: solapados });
+    prueba('Rangos que se solapan → recuentos mal, habla de BETWEEN y del orden', !s.ok && /BETWEEN/.test(s.detalle), s.detalle);
+    // WHEN en mal orden: una etiqueta no sale nunca.
+    const bien = "SELECT Nombre, CASE WHEN Edad >= 60 THEN 'Sénior' WHEN Edad >= 30 THEN 'Adulto' ELSE 'Joven' END FROM Empleados";
+    const alReves = "SELECT Nombre, CASE WHEN Edad >= 30 THEN 'Adulto' WHEN Edad >= 60 THEN 'Sénior' ELSE 'Joven' END FROM Empleados";
+    const o = sql.comparar(await sql.ejecutar(alReves, 'empleados'), await sql.ejecutar(bien, 'empleados'), { sql: alReves });
+    prueba("WHEN en mal orden → \"ninguna fila lleva 'Sénior'\"", !o.ok && /Ninguna fila lleva la etiqueta `'Sénior'`/.test(o.detalle), o.detalle);
+    // Falta un WHEN entero: lo dice.
+    const estado = "SELECT order_id, CASE WHEN shipped_date IS NULL THEN 'Pendiente' WHEN shipped_date > required_date THEN 'Con retraso' ELSE 'A tiempo' END FROM orders";
+    const sinPendiente = "SELECT order_id, CASE WHEN shipped_date > required_date THEN 'Con retraso' ELSE 'A tiempo' END FROM orders";
+    const p = sql.comparar(await sql.ejecutar(sinPendiente, 'northwind'), await sql.ejecutar(estado, 'northwind'), { sql: sinPendiente });
+    prueba("Falta un WHEN → \"falta la etiqueta 'Pendiente'\"", !p.ok && /Falta la etiqueta `'Pendiente'`/.test(p.detalle), p.detalle);
+    // COUNT(CASE … ELSE 0) cuenta todo.
+    const conSum = "SELECT ship_via, COUNT(*), SUM(CASE WHEN shipped_date > required_date THEN 1 ELSE 0 END) FROM orders GROUP BY ship_via";
+    const conCount = conSum.replace('SUM(', 'COUNT(');
+    const k = sql.comparar(await sql.ejecutar(conCount, 'northwind'), await sql.ejecutar(conSum, 'northwind'), { sql: conCount });
+    prueba('COUNT(CASE … ELSE 0) → explica que cuenta también los 0', !k.ok && /ELSE/.test(k.detalle) && /SUM/.test(k.detalle), k.detalle);
+    // Porcentajes por grupo (casos reales): el CASE solo cuenta, así que la pista no habla de etiquetas ni de WHEN.
+    const tarde = 'SUM(CASE WHEN shipped_date > required_date THEN 1 ELSE 0 END)';
+    const porGrupo = `SELECT ship_via, COUNT(*) AS enviados, ROUND(100.0 * ${tarde} / COUNT(*), 1) AS pct FROM orders WHERE shipped_date IS NOT NULL GROUP BY ship_via`;
+    const peso = `WITH t AS (SELECT CASE WHEN freight < 50 THEN 'Bajo' ELSE 'Alto' END AS tramo, COUNT(*) AS pedidos FROM orders GROUP BY tramo) SELECT tramo, pedidos, ROUND(100.0 * pedidos / SUM(pedidos) OVER(), 1) AS peso FROM t`;
+    const anterior = `WITH t AS (SELECT DATE_PART('year', order_date) AS anio, ${tarde} AS tarde FROM orders GROUP BY anio) SELECT anio, tarde, LAG(tarde) OVER(ORDER BY anio) AS antes FROM t`;
+    const casosPct = [
+      ['Porcentaje que cuenta también los pedidos sin enviar → habla del WHERE y del total', porGrupo.replace('WHERE shipped_date IS NOT NULL ', ''), porGrupo, /qué filas deja pasar el `WHERE`[\s\S]*entre qué total/],
+      ['Peso dividido entre otro total, con las etiquetas y las cuentas bien → no culpa a los WHEN', peso.replace('SUM(pedidos) OVER()', '77.0'), peso, /entre qué total/],
+      ['LEAD en vez de LAG en una consulta con CASE → habla de LAG', anterior.replace('LAG(', 'LEAD('), anterior, /`LAG` trae la fila \*\*anterior\*\*/],
+      ['Una columna entera sin redondear → pide ROUND(…, 1)', porGrupo.replace(/ROUND\((.*), 1\)/, '$1'), porGrupo, /`pct` tiene los valores buenos[\s\S]*ROUND\(…, 1\)/],
+    ];
+    for (const [nombre, consulta, solucion, patron] of casosPct) {
+      const c = sql.comparar(await sql.ejecutar(consulta, 'northwind'), await sql.ejecutar(solucion, 'northwind'), { sql: consulta });
+      prueba(nombre, !c.ok && patron.test(c.detalle) && !/WHEN/.test(c.detalle), c.detalle ?? c.mensaje);
+    }
+    // Lo que lleva la solución y no lleva la consulta (caso real B): DISTINCT, PARTITION BY y los decimales de una división.
+    const clientes = 'SELECT employee_id, COUNT(*) AS pedidos, COUNT(DISTINCT customer_id) AS clientes FROM orders GROUP BY employee_id';
+    const cambios = 'WITH t AS (SELECT employee_id, LAG(employee_id) OVER(PARTITION BY customer_id ORDER BY order_date, order_id) AS antes FROM orders) SELECT COUNT(antes) AS repetidos, COUNT(CASE WHEN antes <> employee_id THEN 1 END) AS cambian FROM t';
+    const porPersona = "SELECT DATE_PART('year', order_date) AS anio, ROUND(1.0 * COUNT(*) / COUNT(DISTINCT employee_id), 1) AS por_persona FROM orders GROUP BY anio";
+    const envioBueno = 'WITH t AS (SELECT order_id, SUM(quantity * unit_price * (1 - discount)) AS ventas FROM order_details GROUP BY order_id) SELECT O.employee_id, ROUND(SUM(t.ventas)::numeric) AS ventas, ROUND(SUM(O.freight)::numeric) AS envio FROM orders O JOIN t ON O.order_id = t.order_id GROUP BY O.employee_id';
+    const envioRepetido = 'SELECT O.employee_id, ROUND(SUM(D.quantity * D.unit_price * (1 - D.discount))::numeric) AS ventas, ROUND(SUM(O.freight)::numeric) AS envio FROM orders O JOIN order_details D ON O.order_id = D.order_id GROUP BY O.employee_id';
+    const acumulado = "WITH m AS (SELECT DATE_PART('year', order_date) AS anio, DATE_PART('month', order_date) AS mes, COUNT(*) AS pedidos FROM orders GROUP BY 1, 2) SELECT anio, mes, SUM(pedidos) OVER(ORDER BY anio, mes) AS acumulado FROM m";
+    const casosSolucion = [
+      ['COUNT sin DISTINCT → pregunta si cuentas filas o cosas distintas', clientes.replace('DISTINCT ', ''), clientes, /COUNT\(DISTINCT columna\)/],
+      ['Con el DISTINCT puesto y otra columna → no habla del DISTINCT', clientes.replace('DISTINCT customer_id', 'DISTINCT ship_country'), clientes, /columna correcta/],
+      ['LAG sin PARTITION BY, resumido en una fila → habla de los grupos', cambios.replace('PARTITION BY customer_id ', ''), cambios, /Añade `PARTITION BY`/],
+      ['División entre enteros → habla de los decimales', porPersona.replace('1.0 * ', ''), porPersona, /`por_persona` faltan los decimales[\s\S]*`1\.0`/],
+      ['Redondear sin decimales no es una división entre enteros', porPersona.replace(', 1) AS', ') AS'), porPersona, /^(?!.*faltan los decimales)/],
+      // Caso real C: el envío, que se repite al unir con las líneas, y las filas que empatan en un acumulado.
+      ['freight sumado después de unir con order_details → habla del envío repetido', envioRepetido, envioBueno, /se \*\*repite\*\* en cada producto/],
+      ['Con una fila por pedido y otro fallo → no habla del envío', envioBueno.replace('discount))', 'discount * 2))'), envioBueno, /^(?!.*freight)/],
+      ['… aunque agrupe con GROUP BY 1', envioBueno.replace('discount))', 'discount * 2))').replace('GROUP BY order_id', 'GROUP BY 1'), envioBueno, /^(?!.*freight)/],
+      ['Acumulado que solo ordena por el mes → habla de las filas que empatan', acumulado.replace('OVER(ORDER BY anio, mes)', 'OVER(ORDER BY mes)'), acumulado, /empatan[\s\S]*el año/],
+      ['Acumulado con otra columna, sin empates → no habla de empates', acumulado.replace('SUM(pedidos)', 'SUM(mes)'), acumulado, /^(?!.*empatan)/],
+    ];
+    for (const [nombre, consulta, solucion, patron] of casosSolucion) {
+      const c = sql.corregirEjercicio(await sql.ejecutar(consulta, 'northwind'), await sql.ejecutar(solucion, 'northwind'), { solucion }, consulta);
+      prueba(nombre, !c.ok && patron.test(c.detalle), c.detalle ?? c.mensaje);
+    }
+    // Caso real D: fechas de fin vacías y parejas repetidas al unir una tabla consigo misma.
+    const vigentes = "SELECT id_mentoria FROM TI_Mentoria WHERE fecha_inicio <= '2024-07-31' AND (fecha_fin IS NULL OR fecha_fin >= '2024-07-31')";
+    const parejas = 'SELECT a.id_orador, b.id_orador AS otro FROM TI_Debate_Orador a JOIN TI_Debate_Orador b ON a.id_debate = b.id_debate AND a.id_orador < b.id_orador WHERE a.id_debate = 276';
+    const casosFilas = [
+      ['Fecha de fin vacía sin contemplar → habla de NULL', vigentes.replace('fecha_fin IS NULL OR ', ''), vigentes, /`fecha_fin` está vacía[\s\S]*IS NULL OR/],
+      ['Con el IS NULL puesto y otro fallo → no habla de NULL', vigentes.replace("<= '2024", "<= '2018"), vigentes, /^(?!.*NULL)/],
+      ['Unir consigo misma con <> → cada pareja sale dos veces', parejas.replace('a.id_orador < b', 'a.id_orador <> b'), parejas, /\*\*dos veces\*\*[\s\S]*usa `<`/],
+      ['Unir consigo misma con < y otro partido → no habla de parejas repetidas', parejas.replace('= 276', 'IN (274, 276)'), parejas, /^(?!.*dos veces)/],
+    ];
+    for (const [nombre, consulta, solucion, patron] of casosFilas) {
+      const c = sql.corregirEjercicio(await sql.ejecutar(consulta, 'debate'), await sql.ejecutar(solucion, 'debate'), { solucion }, consulta);
+      prueba(nombre, !c.ok && patron.test(c.detalle), c.detalle ?? c.mensaje);
+    }
+  }
+
+  // UNION en vez de UNION ALL y al revés (tema 10), con datos reales.
+  {
+    const conUnion = 'SELECT country FROM customers UNION SELECT country FROM suppliers';
+    const conAll = conUnion.replace('UNION', 'UNION ALL');
+    const rUnion = await sql.ejecutar(conUnion, 'northwind'), rAll = await sql.ejecutar(conAll, 'northwind');
+    const sobran = sql.comparar(rAll, rUnion, { sql: conAll });
+    prueba('UNION ALL cuando se pide sin repetidos → sugiere UNION', !sobran.ok && /usa `UNION` \(sin `ALL`\)/.test(sobran.detalle), sobran.detalle);
+    const faltan = sql.comparar(rUnion, rAll, { sql: conUnion });
+    prueba('UNION cuando hacen falta todas las filas → sugiere UNION ALL', !faltan.ok && /usa `UNION ALL`/.test(faltan.detalle), faltan.detalle);
+    const filtro = conUnion + " WHERE country = 'Japan'";
+    const otro = sql.comparar(await sql.ejecutar(filtro, 'northwind'), rUnion, { sql: filtro });
+    prueba('UNION con un filtro de más → sigue hablando del filtro', !otro.ok && /filtro/.test(otro.detalle), otro.detalle);
+  }
+
+  // Puestos de un ranking (tema 13), con la tabla Ordenes, que tiene empates.
+  {
+    const bueno = 'SELECT cliente, DENSE_RANK() OVER(PARTITION BY ciudad ORDER BY importe DESC) AS puesto FROM Ordenes';
+    const top = (f) => `WITH r AS (SELECT cliente, ${f}() OVER(PARTITION BY ciudad ORDER BY importe DESC, ciudad) AS puesto FROM Ordenes) SELECT cliente FROM r WHERE puesto <= 2`;
+    const casosRanking = [
+      ['Ranking sin PARTITION BY → pide añadirlo', bueno.replace('PARTITION BY ciudad ', ''), bueno, /añade `PARTITION BY`/],
+      ['Ranking con un PARTITION BY de más → pide revisarlo', bueno, bueno.replace('PARTITION BY ciudad ', ''), /más veces de las que toca/],
+      ['RANK en vez de DENSE_RANK → explica los empates', bueno.replace('DENSE_RANK', 'RANK'), bueno, /`RANK` lo repite y después \*\*salta\*\*/],
+      ['Ranking al revés, sin empates → habla de DESC y ASC', 'SELECT cliente, ROW_NUMBER() OVER(ORDER BY orden_id) FROM Ordenes', 'SELECT cliente, ROW_NUMBER() OVER(ORDER BY orden_id DESC) FROM Ordenes', /`DESC`\) o para el más bajo/],
+      ['ROW_NUMBER en un top con empates → avisa de los que se quedan fuera', top('ROW_NUMBER'), top('RANK'), /empatada se queda fuera/],
+    ];
+    for (const [nombre, consulta, solucion, patron] of casosRanking) {
+      const c = sql.comparar(await sql.ejecutar(consulta, 'ordenes'), await sql.ejecutar(solucion, 'ordenes'), { sql: consulta });
+      prueba(nombre, !c.ok && patron.test(c.detalle), c.detalle ?? c.mensaje);
+    }
+  }
+
+  // Totales, acumulados, LAG y LEAD (tema 14), con la tabla Ordenes.
+  {
+    const total = 'SELECT cliente, SUM(importe) OVER(PARTITION BY ciudad) AS total FROM Ordenes';
+    const acumulado = total.replace('PARTITION BY ciudad', 'PARTITION BY ciudad ORDER BY orden_fecha');
+    const lag = 'SELECT cliente, LAG(importe) OVER(PARTITION BY ciudad ORDER BY orden_fecha) AS anterior FROM Ordenes';
+    const ultimo = 'SELECT cliente, FIRST_VALUE(orden_fecha) OVER(PARTITION BY ciudad ORDER BY orden_fecha DESC) AS ultimo FROM Ordenes';
+    const dos = (a, b) => `SELECT cliente, ${a}(importe) OVER(ORDER BY orden_fecha) AS anterior, ${b}(importe) OVER(ORDER BY orden_fecha) AS siguiente FROM Ordenes`;
+    const casosVentana = [
+      ['Acumulado cuando se pide el total → quita el ORDER BY', acumulado, total, /quita ese `ORDER BY`/],
+      ['Total cuando se pide el acumulado → añade ORDER BY', total, acumulado, /añade `ORDER BY` dentro del `OVER`/],
+      ['Acumulado sin PARTITION BY → explica qué hace cada parte', acumulado.replace('PARTITION BY ciudad ', ''), acumulado, /en qué grupos vuelve a empezar/],
+      ['LAG sin PARTITION BY → pide añadirlo', lag.replace('PARTITION BY ciudad ', ''), lag, /Añade `PARTITION BY`/],
+      ['LAG con un PARTITION BY de más → pide revisarlo', lag, lag.replace('PARTITION BY ciudad ', ''), /vuelve a empezar demasiadas veces/],
+      ['LEAD en vez de LAG → recuerda hacia dónde mira cada una', lag.replace('LAG', 'LEAD'), lag, /`LAG` trae la fila \*\*anterior\*\*/],
+      ['LAST_VALUE con ORDER BY → explica que llega hasta la fila actual', ultimo.replace('FIRST_VALUE', 'LAST_VALUE').replace(' DESC', ''), ultimo, /hasta la fila actual/],
+      ['LAG y LEAD con los nombres cambiados → mal, y lo dice', dos('LEAD', 'LAG'), dos('LAG', 'LEAD'), /`LAG` mira la fila \*\*anterior\*\*/],
+    ];
+    for (const [nombre, consulta, solucion, patron] of casosVentana) {
+      const c = sql.comparar(await sql.ejecutar(consulta, 'ordenes'), await sql.ejecutar(solucion, 'ordenes'), { sql: consulta });
+      prueba(nombre, !c.ok && patron.test(c.detalle), c.detalle ?? c.mensaje);
+    }
+    // Las mismas columnas con otros alias, o en otro orden pero con su nombre, siguen valiendo.
+    const buena = await sql.ejecutar(dos('LAG', 'LEAD'), 'ordenes');
+    for (const [nombre, consulta] of [
+      ['LAG y LEAD con otros alias → bien', dos('LAG', 'LEAD').replace('AS anterior', 'AS antes').replace('AS siguiente', 'AS luego')],
+      ['LEAD y LAG en otro orden, cada una con su nombre → bien', dos('LEAD', 'LAG').replace('AS anterior', 'AS x').replace('AS siguiente', 'AS anterior').replace('AS x', 'AS siguiente')],
+    ]) {
+      const c = sql.comparar(await sql.ejecutar(consulta, 'ordenes'), buena, { sql: consulta });
+      prueba(nombre, c.ok, c.mensaje);
+    }
+  }
+
+  // Código que cambia la base (tema 15): se compara cómo quedan las tablas, con la base de la liga.
+  {
+    const crear = "CREATE TABLE tx_alta (id_a INT, id_b INT, nombre VARCHAR(20) NOT NULL, dia DATE, PRIMARY KEY (id_a, id_b), FOREIGN KEY (id_a) REFERENCES tm_universidad(pk_id_universidad)); INSERT INTO tx_alta VALUES (1, 1, 'x', NULL), (1, 2, 'y', '2021-01-01')";
+    const cambiar = "UPDATE tx_debate SET puntuacion = '99-60' WHERE pk_id_debate = 7";
+    const borrar = 'DELETE FROM excel_patrocinios WHERE importe < 2000';
+    const corregir = async (consulta, solucion, tablas) => {
+      const r = await sql.ejecutar(consulta, 'liga', { tablas });
+      return r.error ? { ok: false, mensaje: r.error.titulo, detalle: '' } : sql.corregirEjercicio(r, await sql.ejecutar(solucion, 'liga', { tablas }), { tablas }, consulta);
+    };
+    const casosTablas = [
+      ['Tabla bien creada, con las columnas en otro orden y SMALLINT → bien', "CREATE TABLE tx_alta (id_b SMALLINT, id_a SMALLINT REFERENCES tm_universidad, dia DATE, nombre VARCHAR(20) NOT NULL, PRIMARY KEY (id_b, id_a)); INSERT INTO tx_alta (id_a, id_b, nombre) VALUES (1, 1, 'x'); INSERT INTO tx_alta VALUES (2, 1, '2021-01-01', 'y')", crear, ['tx_alta'], null],
+      ['Tabla con otro nombre → lo dice', crear.replaceAll('tx_alta', 'tx_altas'), crear, ['tx_alta'], /No existe la tabla `tx_alta`[\s\S]*`tx_altas`/],
+      ['Columna con otro nombre → dice cuál falta y cuál sobra', crear.replace('dia DATE', 'fecha DATE'), crear, ['tx_alta'], /falta la columna `dia`[\s\S]*`fecha`/],
+      ['Columna de más → lo dice', crear.replace('dia DATE', 'dia DATE, z INT').replaceAll("NULL)", 'NULL, 1)').replace("'2021-01-01')", "'2021-01-01', 1)"), crear, ['tx_alta'], /sobra la columna `z`/],
+      ['Sin clave primaria → lo dice, y explica la de dos columnas', crear.replace('PRIMARY KEY (id_a, id_b), ', ''), crear, ['tx_alta'], /falta la clave primaria[\s\S]*`PRIMARY KEY \(id_a, id_b\)`/],
+      ['Clave primaria de una sola columna → dice cuál es la buena', crear.replace('PRIMARY KEY (id_a, id_b)', 'PRIMARY KEY (id_b)'), crear, ['tx_alta'], /no es la que toca[\s\S]*juntas/],
+      ['Sin clave foránea → dice cómo se escribe', crear.replace(', FOREIGN KEY (id_a) REFERENCES tm_universidad(pk_id_universidad)', ''), crear, ['tx_alta'], /le falta su clave foránea[\s\S]*REFERENCES tm_universidad\(pk_id_universidad\)/],
+      ['Otro tipo → dice cuál es y cuál toca', crear.replace('VARCHAR(20)', 'VARCHAR(50)'), crear, ['tx_alta'], /Es `VARCHAR\(50\)` y tiene que ser `VARCHAR\(20\)`/],
+      ['Sin NOT NULL → pide añadirlo', crear.replace(' NOT NULL', ''), crear, ['tx_alta'], /añade `NOT NULL`/],
+      ['NOT NULL de más → pide quitarlo', crear.replace('dia DATE', 'dia DATE NOT NULL').replace("'x', NULL", "'x', '2021-01-01'"), crear, ['tx_alta'], /quita su `NOT NULL`/],
+      ['Falta una fila → dice cuántas hay', crear.replace(", (1, 2, 'y', '2021-01-01')", ''), crear, ['tx_alta'], /1 fila y deberían ser 2/],
+      ['Un valor distinto → dice cuántas filas', crear.replace("'y'", "'z'"), crear, ['tx_alta'], /1 fila con datos que no son[\s\S]*No coincide la columna `nombre`/],
+      ['Una columna que se queda vacía → lo dice', crear.replace("'2021-01-01'", 'NULL'), crear, ['tx_alta'], /`dia` se ha quedado vacía/],
+      ['UPDATE sin WHERE → lo explica', cambiar.replace(' WHERE pk_id_debate = 7', ''), cambiar, ['tx_debate'], /6 filas con datos[\s\S]*no lleva `WHERE`/],
+      ['UPDATE de otra fila → revisa el SET y el WHERE', cambiar.replace('= 7', '= 6'), cambiar, ['tx_debate'], /Revisa el `SET`/],
+      ['UPDATE que no encuentra filas → "sigue igual"', cambiar.replace('= 7', '= 70'), cambiar, ['tx_debate'], /sigue igual que al principio[\s\S]*`WHERE`/],
+      ['DELETE sin WHERE → lo explica', 'DELETE FROM excel_patrocinios', borrar, ['excel_patrocinios'], /borrado filas de más[\s\S]*\*\*todas\*\*/],
+      ['DELETE que se queda corto → quedan filas por borrar', borrar.replace('2000', '1200'), borrar, ['excel_patrocinios'], /5 filas y deberían ser 4[\s\S]*Quedan filas por borrar/],
+      ['DROP cuando se pedía borrar filas → habla de DELETE', 'DROP TABLE excel_patrocinios', borrar, ['excel_patrocinios'], /`DELETE FROM`/],
+      ['DELETE cuando se pedía DROP → la tabla todavía existe', 'DELETE FROM excel_patrocinios', 'DROP TABLE excel_patrocinios', ['excel_patrocinios'], /todavía existe/],
+      ['Tablas bien, pero sin el SELECT que se pide → lo dice', cambiar, `${cambiar}; SELECT puntuacion FROM tx_debate`, ['tx_debate'], /Las tablas están bien, pero[\s\S]*no devuelve ninguna tabla[\s\S]*`SELECT`/],
+      ['Tablas bien y un SELECT de más → bien', `${cambiar}; SELECT * FROM tx_debate`, cambiar, ['tx_debate'], null],
+    ];
+    for (const [nombre, consulta, solucion, tablas, patron] of casosTablas) {
+      const c = await corregir(consulta, solucion, tablas);
+      prueba(nombre, patron ? !c.ok && patron.test(`${c.mensaje} ${c.detalle}`) : c.ok, `${c.mensaje} ${c.detalle ?? ''}`);
+    }
+    const r = await sql.ejecutar(`${crear}; ${cambiar}; ${borrar}`, 'liga');
+    const de = (t) => r.cambios.find((c) => c.tabla === t);
+    prueba('Al ejecutar se sabe qué ha cambiado: una tabla nueva, una fila cambiada y dos borradas',
+      r.cambios.length === 3 && de('tx_alta').tipo === 'creada' && de('tx_debate').nuevas.length === 1 && de('excel_patrocinios').quitadas.length === 2, JSON.stringify(r.cambios));
+    const limpia = await sql.ejecutar('SELECT COUNT(*) FROM excel_patrocinios', 'liga');
+    prueba('… y la siguiente ejecución empieza con la base limpia', limpia.filas?.[0]?.[0] === 6 && !limpia.cambios, JSON.stringify(limpia));
+    prueba('Una tabla creada antes ya no está', !!(await sql.ejecutar('SELECT * FROM tx_alta', 'liga')).error);
+  }
+
+  // ---------- 2. Errores traducidos (con la base de películas) ----------
+  seccion('Errores de PostgreSQL traducidos');
+  const errores = [
+    ["SELECT titulo FROM peliculas WHERE genero = Drama", /no es una columna/],
+    ["SELECT titulos FROM peliculas", /Querías decir `titulo`/],
+    ["SELECT * FROM pelicula", /Querías decir `peliculas`/],
+    ["SELEC * FROM actor", /`SELECT`/],
+    ["SELECT titulo, FROM peliculas", /Sobra una coma/],
+    ["SELECT titulo FROM peliculas WHERE anio_estreno >", /incompleta/],
+    ["SELECT nombre FROM actor WHERE pais_origen == 'España'", /`==` no es un operador/],
+    ["SELECT titulo FROM peliculas WHERE anio_estreno = 'dos mil'", /formato incorrecto/],
+    ["DELETE FROM reparto; COMMIT;", /BEGIN ni COMMIT/],
+    ["SELECT ROUND(sueldo::real, 2) FROM reparto", /NUMERIC/],
+    ["SELECT UPPER(sueldo) FROM reparto", /no acepta ese tipo/],
+    ["SELECT REDONDEA(sueldo) FROM reparto", /no existe/],
+    ["SELECT titulo, COUNT(*) FROM peliculas", /`titulo` no puede ir suelta/],
+    ["SELECT titulo FROM peliculas WHERE COUNT(*) > 1", /agregado en el WHERE/],
+    ["SELECT genero, COUNT(*) AS total FROM peliculas GROUP BY genero HAVING total > 1", /`total` es un alias del SELECT: en el HAVING/],
+    ["SELECT anio_estreno - 2000 AS anios FROM peliculas WHERE anios > 5", /alias del SELECT: en el WHERE/],
+    ["SELECT genero, COUNT(*) FROM peliculas GROUP BY genero WHERE COUNT(*) > 1", /`WHERE` va antes del `GROUP BY`/],
+    ["SELECT genero, COUNT(*) FROM peliculas HAVING COUNT(*) > 1 GROUP BY genero", /`HAVING` va después del `GROUP BY`/],
+    // CASE WHEN (tema 8)
+    ["SELECT titulo, CASE WHEN anio_estreno > 2010 THEN 'Nueva' ELSE 'Antigua' AS epoca FROM peliculas", /Falta el `END`/],
+    ["SELECT titulo, CASE WHEN anio_estreno > 2010 THEN 'Nueva' ELSE 'Antigua' FROM peliculas", /Falta el `END`/],
+    ["SELECT titulo, CASE WHEN anio_estreno > 2010 'Nueva' ELSE 'Antigua' END FROM peliculas", /le falta su `THEN`/],
+    ["SELECT titulo, CASE anio_estreno > 2010 THEN 'Nueva' END FROM peliculas", /Falta `WHEN`/],
+    ["SELECT titulo, CASE WHEN anio_estreno > 2010 THEN 'Nueva', WHEN anio_estreno > 2000 THEN 'Media' END FROM peliculas", /no van comas/],
+    ["SELECT titulo, CASE WHEN anio_estreno > 2010 THEN 'Nueva' ELSE IF anio_estreno > 2000 THEN 'Media' END FROM peliculas", /`ELSE IF`/],
+    ["SELECT titulo, IF anio_estreno > 2010 THEN 'Nueva' END FROM peliculas", /no hay `IF`/],
+    ["SELECT titulo, IF(anio_estreno > 2010, 'Nueva', 'Antigua') FROM peliculas", /no hay `IF\(\)`/],
+    ["SELECT titulo, CASE WHEN anio_estreno > 2010 THEN 'Nueva' ELSE 0 END FROM peliculas", /mezclan tipos/],
+    ["SELECT titulo, CASE WHEN anio_estreno > 2010 THEN titulo ELSE anio_estreno END FROM peliculas", /tipos distintos/],
+    ["SELECT titulo, CASE WHEN anio_estreno > 2010 THEN 'Nueva' ELSE 'Antigua' END AS epoca FROM peliculas WHERE epoca = 'Nueva'", /`epoca` es un alias del SELECT: en el WHERE/],
+    // JOINs (tema 9)
+    ["SELECT peliculas.titulo FROM peliculas P JOIN reparto R ON P.pk_id_pelicula = R.pk_fk_id_pelicula", /alias a `peliculas`: úsalo[\s\S]*`P\.columna`/],
+    ["SELECT X.titulo FROM peliculas P JOIN reparto R ON P.pk_id_pelicula = R.pk_fk_id_pelicula", /`X` no es ninguna tabla ni alias[\s\S]*`P`, `R`/],
+    ["SELECT P.titulo FROM peliculas P JOIN reparto R WHERE R.rol IS NOT NULL", /Falta el `ON` del JOIN/],
+    ["SELECT P.titulo FROM peliculas P JOIN reparto R", /Falta el `ON` del JOIN/],
+    // UNION (tema 10)
+    ["SELECT nombre, pais_origen FROM actor UNION SELECT titulo FROM peliculas", /mismo número de columnas/],
+    ["SELECT nombre FROM actor ORDER BY nombre UNION SELECT titulo FROM peliculas", /`ORDER BY` no puede ir antes del `UNION`/],
+    ["SELECT nombre FROM actor LIMIT 3 UNION ALL SELECT titulo FROM peliculas", /`LIMIT` no puede ir antes del `UNION`/],
+    ["SELECT nombre FROM actor UNION SELECT anio_estreno FROM peliculas", /`UNION` son de tipos distintos[\s\S]*un texto y la otra un número/],
+    ["SELECT anio_estreno, COUNT(*) FROM peliculas GROUP BY anio_estreno UNION ALL SELECT 'Total', COUNT(*) FROM peliculas", /`UNION` son de tipos distintos[\s\S]*CAST\(columna AS TEXT\)/],
+    ["SELECT titulo FROM peliculas UNION SELECT titulo FROM peliculas WHERE anio_estreno = 'dos mil'", /formato incorrecto/],
+    // Subconsultas (tema 11)
+    ["SELECT titulo FROM peliculas WHERE pk_id_pelicula = (SELECT pk_fk_id_pelicula FROM reparto)", /varias filas y aquí solo cabe un valor[\s\S]*`IN \(SELECT …\)`/],
+    ["SELECT titulo FROM peliculas WHERE pk_id_pelicula IN (SELECT pk_fk_id_pelicula, rol FROM reparto)", /una sola columna/],
+    ["SELECT titulo FROM peliculas WHERE pk_id_pelicula = (SELECT pk_fk_id_pelicula, rol FROM reparto LIMIT 1)", /una sola columna/],
+    ["SELECT titulo FROM peliculas WHERE anio_estreno > SELECT AVG(anio_estreno) FROM peliculas", /va entre paréntesis/],
+    ["SELECT MAX(total) FROM SELECT genero, COUNT(*) AS total FROM peliculas GROUP BY genero", /va entre paréntesis/],
+    ["SELECT titulo, total FROM (SELECT genero, COUNT(*) AS total FROM peliculas GROUP BY genero) G", /`titulo` no sale de la subconsulta/],
+    ["SELECT titulo FROM peliculas WHERE anio_estreno > AVG(anio_estreno)", /agregado en el WHERE[\s\S]*subconsulta/],
+    // CTE (tema 12)
+    ["WITH a AS (SELECT titulo FROM peliculas) b AS (SELECT nombre FROM actor) SELECT * FROM a, b", /Falta una coma antes de la CTE `b`/],
+    ["WITH a AS (SELECT titulo FROM peliculas), WITH b AS (SELECT nombre FROM actor) SELECT * FROM a, b", /`WITH` se escribe una sola vez/],
+    ["WITH a AS (SELECT titulo FROM peliculas), SELECT * FROM a", /Sobra la coma antes de la consulta final/],
+    ["WITH a AS (SELECT titulo FROM peliculas)", /Falta la consulta final[\s\S]*`SELECT \* FROM a`/],
+    ["WITH a AS (SELECT titulo FROM peliculas);", /Falta la consulta final/],
+    ["WITH a (SELECT titulo FROM peliculas) SELECT * FROM a", /Falta el `AS` de la CTE/],
+    ["WITH a AS SELECT titulo FROM peliculas SELECT * FROM a", /va entre paréntesis/],
+    ["WITH g AS (SELECT genero, COUNT(*) AS total FROM peliculas GROUP BY genero) SELECT titulo, total FROM g", /`titulo` no sale de la CTE/],
+    ["WITH g AS (SELECT COUNT(*) AS total FROM peliculas GROUP BY genero) SELECT P.titulo, G.total FROM peliculas P JOIN g G ON P.genero = G.genero", /`genero` no sale de la CTE/],
+    ["WITH g AS (SELECT genero, COUNT(*) AS total FROM peliculas GROUP BY genero) SELECT genero, totla FROM g", /`totla` no existe[\s\S]*`total`/],
+    ["WITH m AS (SELECT AVG(anio_estreno) AS media FROM peliculas) SELECT titulo FROM peliculas WHERE anio_estreno > media", /no ve `media`[\s\S]*`FROM` o en un `JOIN`/],
+    ["WITH por_genero AS (SELECT genero FROM peliculas) SELECT * FROM por_generos", /Querías decir `por_genero`/],
+    ["WITH b AS (SELECT * FROM a), a AS (SELECT titulo FROM peliculas) SELECT * FROM b", /La CTE `a` todavía no existe/],
+    // …y los errores que no son del WITH siguen teniendo su mensaje.
+    ["WITH a AS (SELECT titulos FROM peliculas) SELECT * FROM a", /Querías decir `titulo`/],
+    ["WITH a AS (SELECT titulo, FROM peliculas) SELECT * FROM a", /Sobra una coma antes de `FROM`/],
+    ["WITH a AS (SELECT titulo, anio_estreno FROM peliculas) SELECT titulo, anio_estreno - 2000 AS anios FROM a WHERE anios > 5", /alias del SELECT: en el WHERE/],
+    ["WITH a AS (SELECT titulo FROM peliculas", /incompleta/],
+    // Funciones de ventana: ranking (tema 13)
+    ["SELECT titulo, RANK() AS puesto FROM peliculas", /A `RANK` le falta el `OVER`/],
+    ["SELECT titulo, DENSE_RANK(anio_estreno) OVER(ORDER BY anio_estreno) FROM peliculas", /paréntesis de `DENSE_RANK` van vacíos/],
+    ["SELECT titulo FROM peliculas WHERE ROW_NUMBER() OVER(ORDER BY anio_estreno) <= 3", /no se puede filtrar en el `WHERE`[\s\S]*CTE/],
+    ["SELECT titulo, RANK() OVER(ORDER BY anio_estreno DESC) AS puesto FROM peliculas WHERE puesto <= 3", /no se puede filtrar en el `WHERE`[\s\S]*CTE/],
+    ["SELECT genero, RANK() OVER(ORDER BY COUNT(*) DESC) AS puesto FROM peliculas GROUP BY genero HAVING puesto = 1", /no se puede filtrar en el `HAVING`/],
+    ["SELECT genero, COUNT(*) AS total, RANK() OVER(ORDER BY total DESC) AS puesto FROM peliculas GROUP BY genero", /`total` es un alias: dentro del `OVER` no se puede usar/],
+    ["SELECT titulo, RANK() OVER(ORDER BY anio_estreno) AS puesto, anio_estreno - 2000 AS anios FROM peliculas WHERE anios > 5", /`anios` es un alias del SELECT: en el WHERE/],
+    // Funciones de ventana: acumulados, LAG y LEAD (tema 14)
+    ["SELECT titulo, LAG(anio_estreno) AS anterior FROM peliculas", /A `LAG` le falta el `OVER`[\s\S]*qué fila va antes/],
+    ["SELECT titulo, LEAD() OVER(ORDER BY anio_estreno) FROM peliculas", /A `LEAD` le falta la columna/],
+    ["SELECT titulo, LAG(anio_estreno) OVER(ORDER BY anio_estreno) AS anterior FROM peliculas WHERE anterior > 2000", /ventana no se puede filtrar en el `WHERE`[\s\S]*CTE/],
+    ["SELECT titulo FROM peliculas WHERE SUM(anio_estreno) OVER(ORDER BY anio_estreno) > 2000", /ventana no se puede filtrar en el `WHERE`[\s\S]*CTE/],
+    // Crear y cambiar tablas (tema 15): claves…
+    ["INSERT INTO reparto (pk_fk_id_actor, pk_fk_id_pelicula) VALUES (99, 10)", /`pk_fk_id_actor = 99` no existe en `actor`/],
+    ["INSERT INTO reparto (pk_fk_id_actor, pk_fk_id_pelicula) VALUES (1, 10)", /Ya hay una fila con `pk_fk_id_actor = 1 y pk_fk_id_pelicula = 10`/],
+    ["DELETE FROM actor WHERE pk_id_actor = 1", /`reparto` todavía usa esa fila[\s\S]*`pk_id_actor = 1`/],
+    ["INSERT INTO actor (pk_id_actor) VALUES (50)", /`nombre` no puede quedarse vacía[\s\S]*`NOT NULL`/],
+    ["DROP TABLE actor", /Otra tabla depende de esta[\s\S]*`reparto`/],
+    ["TRUNCATE TABLE peliculas", /Otra tabla depende de esta[\s\S]*`reparto`/],
+    // …cómo se escribe un CREATE TABLE…
+    ["CREATE TABLE actor (id INT)", /La tabla `actor` ya existe/],
+    ["CREATE TABLE a (id INT, nombre TEXT,)", /Sobra la coma antes de `\)`/],
+    ["CREATE TABLE a (id INT nombre TEXT)", /Falta una coma antes de `nombre`/],
+    ["CREATE TABLE a (id PRIMARY KEY)", /A `id` le falta el tipo de dato[\s\S]*`id INT PRIMARY KEY`/],
+    ["CREATE TABLE a (id INT PRIMERY KEY)", /`PRIMARY`/],
+    ["CREATE TABLE a (nombre VARCHR(10))", /El tipo `varchr` no existe[\s\S]*`VARCHAR`/],
+    ["CREATE TABLE a (b INT PRIMARY KEY, c INT PRIMARY KEY)", /Una tabla solo tiene una clave primaria/],
+    ["CREATE TABLE a (b INT, FOREIGN KEY (c) REFERENCES actor(pk_id_actor))", /La columna `c` todavía no está en la tabla/],
+    ["CREATE TABLE a (b VARCHAR(100), FOREIGN KEY (b) REFERENCES actor(nombre))", /tiene que apuntar a una clave primaria/],
+    ["CREATE TABLE a (b INT, FOREIGN KEY (b) REFERENCES c(d)); CREATE TABLE c (d INT PRIMARY KEY)", /`c` todavía no existe en ese punto/],
+    ["DROP TABLE reparto; SELECT * FROM reparto", /`reparto` ya no existe: la has borrado más arriba/],
+    ["ALTER TABLE actor ADD nombre TEXT", /La columna `nombre` está dos veces/],
+    ["CREATE DATABASE cine", /`CREATE DATABASE` y `DROP DATABASE` no van en la app/],
+    // …e INSERT, UPDATE y DELETE.
+    ["INSERT INTO actor VALUES (50, 'Ana', NULL, 'España', 5)", /Hay más valores que columnas/],
+    ["INSERT INTO actor (pk_id_actor, nombre) VALUES (50)", /Hay más columnas que valores/],
+    ["INSERT INTO actor (pk_id_actor, nombre) VALUES (50, 'Ana') (51, 'Eva')", /Falta una coma entre las filas/],
+    ["INSERT INTO reparto (pk_fk_id_actor, pk_fk_id_pelicula, fecha_participacion) VALUES (1, 16, 2017)", /`fecha_participacion` guarda otro tipo de dato/],
+    [`INSERT INTO actor (pk_id_actor, nombre, pais_origen) VALUES (50, 'Ana', '${'x'.repeat(60)}')`, /Ese texto no cabe[\s\S]*50 caracteres/],
+    ["UPDATE peliculas SET genero = 'Drama' AND director = 'X' WHERE pk_id_pelicula = 10", /En el `SET`, las columnas se separan con comas/],
+    ["UPDATE peliculas SET titluo = 'X' WHERE pk_id_pelicula = 10", /Querías decir `titulo`/],
+    ["DELETE FROM reparto WHERE pk_fk_id_actor", /Al `WHERE` le falta la comparación/],
+    ["DELETE * FROM reparto WHERE pk_fk_id_actor = 1", /El `DELETE` va sin `\*`/],
+  ];
+  for (const [consulta, patron] of errores) {
+    const r = await sql.ejecutar(consulta, 'peliculas');
+    prueba(consulta, !!r.error && patron.test(r.error.titulo + ' ' + r.error.texto), r.error ? r.error.titulo : 'no dio error');
+  }
+  await sql.ejecutar('DELETE FROM reparto', 'peliculas');
+  const tras = await sql.ejecutar('SELECT count(*) FROM reparto', 'peliculas');
+  prueba('Un DELETE se deshace: reparto sigue con 17 filas', tras.filas?.[0]?.[0] === 17, JSON.stringify(tras.filas));
+
+  } // fin del trozo 1 (sigue en el apartado 4)
+
+  if (toca(2)) {
+  // ---------- 3. Motor de Python ----------
+  seccion('Motor de Python (Pyodide)');
+  const r1 = await python.ejecutar("x = 5\nprint('hola', x)\nx * 2");
+  prueba('print() y valor de la última línea (como en Colab)', r1.salida === 'hola 5\n' && r1.valor === '10', JSON.stringify(r1));
+  const erroresPy = [
+    // Listas, tuplas y diccionarios (PY-3)
+    ["notas = [9, 6]\nnotas = notas.sort()\nprint(notas[-1])", /vale `None`[\s\S]*lista = lista\.sort\(\)/],
+    ["l = [1]\nl = l.append(2)\nprint(len(l))", /vale `None`/],
+    ["t = (1, 2)\nt.append(3)", /es de las listas[\s\S]*tuplas \*\*no se pueden cambiar/],
+    ["d = {'a': 1}\nd.append(2)", /diccionario no hay[\s\S]*\['clave'\] = valor/],
+    ["s = 'hola'\ns.append('!')", /texto no se puede cambiar/],
+    ["l = [1, 2]\nl[2] = 3", /todavía no existe[\s\S]*append/],
+    ["edad = 3\nprint(edda)", /`edda` no existe.*\n?.*`edad`/s],
+    ["if 3 > 2\n    print(1)", /dos puntos/],
+    ["if 3 > 2:\nprint(1)", /sangría/i],
+    ["print('hola)", /sin cerrar/],
+    ["print('Tengo ' + 5)", /Texto \+ número/],
+    ["x = 10 / 0", /cero/],
+    ["lista = [1, 2]\nprint(lista[5])", /posición no existe/],
+    ["d = {'a': 1}\nprint(d['b'])", /clave 'b'/],
+    ["int('hola')", /No es un número entero/],
+    ["def f(a, b):\n    return a + b\nf(1)", /Faltan datos/],
+    ["'hola'.apend('x')", /`.apend` no existe/],
+    ["n = input('¿Edad?')", /input\(\)/],
+    ["if x = 3:\n    pass", /`=` en lugar de `==`/],
+    // Primeros pasos (PY-1): print, comillas, comentarios y variables
+    ["print \"hola\"", /necesita paréntesis/],
+    ["print(Hola Mundo)", /entre comillas/],
+    ["Print('hola')", /Querías decir `print`\? Las mayúsculas cuentan/],
+    ["prin('hola')", /Querías decir `print`\?$/],
+    ["edad = '23'\nprint = edad\nprint(edad)", /`print` ya no es una función/],
+    ["Esto es un comentario", /empieza la línea con `#`/],
+    ["\"hola\" = saludo", /va a la izquierda/],
+    ["mi nombre = 'Ana'", /no puede llevar espacios/],
+    ["edad = 3\nprint('Tengo', edad 'años')", /Error de sintaxis en el `print`/],
+    ["edad = 3\nprint('Edad:' edad)", /Falta una coma/],
+    ["\"\"\"\nComentario sin cerrar", /`\"\"\"` sin cerrar/],
+    ["nombre = Laura", /entre comillas: `'Laura'`/],
+    // Tipos, conversiones y textos (PY-2)
+    ["int('8.5')", /No es un número entero[\s\S]*`float\('8.5'\)`/],
+    ["int('8,5')", /con punto/],
+    ["int('')", /vacío/],
+    ["edad = '23'\nprint(edad + 1)", /Texto \+ número[\s\S]*`int\(\)`/],
+    ["print(5 + 'hola')", /`\+` entre un número y un texto/],
+    ["anio = '1994'\nedad = 2026 - anio", /`-` entre un número y un texto[\s\S]*int\(anio\)/],
+    ["entradas = '4'\ntotal = entradas * 8.5", /Un texto multiplicado[\s\S]*`int\(\)`/],
+    ["print('Tipo: ' + type(5))", /Texto \+ `type\(\)`[\s\S]*coma/],
+    ["a = 'Yann@Lecun'\nnombre, apellido = a.split('$')", /El separador no está en el texto/],
+    ["a = 'Yann@Lecun'\nn, b, c = a.split('@')", /da 2 trozos y a la izquierda del `=` hay 3/],
+    ["a = 'Yann@Lecun'\nnombre = split(a, '@')", /`split` es un método de los textos[\s\S]*`a\.split\("@"\)`/],
+    ["a = 'Yann@Lecun'\nnombre = split(a,$)", /Un `\$` fuera de las comillas[\s\S]*a\.split/],
+    ["'Hola'[10]", /no existe en el texto/],
+    ["t = 'hola'\nprint(t[1.5])", /número entero/],
+    ["frase = 'hola'\nfrase(0)", /corchetes/],
+    ["print(type())", /`type\(\)` recibe un solo dato/],
+    ["a = 5\nprint(isinstance(a, 'int'))", /sin comillas/],
+    ["a = 5\nprint(isinstance(a))", /necesita dos datos/],
+    ["a = 5\nprint(a.type())", /`type` es una función, no un método/],
+    ["edad = 5\nprint(edad.lower())", /solo funciona con textos/],
+    ["palabras = 'a b'.split\nprint(palabras[0])", /Faltan los paréntesis/],
+    ["z = 4 + 2j\nprint(z.real())", /sin paréntesis/],
+    ["z = 3 + 5i", /con `j`/],
+    ["for = 5", /`for` es una palabra reservada/],
+    ["True = 5", /`True` es una palabra reservada/],
+    ["precio-total = 100", /no puede llevar `-`/],
+    ["2nombre = 'Ana'", /no puede empezar por un número/],
+    ["x = true", /Querías decir `True`\? Las mayúsculas cuentan/],
+    ["Calculamos el total?", /empieza la línea con `#`/],
+    // Operadores (PY-4): comparaciones, and/or/not e in
+    ["x = 120\ngratis = x => 100", /`=>` se escribe `>=`[\s\S]*el segundo/],
+    ["x = 120\ngratis = x =< 100", /`=<` se escribe `<=`/],
+    ["a = 1\nprint(a =! 2)", /`=!` se escribe `!=`/],
+    ["a = 1\nprint(a <> 2)", /`<>` se escribe `!=`[\s\S]*de SQL[\s\S]*`pais != 'España'`/],
+    ["a = 5\nprint(a > 1 && a < 10)", /`&&` se escribe `and`/],
+    ["a = 5\nprint(a > 1 || a < 10)", /`\|\|` se escribe `or`/],
+    ["a = True\nprint(!a)", /`!` se escribe `not`/],
+    ["a = 5\nx = a > 1 AND a < 10", /`AND` se escribe `and`[\s\S]*en minúscula/],
+    ["edad = 5\nx = edad >= 18 and <= 65", /Falta la variable después del `and`/],
+    ["edad = 5\nprint(edad = 18)", /`=` en lugar de `==`[\s\S]*`print\(edad == …\)`/],
+    ["n = 5\nprint(5 in n)", /`in` busca dentro de varios datos[\s\S]*número entero/],
+    ["print(5 in '125')", /solo se buscan textos/],
+    // …y los símbolos dentro de un texto o de un comentario no confunden.
+    ["print('a => b && c' 5)", /Falta una coma/],
+    // Condicionales (PY-5)
+    ["n = 6\nif n >= 9:\n    print('A')\nelse if n >= 5:\n    print('B')", /`else if` se escribe `elif`/],
+    ["n = 6\nif n >= 9:\n    print('A')\nelseif n >= 5:\n    print('B')", /`elseif` se escribe `elif`/],
+    ["n = 6\nif n >= 9:\n    print('A')\nelse n < 9:\n    print('B')", /`else` no lleva condición[\s\S]*`elif`/],
+    ["n = 6\nif n >= 9:\n    print('A')\nprint('medio')\nelse:\n    print('B')", /`else` se ha quedado sin su `if`[\s\S]*misma sangría/],
+    ["n = 6\nif n >= 9:\n    print('A')\nprint('medio')\nelif n >= 5:\n    print('B')", /`elif` se ha quedado sin su `if`/],
+    ["n = 6\nif n >= 9:\n    print('A')\n    else:\n    print('B')", /`else` se ha quedado sin su `if`/],
+    ["n = 6\nif n >= 9:\n    print('A')\nelse:\n    print('B')\nelif n >= 5:\n    print('C')", /`elif` después del `else`/],
+    ["n = 6\nIf n >= 9:\n    print('A')", /`If` se escribe en minúscula/],
+    // …y un elif mal escrito por otra cosa no se confunde con uno sin su if.
+    ["n = 6\nif n >= 9:\n    print('A')\nelif n >= 5\n    print('B')", /Faltan los dos puntos/],
+    ["n = 6\nif n >= 9:\n    print('A')\nelse  # el resto\n    print('B')", /Faltan los dos puntos/],
+    ["n = 6\nif n >= 9:\n    print('A')\nelif n >= * 5:\n    print('B')", /^Error de sintaxis/],
+    // Bucles (PY-6)
+    ["ventas = [1, 2]\nfor venta ventas:\n    print(venta)", /Falta el `in` del `for`/],
+    ["ventas = [1, 2]\nfor ventas:\n    print(ventas)", /Falta el `in` del `for`[\s\S]*nombre nuevo/],
+    ["n = 0\nfor v in [1, 2]:\n    n++\nprint(n)", /`\+\+` no existe[\s\S]*`n \+= 1`/],
+    ["n = 4\nwhile n > 0:\n    n--", /`--` no existe[\s\S]*restar 1[\s\S]*`n -= 1`/],
+    ["for v in [1, 2]:\n    print(v)\nbreak", /`break` está fuera del bucle[\s\S]*sangría/],
+    ["n = 1\nif n > 0:\n    continue", /`continue` está fuera del bucle/],
+    ["For v in [1, 2]:\n    print(v)", /`For` se escribe en minúscula/],
+    ["n = 1\nWhile n > 0:\n    n -= 1", /`While` se escribe en minúscula/],
+    ["a = 5\nfor n in a:\n    print(n)", /No se puede recorrer[\s\S]*número entero/],
+    // …y un for bien escrito al que le faltan los dos puntos no se confunde con uno sin in.
+    ["for v in [1, 2]\n    print(v)", /Faltan los dos puntos/],
+    // range, enumerate, zip y list comprehensions (PY-7)
+    ["l = ['Teclado', 'Ratón']\nfor i, p in l:\n    print(i, p)", /hay un solo dato[\s\S]*`enumerate\(lista\)`/],
+    ["d = {'kiwi': 3}\nfor fruta, precio in d:\n    print(fruta)", /hay un solo dato[\s\S]*\.items\(\)/],
+    ["for a, b in [1, 2]:\n    print(a)", /hay un solo dato[\s\S]*número entero/],
+    ["for i, a, b in enumerate(zip([1, 2], [3, 4])):\n    print(i)", /hacen falta paréntesis[\s\S]*`for i, \(a, b\) in/],
+    ["for a, b in zip([1], [2], [3]):\n    print(a)", /No cuadran las variables del `for`/],
+    ["l = [1, 2]\nfor i in range(l):\n    print(i)", /`range\(\)` necesita números enteros[\s\S]*`range\(len\(lista\)\)`/],
+    ["for i in range('5'):\n    print(i)", /`range\(\)` necesita números enteros[\s\S]*`int\(\)`/],
+    ["for i in range(10 / 2):\n    print(i)", /`range\(\)` necesita números enteros[\s\S]*`\/\/`/],
+    ["l = [1, 2]\nx = [n if n > 1 for n in l]", /Un `if` sin `else` va al final/],
+    ["l = [1, 2]\nx = [n for n in l if n > 1 else 0]", /Con `else`, la condición va delante del `for`/],
+    ["for v in [5, None]:\n    print(v > 3)", /vale `None`[\s\S]*hueco de tus datos[\s\S]*`if x != None and x > 10:`/],
+    // …y repartir valores fuera de un for sigue con su mensaje de siempre.
+    ["a, b = [1, 2, 3]", /No cuadra el número de variables/],
+    // Funciones y f-strings (PY-8)
+    ["def total(p, u):\n    print(p * u)\nt = total(10, 3)\nprint(t + 5)", /`total` no devuelve nada[\s\S]*`return`/],
+    ["def usuario(n):\n    print(n)\nu = usuario('Ana')\nprint(u.lower())", /`usuario` no devuelve nada/],
+    ["def suma(a, b):\n    resultado = a + b\n    return resultado\nsuma(1, 2)\nprint(resultado)", /`resultado` solo existe dentro de `suma`[\s\S]*`resultado = suma\(…\)`/],
+    ["def suma(a, b):\n    return a + b\nprint(a)", /`a` solo existe dentro de `suma`[\s\S]*parámetros/],
+    ["def sumar(lista):\n    for x in lista:\n        total += x\n    return total\nsumar([1, 2])", /`total` todavía no tiene valor[\s\S]*`total = 0`/],
+    ["def cuentas(a, b):\n    return a + b\n    return a - b\ns, r = cuentas(5, 2)", /Solo llega un dato[\s\S]*mismo[\s\S]*`return total, media`/],
+    ["def area(b, h):\n    return b * h\nprint(area * 2)",/Faltan los paréntesis de la función/],
+    ["def envio(peso=1, zona):\n    return peso", /valores por defecto van al final/],
+    ["def saludar:\n    print('Hola')", /Faltan los paréntesis del `def`/],
+    ["Def suma(a, b):\n    return a + b", /`Def` se escribe en minúscula/],
+    ["def suma(a, b):\n    Return a + b", /`Return` se escribe en minúscula/],
+    ["def suma(a, b):\nprint(3)", /Falta la sangría[\s\S]*`def …:`/],
+    ["nombre = 'Ana'\nprint(f\"Hola {nombre\")", /llave mal puesta/],
+    ["print('Tengo %d años' % 'veinte')", /`%d` es para números/],
+    ["print('Soy %s y tengo %d años' % ('Ana'))", /No cuadran los huecos y los datos/],
+    ["print('Soy {} y tengo {} años'.format('Ana'))", /No cuadran los huecos y los datos[\s\S]*`\{\}`/],
+    // …y un None que no viene de una función propia sigue con su mensaje de siempre.
+    ["l = [3, 1]\nl = l.sort()\nprint(l[0])", /vale `None`|No se puede usar/],
+    ["def suma(a, b):\n    return a + b\nprint(totl)", /`totl` no existe/],
+    ["¡Hola a todos!", /empieza la línea con `#`|Carácter raro/],
+    // Módulos y gestión de errores (PY-9)
+    ["def f(x):\n    if x < 0:\n        raise Exception('es negativo')\nf(-1)", /Tu `raise` ha detenido el programa[\s\S]*"es negativo"[\s\S]*`try`/],
+    ["x = -1\nif x < 0: raise ValueError('fuera de rango')", /Tu `raise` ha detenido el programa[\s\S]*`ValueError`[\s\S]*fuera de rango/],
+    ["raise 'mal'", /`raise` necesita un tipo de error/],
+    ["raise Exeption('mal')", /`Exeption` no existe[\s\S]*`Exception`/],
+    ["edad = -5\nassert edad >= 0, 'edad imposible'", /`assert` ha fallado[\s\S]*edad imposible/],
+    ["edad = -5\nassert edad >= 0", /`assert` ha fallado[\s\S]*no se cumple\./],
+    ["hoy = date.today()", /Falta importar `date`[\s\S]*`from datetime import date`/],
+    ["import datetime\nhoy = date.today()", /Falta importar `date`[\s\S]*`datetime\.date`/],
+    ["hoy = datetime.date.today()", /Falta importar `datetime`[\s\S]*`import datetime`/],
+    ["import datetime\nhoy = datetime.today()", /`today` no está en el módulo `datetime`[\s\S]*`datetime\.date\.today\(\)`/],
+    ["import datetime\nhoy = datetime(2026, 5, 29)", /Un módulo no se llama con paréntesis/],
+    ["from datetime import date\nif date(2026, 5, 29) - date(2026, 5, 1) > 30:\n    print('tarde')", /Falta el `\.days`/],
+    ["from datetime import dates",/`dates` no está en el módulo `datetime`/],
+    ["import datetimes", /Librería no disponible/],
+    ["Import datetime", /`Import` se escribe en minúscula/],
+    ["Try:\n    x = 1\nexcept ValueError:\n    x = 2", /`Try` se escribe en minúscula/],
+    ["try:\n    x = 1\nprint(x)", /Falta el `except`/],
+    ["try:\n    x = 1\nexcept ValueError\n    x = 2", /Faltan los dos puntos/],
+    ["try:\n    x = 1\nexcept:\n    x = 2\nexcept ValueError:\n    x = 3", /`except:` general va el último/],
+    ["x = 1\nexcept ValueError:\n    x = 2", /se ha quedado sin su `try`/],
+    // …y una variable tuya parecida a `date`, o un error dentro de otra línea, siguen con su mensaje de siempre.
+    ["dato = 5\nprint(date)", /`date` no existe[\s\S]*`dato`/],
+    ["int('hola')  # raise ValueError", /No es un número entero/],
+    // Pandas: crear un DataFrame y leer archivos (PY-10)
+    ["import pandas as pd\ndf = pd.DataFrame({'a': [1, 2], 'b': [3]})", /mismo número de datos[\s\S]*`None` \*\*en su sitio/],
+    ["import pandas as pd\ndf = pd.DataFrame([['Ana', 23], ['Luis', 35]], columns=['nombre'])", /hay 1 nombre, pero cada fila trae 2 datos/],
+    ["import pandas as pd\ndf = pd.DataFrame({'a': [1]})\nprint(df.shape())", /`\.shape` va sin paréntesis/],
+    ["import pandas as pd\ndf = pd.DataFrame({'a': [1]})\nprint(df.columns())", /`\.columns` va sin paréntesis/],
+    ["import pandas as pd\ndf = pd.DataFrame({'a': [1]})\nif df != None:\n    print('hay tabla')", /no es verdadera ni falsa[\s\S]*`if df is not None:`/],
+    ["import pandas as pd\ndf = pd.Dataframe({'a': [1]})", /`Dataframe` no está en el módulo `pandas`[\s\S]*`DataFrame`/],
+    ["import pandas as pd\ndf = DataFrame({'a': [1]})", /Falta `pd\.` delante de `DataFrame`/],
+    ["df = pd.DataFrame({'a': [1]})", /Falta importar `pd`[\s\S]*`import pandas as pd`/],
+    ["import pandas as pd\ndf = pd.read_csv('vetnas.csv')", /archivo no existe[\s\S]*'vetnas\.csv'/],
+    ["import pandas as pd\nimport io\ndf = pd.read_csv(io.BytesIO('a;b\\nPeña;1'.encode('latin-1')))", /otra codificación[\s\S]*`encoding="latin-1"`/],
+    ["import pandas as pd\nimport io\ndf = pd.read_csv(io.StringIO('producto;precio\\nCafé;1,5;2\\nTé;1,5;2,5'))", /no cuadran[\s\S]*separador/],
+    // Pandas: filtrar y seleccionar (PY-11)
+    ...[
+      ["print(t[t['a'] > 1 and t['b'] < 6])", /`and` se escribe `&`[\s\S]*entre paréntesis/],
+      ["print(t[(t['a'] > 1) or (t['b'] < 6)])", /`or` se escribe `\|`/],
+      ["print(t[t['a'] > 1 & t['b'] < 6])", /Cada condición va entre paréntesis/],
+      ["print(t[t['c'] == 'x' & t['b'] == 4])", /Cada condición va entre paréntesis/],
+      ["print(t[t['c'] == 'x' | t['d'] == 'z'])", /Cada condición va entre paréntesis/],
+      ["print(t['a', 'b'])", /doble corchete[\s\S]*`df\[\["a", "b"\]\]`/],
+      ["print(t[['a', 'zona']])", /columnas no existe[\s\S]*`zona`/],
+      ["print(t[['zona', 'mes']])", /columnas no existe[\s\S]*`zona`, `mes`/],
+      ["print(t.iloc[0, 'a'])", /`iloc` solo entiende posiciones[\s\S]*`loc`/],
+      ["print(t[t['a'] > 1].loc[0])", /ninguna fila con la etiqueta 0[\s\S]*`df\.iloc\[0\]`/],
+      ["print(t[t['a'] > 50].iloc[0])", /Esa fila no existe[\s\S]*filtro/],
+      ["print(t[t['a'] > 50]['a'].values[0])", /Esa fila no existe[\s\S]*filtro/],
+      ["print(t['zona'])", /La clave 'zona' no existe/],
+      ["if t['a'] > 1:\n    print('sí')", /no es verdadera ni falsa/],
+      // Pandas: limpiar y agrupar (PY-12)
+      ["t = t.dropna(inplace=True)\nprint(t.shape)", /vale `None`[\s\S]*`inplace=True`[\s\S]*`df = df\.dropna\(\)`/],
+      ["t = t.drop_duplicates(inplace=True)\nprint(t['a'])", /vale `None`[\s\S]*`inplace=True`/],
+      ["print(t.groupby('c')['a'].sum().sort_values(by='a'))", /Una Serie se ordena sin `by`/],
+      ["print(t.groupby('c')['zona'].sum())", /La clave 'zona' no existe/],
+      // …y si el None viene de una lista, aunque haya un inplace bien puesto, sigue el mensaje de las listas.
+      ["t.dropna(inplace=True)\nx = [2, 1]\nx = x.sort()\nprint(x[0])", /vale `None`[\s\S]*`lista\.sort\(\)`/],
+      // Pandas: combinar (PY-13)
+      ["x = pd.concat(t, t)", /van en una lista[\s\S]*`pd\.concat\(\[enero, febrero\]/],
+      ["x = pd.concat(t)", /van en una lista/],
+      ["x = pd.concat([pd.concat([t, t]), pd.DataFrame({'z': [1, 2, 3, 4, 5, 6]})], axis=1)", /filas con el mismo número[\s\S]*`ignore_index=True`/],
+      ["x = pd.merge(t, pd.DataFrame({'id': [1]}))", /Falta una columna común[\s\S]*no sabe con qué columna[\s\S]*`left_on=/],
+      ["x = pd.merge(t, pd.DataFrame({'id': [1]}), on='id')", /Falta una columna común[\s\S]*'id' no está[\s\S]*`left_on=/],
+      ["x = t.merge(pd.DataFrame({'id': [1]}), left_on='a')", /Falta una columna común/],
+      ["x = pd.merge(t, pd.DataFrame({'a': ['1', '2']}), on='a')", /tipos distintos[\s\S]*`int64`[\s\S]*astype\(str\)/],
+      ["from ydata_profiling import ProfileReport", /solo funciona en Colab/],
+    ].map(([codigo, patron]) => [`import pandas as pd\nt = pd.DataFrame({'a': [1, 2, 3], 'b': [4, 5, 6], 'c': ['x', 'y', 'x'], 'd': ['z', 'z', 'w']})\n${codigo}`, patron]),
+    // NumPy (PY-14)
+    ...[
+      ["x = np.array(1, 2, 3)", /van en una lista[\s\S]*`np\.array\(\[10, 20, 30\]\)`/],
+      ["x = np.array(1, 2)", /van en una lista/],
+      ["x = np.zeros(3, 6)", /en su propio paréntesis[\s\S]*`np\.zeros\(\(3, 6\)\)`/],
+      ["print(round(a / 3, 2))", /se redondea con `np\.round`/],
+      ["print(np.zeros((4, 4)) + np.zeros((5, 4)))", /mismo tamaño[\s\S]*`\(4, 4\)`[\s\S]*`\(5, 4\)`[\s\S]*`\.shape`/],
+      ["print(a > np.arange(3))", /mismo tamaño[\s\S]*`\(5,\)`[\s\S]*`\(3,\)`/],
+      ["print(a[(a > 1) and (a < 4)])", /`and` se escribe `&`[\s\S]*entre paréntesis/],
+      ["print(a[a < 1 or a > 3])", /`or` se escribe `\|`/],
+      ["print(a[a > 1 & a < 4])", /Cada condición va entre paréntesis[\s\S]*`ventas\[/],
+      ["if a > 3:\n    print('sí')", /array entero no es verdadero ni falso/],
+      ["print(mean(a))", /Falta `np\.` delante de `mean`/],
+      ["x = array([1, 2])", /Falta `np\.` delante de `array`/],
+      ["x = [1, 2, 3]\nprint(x > 2)", /lista no se compara de golpe[\s\S]*`np\.array\(lista\) > 10`/],
+      ["print([1, 2] - [3, 4])", /Una lista no hace cuentas[\s\S]*`np\.array\(lista\)`/],
+      ["print(a[np.arange(3) > 1])", /condición y el array no tienen el mismo tamaño[\s\S]*3 respuestas[\s\S]*5 datos/],
+      ["print(np.media(a))", /`media` no está en el módulo `numpy`/],
+    ].map(([codigo, patron]) => [`import numpy as np\na = np.arange(5)\n${codigo}`, patron]),
+    // Gráficos (PY-15)
+    ["import matplotlib as plt\nplt.bar(['a'], [1])", /Falta `\.pyplot`[\s\S]*`import matplotlib\.pyplot as plt`/],
+    ["plt.bar(['a'], [1])", /Falta importar `plt`[\s\S]*`import matplotlib\.pyplot as plt`/],
+    ["sns.barplot(x=['a'], y=[1])", /Falta importar `sns`[\s\S]*`import seaborn as sns`/],
+    ...[
+      ["plt.barplot(['a'], [1])", /`plt\.barplot` no existe[\s\S]*`plt\.bar\(…\)`/],
+      ["plt.set_title('x')", /`plt\.set_title` no existe[\s\S]*`plt\.title\(…\)`[\s\S]*`ax\.set_title/],
+      ["plt.tittle('x')", /`plt\.tittle` no existe[\s\S]*`plt\.title\(…\)`/],
+      ["fig, ax = plt.subplots()\nax.title('x')", /Con `ax` se escribe `set_title`/],
+      ["fig, ax = plt.subplots()\nax.xlabel('x')", /Con `ax` se escribe `set_xlabel`/],
+      ["fig, axes = plt.subplots(1, 2)\naxes.bar(['a'], [1])", /Falta decir en qué hueco[\s\S]*`axes\[0\]\.bar/],
+      ["fig, axes = plt.subplots(1, 2)\naxes[0, 1].bar(['a'], [1])", /Ese hueco no existe/],
+      ["plt.subplot(1, 2, 3)", /Ese hueco no existe[\s\S]*desde 1/],
+      ["plt.bar(['a', 'b', 'c'], [1, 2])", /No hay un valor por cada nombre/],
+      ["plt.plot(['a', 'b', 'c'], [1, 2])", /No hay un valor por cada nombre[\s\S]*3 y 2/],
+      ["plt.scatter([1, 2, 3], [1, 2])", /No hay un valor por cada nombre/],
+      ["plt.bar(['a'], [1], color='rojo')", /Ese color no existe[\s\S]*en inglés/],
+      ["plt.hist([1, 2], barras=3)", /`barras` no es una opción/],
+    ].map(([codigo, patron]) => [`import matplotlib.pyplot as plt\n${codigo}`, patron]),
+    ...[
+      ["sns.bar(x=['a'], y=[1])", /`sns\.bar` no existe[\s\S]*`sns\.barplot\(…\)`/],
+      ["sns.title('a')", /`title` es de Matplotlib[\s\S]*`plt\.title/],
+      ["sns.barplot(x=['a', 'b', 'c'], y=[1, 2])", /No hay un valor por cada nombre/],
+      ["sns.boxplot(data=d, x='Zona', y='v')", /La tabla no tiene la columna `Zona`/],
+      ["d[d['zona'].isin('a')]", /`isin` necesita una lista[\s\S]*corchetes/],
+      ["d[d['zona'] == ['a', 'b', 'c']]", /no se compara con una lista[\s\S]*`isin`/],
+      ["sns.boxplot(x='zona', y='v')", /Falta decir de qué tabla[\s\S]*`data=`/],
+    ].map(([codigo, patron]) => [`import pandas as pd\nimport seaborn as sns\nd = pd.DataFrame({'zona': ['a', 'b'], 'v': [1, 2]})\n${codigo}`, patron]),
+    // Tipos, fechas y percentiles (PY-18)
+    ...[
+      ["datetime.strptime('25/03/2026', '%m/%d/%Y')", /no está escrita como dice el formato[\s\S]*'25\/03\/2026'[\s\S]*mismo orden/],
+      ["datetime.strptime('25/03/2026', '%d/%m/%y')", /no está escrita como dice el formato[\s\S]*cuatro/],
+      ["datetime.strptime(d['f'], '%d/%m/%Y')", /lee un solo texto[\s\S]*list comprehension/],
+      ["datetime.strptime(datetime(2026, 1, 2), '%d/%m/%Y')", /lee un solo texto[\s\S]*\*\*ya\*\* está convertida/],
+      ["f = pd.Series([datetime(2026, 1, 2), datetime(2026, 1, 9)])\nprint((f - f).days)", /es `\.dt\.days`/],
+      ["print(d['n'].quantile(90))", /percentiles van entre 0 y 1[\s\S]*0\.90/],
+      ["print(d['t'].mean())", /es texto, no números[\s\S]*`mean`[\s\S]*astype\(float\)/],
+      ["print(d['n'].str.replace('k', ''))", /`\.str` es solo para columnas de texto/],
+      ["d['t'].astype(float)", /No es un número[\s\S]*'2k'[\s\S]*no es una cifra/],
+      ["float('8,5')", /No es un número[\s\S]*coma en lugar de punto/],
+      ["d['f'] - d['f']", /No se puede hacer `-`[\s\S]*fechas[\s\S]*strptime/],
+      ["print(skew(d['n']))", /Falta importar `skew`[\s\S]*`from scipy\.stats import skew`/],
+    ].map(([codigo, patron]) => [`import pandas as pd\nfrom datetime import datetime\nd = pd.DataFrame({'n': [1, 2], 't': ['10', '2k'], 'f': ['01/02/2026', '03/02/2026']})\n${codigo}`, patron]),
+    ["datetime.strptime('25/03/2026', '%d/%m/%Y')", /Falta importar `datetime`[\s\S]*`from datetime import datetime`/],
+    ["import datetime\ndatetime.strptime('25/03/2026', '%d/%m/%Y')", /Falta importar `datetime`[\s\S]*`from datetime import datetime`/],
+    // Expresiones regulares (PY-19)
+    ...[
+      ["[re.sub(r'[^0-9]', '', t) for t in d['p']]", /solo busca dentro de un texto[\s\S]*\*\*hueco\*\*[\s\S]*pd\.isna\(t\)/],
+      ["re.sub(r'[^0-9]', '', d['p'])", /solo busca dentro de un texto[\s\S]*columna entera[\s\S]*list comprehension/],
+      ["re.sub(r'[^0-9]', '', 8)", /solo busca dentro de un texto[\s\S]*`str\(\)`/],
+      ["re.sub(r'[^0-9', '', '8 kg')", /patrón está mal escrito[\s\S]*cerrar un corchete/],
+      ["re.sub(r'+', '', '8 kg')", /patrón está mal escrito[\s\S]*justo antes/],
+      ["re.sub(r'[^0-9]', '8 kg')", /Faltan datos en `re\.sub`[\s\S]*Son tres/],
+      ["re.findall(r'[0-9]+')", /Faltan datos en `re\.findall`[\s\S]*Son dos/],
+      ["re.search(r'[0-9]', 'hola').group()", /patrón no aparece[\s\S]*if coincidencia:/],
+      ["float(re.sub(r'[^0-9]', '', '?'))", /No es un número[\s\S]*\*\*vacío\*\*[\s\S]*np\.nan/],
+      ["float('-')", /No es un número[\s\S]*no hay ninguna cifra[\s\S]*replace\("-", np\.nan\)/],
+    ].map(([codigo, patron]) => [`import re\nimport pandas as pd\nd = pd.DataFrame({'p': ['8 kg', None]})\n${codigo}`, patron]),
+    ["print(re.sub(r'[^0-9]', '', '8 kg'))", /Falta importar `re`[\s\S]*`import re`/],
+    // Categorías a números (PY-20)
+    ...[
+      ["d['z'].map({'Sur': 0}).astype(int)", /Hay huecos[\s\S]*no están en tu diccionario[\s\S]*`unique\(\)`/],
+      ["d['n'].astype(int)", /Hay huecos[\s\S]*isna\(\)\.sum\(\)/],
+      ["pd.get_dummies(d, columns='z')", /`columns` va con corchetes[\s\S]*columns=\["canal"\]/],
+      ["t = pd.get_dummies(d, columns=['z'])\nprint(t['z'])", /columna `z` no está[\s\S]*\*\*quita\*\*[\s\S]*`z_…`/],
+      ["t = pd.get_dummies(d, columns=['z'])\nt = pd.get_dummies(t, columns=['z'])", /columna `z` no está/],
+      ["t = get_dummies(d)", /Falta `pd\.` delante de `get_dummies`/],
+      ["from sklearn.preprocessing import LabelEncoder\nle = LabelEncoder\nle.fit_transform(d['z'])", /Faltan los paréntesis de `LabelEncoder`/],
+      ["['Sur', 'Norte'].index('sur')", /valor no está en la lista[\s\S]*letra a letra/],
+      ["['Sur', 'Norte'].index(d['z'])", /`index` busca un solo valor/],
+      ["d['z'].capitalize()", /En una columna es `\.str\.capitalize`/],
+      ["le = LabelEncoder()", /Falta importar `LabelEncoder`[\s\S]*`from sklearn\.preprocessing import LabelEncoder`/],
+    ].map(([codigo, patron]) => [`import pandas as pd\nd = pd.DataFrame({'z': ['Sur', 'Norte'], 'n': [1, None]})\n${codigo}`, patron]),
+    // Correlaciones (PY-21)
+    ...[
+      ["print(d.corr())", /solo funciona con números[\s\S]*'Sur'[\s\S]*numeric_only=True/],
+      ["print(d['n'].corr(d['z']))", /solo funciona con números/],
+      ["print(d['n'].corr('m'))", /compara dos columnas[\s\S]*la otra entera/],
+      ["print(d['n'].corr())", /compara dos columnas/],
+      ["x = add_constant(d)", /Falta importar `add_constant`[\s\S]*`from statsmodels\.tools\.tools import add_constant`/],
+      ["x = variance_inflation_factor(d.values, 0)", /Falta importar `variance_inflation_factor`/],
+      ["from statsmodels.stats.outliers_influence import variance_inflation_factor\nx = pd.get_dummies(d, columns=['z'])\nvariance_inflation_factor(x.values, 0)", /no es un número[\s\S]*`dtype=int`/],
+    ].map(([codigo, patron]) => [`import pandas as pd\nd = pd.DataFrame({'z': ['Sur', 'Norte', 'Sur'], 'n': [1, 2, 4], 'm': [3, 1, 2]})\n${codigo}`, patron]),
+    // Escalar (PY-22)
+    ...[
+      ["MinMaxScaler().fit_transform(d['n'])", /va una tabla, no una columna suelta[\s\S]*df\[\["precio"\]\]/],
+      ["MinMaxScaler().fit_transform(d)", /Solo se pueden escalar números[\s\S]*'Sur'[\s\S]*var_num/],
+      ["MinMaxScaler().transform(d[['n']])", /Falta el `fit`[\s\S]*scaler\.fit\(df\[var_num\]\)/],
+      ["s = MinMaxScaler\ns.fit_transform(d[['n']])", /Faltan los paréntesis de `MinMaxScaler`/],
+      ["StandardScaler.fit(d[['n']])", /Faltan los paréntesis de `StandardScaler`/],
+      ["s = MinMaxScaler()\ns.fit_transform()", /Faltan los datos en `fit_transform`/],
+      ["s = MinMaxScaler()\ns.fit(d[['n', 'm']])\ns.transform(d[['m', 'n']])", /No son las mismas columnas[\s\S]*mismo orden/],
+      ["X = MinMaxScaler().fit_transform(d[['n']])\nX.describe()", /no devuelve una tabla[\s\S]*\*\*array\*\*[\s\S]*columns=var_num/],
+      ["X = MinMaxScaler().fit_transform(d[['n']])\nprint(X['n'])", /no devuelve una tabla/],
+      ["X = MinMaxScaler().fit_transform(d[['n', 'm']])\npd.DataFrame(data=X, columns=['n'])", /no cuadran[\s\S]*2 columnas de datos y 1 nombre/],
+      ["X = MinMaxScaler().fit_transform(d[['n']])\npd.DataFrame(data=X, columns=['n'], index=[0, 1])", /no cuadran[\s\S]*3 filas[\s\S]*misma/],
+      ["from sklearn.cluster import KMeans\nKMeans(n_clusters=2, random_state=0).fit_predict(d[['h']])", /Hay huecos en la tabla[\s\S]*dropna\(subset=var_num\)/],
+      ["k = KMeans(n_clusters=2)", /Falta importar `KMeans`[\s\S]*`from sklearn\.cluster import KMeans`/],
+    ].map(([codigo, patron]) => [`import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\nd = pd.DataFrame({'z': ['Sur', 'Norte', 'Sur'], 'n': [1, 2, 4], 'm': [3, 1, 2], 'h': [1, None, 3]})\n${codigo}`, patron]),
+    ["s = StandardScaler()", /Falta importar `StandardScaler`[\s\S]*`from sklearn\.preprocessing import StandardScaler`/],
+    // Métricas y muestreo (PY-23)
+    ...[
+      ["precision_score(['Sí', 'No'], ['Sí', 'Sí'])", /cuál es el caso raro[\s\S]*'Sí'[\s\S]*pos_label="Sí"/],
+      ["import pandas as pd\nprecision_score(pd.Series(['Sí', 'No']), pd.Series([1, 0]))", /Una columna tiene textos y la otra, números/],
+      ["precision_score(['Sí', 'No'], [1, 0])", /Una columna tiene textos y la otra, números[\s\S]*\.map\(/],
+      ["recall_score([1, 0, 1], [1, 0])", /una predicción por cada caso[\s\S]*3 y 2[\s\S]*\*\*misma tabla\*\*/],
+      ["precision_score([1, 0, 1], [0.3, 0.2, 0.9])", /tiene que ser 0 o 1[\s\S]*astype\(int\)/],
+      ["precision_score([1, 0, 1], [30, 20, 90])", /tiene que ser 0 o 1[\s\S]*umbral/],
+      ["import pandas as pd\nd = pd.DataFrame({'n': [1, 2]})\nd.sample(n=5)", /más filas de las que hay[\s\S]*`replace=True`/],
+      ["from imblearn.over_sampling import RandomOverSampler", /solo funciona en Colab[\s\S]*pd\.concat/],
+      ["f1_score([1], [1])", /Falta importar `f1_score`[\s\S]*`from sklearn\.metrics import f1_score`/],
+    ].map(([codigo, patron]) => [`from sklearn.metrics import precision_score, recall_score\n${codigo}`, patron]),
+    // Series temporales (PY-24)
+    ...[
+      ["pd.to_datetime(d['f'], format='%m/%d/%Y')", /no está escrita como dice el formato[\s\S]*"25\/02\/2026"[\s\S]*mismo orden/],
+      ["pd.to_datetime(d['f'])", /no está escrita como dice el formato[\s\S]*ha supuesto el formato/],
+      ["pd.to_datetime(d['g'], format='%d/%m/%Y')", /un texto que no es una fecha[\s\S]*"pendiente"[\s\S]*`NaT`/],
+      ["d['f'].dt.month", /todavía no es una fecha[\s\S]*pd\.to_datetime/],
+      ["pd.to_datetime(d['f'], format='%d/%m/%Y').month", /En una columna es `\.dt\.month`/],
+      ["d['h'].fillna(method='ffill')", /ya no existe[\s\S]*`df\["x"\]\.ffill\(\)`/],
+      ["pd.Series(['1', None, '3']).interpolate()", /Solo se puede interpolar con números/],
+      ["d.groupby('g')['h'].transform('interpolate')", /`transform` no conoce `interpolate`[\s\S]*`for`/],
+      ["pd.melt(d, id_vars=['zona'])", /`melt` no encuentra esas columnas[\s\S]*`zona`/],
+      ["pd.melt(d, id_vars=['f'], value_vars=[2020, 2021])", /`melt` no encuentra[\s\S]*entre comillas, `"2020"`/],
+      ["np.polyfit([1, 2, 3], [4, 5, 6])", /le falta el grado/],
+      ["np.polyfit([1, 2, 3], [4, 5], 1)", /no tienen el mismo tamaño[\s\S]*np\.arange\(len\(valores\)\)/],
+      ["np.polyfit(pd.to_datetime(d['f'], format='%d/%m/%Y'), [4, 5], 1)", /necesita números, no fechas/],
+      ["np.polyfit(['2020', '2021'], [4, 5], 1)", /`polyfit` necesita números[\s\S]*astype\(int\)/],
+      ["np.polyfit(pd.Series(['2020', '2021']), [4, 5], 1)", /`polyfit` necesita números[\s\S]*astype\(int\)/],
+      ["d['h'].rolling().mean()", /falta el tamaño de la ventana/],
+    ].map(([codigo, patron]) => [`import pandas as pd\nimport numpy as np\nd = pd.DataFrame({'f': ['01/02/2026', '25/02/2026'], 'g': ['01/02/2026', 'pendiente'], 'h': [1, None]})\n${codigo}`, patron]),
+    // El primer modelo (PY-26)
+    ...[
+      ["DecisionTreeClassifier().fit(d[['z', 'n']], d['y'])", /En la `X` hay textos[\s\S]*'Sur'[\s\S]*get_dummies/],
+      ["DecisionTreeClassifier().predict(d[['n']])", /todavía no ha aprendido nada[\s\S]*modelo\.fit\(X_train, y_train\)/],
+      ["DecisionTreeClassifier().fit(d[['n']])", /A `fit` le faltan las respuestas/],
+      ["m = DecisionTreeClassifier\nm.fit(d[['n']], d['y'])", /Faltan los paréntesis de `DecisionTreeClassifier`/],
+      ["DecisionTreeClassifier().fit(d['n'], d['y'])", /La `X` tiene que ser una tabla[\s\S]*df\[\["meses"\]\]/],
+      ["m = DecisionTreeClassifier().fit(d[['n', 'm']], d['y'])\nm.predict([3, 1])", /La `X` tiene que ser una tabla/],
+      ["m = DecisionTreeClassifier().fit(d[['n', 'm']], d['y'])\nm.predict(d[['m', 'n']])", /No son las mismas columnas que al entrenar/],
+      ["m = DecisionTreeClassifier().fit(d[['n', 'm']], d['y'])\nm.predict([[3]])", /No son las mismas columnas que al entrenar/],
+      ["a, b, c, e = train_test_split(d[['n']], d['y'], train_size=0.8, random_state=42)\nDecisionTreeClassifier().fit(a, e)", /No hay una respuesta por cada fila[\s\S]*Primero las dos `X`/],
+      ["a, b = train_test_split(d[['n']], d['y'], train_size=0.8)", /da cuatro trozos[\s\S]*en este orden/],
+      ["a, b, c, e = train_test_split(d[['n']], d['y'], train_size=80)", /tanto por uno[\s\S]*`train_size=0\.8`/],
+      ["X = d.drop('y')", /Falta decir que es una columna[\s\S]*axis=1/],
+      ["X = d.drop('x', axis=1)", /no tiene esa columna/],
+      ["print(classification_report([1], [1]))", /Falta importar `classification_report`/],
+      ["tree.plot_tree(1)", /Falta importar `tree`[\s\S]*`from sklearn import tree`/],
+      ["from sklearn import train_test_split", /`train_test_split` no está en `sklearn`[\s\S]*from sklearn\.model_selection import/],
+    ].map(([codigo, patron]) => [`import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\nd = pd.DataFrame({'z': ['Sur', 'Norte', 'Sur', 'Sur', 'Sur'], 'n': [1, 2, 4, 5, 6], 'm': [3, 1, 2, 2, 2], 'y': ['Sí', 'No', 'No', 'No', 'Sí']})\n${codigo}`, patron]),
+    ["train_test_split([1, 2], [3, 4])", /Falta importar `train_test_split`[\s\S]*`from sklearn\.model_selection import train_test_split`/],
+    // Tramos, agg con nombres y crosstab con una cuenta (caso real PY-A)
+    ...[
+      ["pd.cut(d['Meses'], bins=[12, 24], labels=['0-12', '13-24'])", /no cuadran los cortes y los nombres[\s\S]*un nombre menos/],
+      ["pd.cut(d['Meses'], bins=[-1, 24, 12], labels=['a', 'b'])", /Los cortes van de menor a mayor/],
+      ["pd.crosstab(d['z'], d['z'], values=d['Meses'])", /`values` y `aggfunc` van juntos/],
+      ["d.groupby('z').agg(media=('meses', 'mean'))", /Esa columna no está en la tabla[\s\S]*`meses`[\s\S]*mayúsculas/],
+    ].map(([codigo, patron]) => [`import pandas as pd\nd = pd.DataFrame({'z': ['Sur', 'Norte', 'Sur'], 'Meses': [0, 12, 20]})\n${codigo}`, patron]),
+    // Quitar de una lista, apply, un filtro al revés y columnas de `subset` (caso real PY-B)
+    ...[
+      ["l = list(d.columns)\nl.remove('puesto')", /Ese valor no está en la lista[\s\S]*`lista\.remove\(valor\)`/],
+      ["d['Puesto'].apply(corta())", /la función va sin paréntesis[\s\S]*`\.apply\(corta\)`/],
+      ["d[not d['Puesto'].str.contains('Jefa')]", /En un filtro no se puede usar `not`[\s\S]*== False/],
+      ["d.duplicated(subset=['puesto', 'Zona'])", /Alguna de esas columnas no existe[\s\S]*`puesto`[\s\S]*list\(df\.columns\)/],
+      // …y sin apply, a la función le siguen faltando datos.
+      ["corta()", /Faltan datos al llamar a la función[\s\S]*`texto`/],
+    ].map(([codigo, patron]) => [`import pandas as pd\nd = pd.DataFrame({'Puesto': ['Jefa', 'Chef'], 'Zona': ['Sur', 'Sur']})\ndef corta(texto):\n    return texto[:2]\n${codigo}`, patron]),
+    // `in` con una columna, filas que no coinciden y append con varios datos (caso real PY-C)
+    ...[
+      ["d[(d['pais'] in ['Spain']) & (d['n'] > 1)]", /Con una columna entera se usa `isin`/],
+      ["d['pais'] in d['pais']", /Con una columna entera se usa `isin`[\s\S]*\.sum\(\)/],
+      ["d['pais'] == d.sort_values('n', ascending=False)['pais']", /Las filas de una y otra no coinciden[\s\S]*isin/],
+      ["d[d.isnull().sum() == 0]", /Las filas de una y otra no coinciden[\s\S]*misma tabla/],
+      ["l = []\nl.append('a', 3)", /`append` añade una sola cosa/],
+      // …y sin `in`, las condiciones sin paréntesis siguen con su mensaje.
+      ["d[d['n'] > 1 & d['n'] < 3]", /Cada condición va entre paréntesis/],
+    ].map(([codigo, patron]) => [`import pandas as pd\nd = pd.DataFrame({'pais': ['Spain', 'Mexico'], 'n': [1, 2]})\n${codigo}`, patron]),
+    // Las dos columnas de predict_proba, ordenar por varias columnas y una columna con otro número de filas (caso real PY-E)
+    ...[
+      ["d['s'] = m.predict_proba(d[['a']])", /`predict_proba` da una columna por cada respuesta[\s\S]*\[:, 1\]/],
+      ["s = m.predict_proba(d[['a']])['M']", /`predict_proba` da una columna por cada respuesta[\s\S]*classes_/],
+      ["t = pd.DataFrame({'y': d['y'], 's': m.predict_proba(d[['a']])})", /`predict_proba` da una columna por cada respuesta/],
+      ["d.sort_values(['y', 'a'], ascending=[False])", /Falta decir el orden de cada columna[\s\S]*por 2 columnas[\s\S]*hay 1 valor\./],
+      ["d['n'] = range(1, 4)", /no tiene tantos datos como filas[\s\S]*Hay 3 datos[\s\S]*4 filas/],
+      // …y sin predict_proba, una posición que no existe sigue con su mensaje.
+      ["l = [1, 2]\nl[5]", /Esa posición no existe/],
+    ].map(([codigo, patron]) => [`import pandas as pd\nfrom sklearn.tree import DecisionTreeClassifier\nd = pd.DataFrame({'a': [1, 2, 3, 4], 'y': ['B', 'B', 'M', 'M']})\nm = DecisionTreeClassifier(random_state=42).fit(d[['a']], d['y'])\n${codigo}`, patron]),
+    // …y sin NumPy, un nombre como `mean` sigue con su mensaje de siempre.
+    ["print(mean([1, 2]))", /`mean` no existe/],
+    // …y una tupla con paréntesis fuera de pandas sigue con su mensaje de siempre.
+    ["t = (1, 2)\nt(0)", /Eso no es una función/],
+  ];
+  for (const [codigo, patron] of erroresPy) {
+    const r = await python.ejecutar(codigo);
+    prueba(codigo.replace(/\n/g, ' ⏎ '), !!r.error && patron.test(r.error.titulo + '\n' + r.error.texto), r.error ? r.error.titulo + ' · ' + r.error.texto : 'no dio error');
+  }
+  } // fin del trozo 2
+
+  if (toca(3)) {
+  seccion('Motor de Python: comprobaciones, archivos y gráficos');
+  const conLinea = await python.ejecutar("a = 1\nb = 2\nprint(c)");
+  prueba('El error dice la línea (3)', conLinea.error?.linea === 3, JSON.stringify(conLinea.error));
+  const conPruebas = await python.ejecutar("def suma(a, b):\n    return a + b", { pruebas: ['suma(2, 3) == 5', 'suma(1, 1) == 3', 'resta(1, 1) == 0'] });
+  prueba('Las comprobaciones se evalúan (bien, mal y nombre que falta)', conPruebas.pruebas[0].ok && !conPruebas.pruebas[1].ok && conPruebas.pruebas[2].error?.tipo === 'NameError');
+  const conDatos = await python.ejecutar("edad = 25\npremium = True\nacceso = edad >= 18 and premium\nprint(acceso)", { pruebas: [
+    "_con(edad=18)['acceso'] == False", "_con(premium=False)['acceso'] == False", "_con(edad=17)['acceso'] == False and acceso == True", "_con(edad=1)['no_existe']"] });
+  prueba('_con(edad=18) vuelve a ejecutar el código con otros datos y no ensucia la salida ni las variables',
+    !conDatos.pruebas[0].ok && conDatos.pruebas[1].ok && conDatos.pruebas[2].ok && !conDatos.pruebas[3].ok && conDatos.salida === 'True\n', JSON.stringify(conDatos));
+  // PY-5: _con(…)['_salida'] y el aviso de la rama que falta
+  const ramas = await python.ejecutar("n = 8\nif n >= 5:\n    texto = 'A'\n    print('Sale', texto)", { pruebas: ["_con(n=9)['_salida'] == 'Sale A\\n'", "_con(n=2)['_salida'] == ''", "_con(n=2)['texto'] == 'B'"] });
+  prueba("_con(n=9)['_salida'] guarda lo que se mostraría con otros datos", ramas.pruebas[0].ok && ramas.pruebas[1].ok && ramas.salida === 'Sale A\n', JSON.stringify(ramas));
+  {
+    const c = python.comparar(ramas, ramas, { pruebas: [['True', ''], ['True', ''], ["_con(n=2)['texto'] == 'B'", 'Con 2 tendría que ser B']] });
+    prueba('Falta una rama del if → dice qué variable se queda sin crear', !c.ok && c.mensaje === 'Con 2 tendría que ser B' && /no llega a crear `texto`[\s\S]*`else`/.test(c.detalle), JSON.stringify(c));
+  }
+  // PY-8: al comprobar una función, lo que muestre no se mezcla con tu salida; y _muestra() lo recoge.
+  {
+    const r = await python.ejecutar("def saludar(nombre):\n    print('Hola', nombre)\n    return nombre\n\nsaludar('Ana')", { pruebas: ["saludar('Eva') == 'Eva'", "_muestra(saludar, 'Pau') == 'Hola Pau'", "_muestra(saludar, 'Pau') == 'Hola Ana'"] });
+    prueba('Lo que muestra una función al comprobarla no se mezcla con tu salida', r.salida === 'Hola Ana\n' && r.pruebas[0].ok, JSON.stringify(r));
+    prueba('_muestra(funcion, datos) da lo que la función enseña', r.pruebas[1].ok && !r.pruebas[2].ok, JSON.stringify(r.pruebas));
+    prueba('Se sabe qué funciones hay y si devuelven algo', r.funciones.length === 1 && r.funciones[0].devuelve && r.funciones[0].locales.includes('nombre'), JSON.stringify(r.funciones));
+    const e = { pruebas: [['doble(2) == 4', 'mal']] };
+    const muda = await python.ejecutar("def doble(n):\n    print(n * 2)", { pruebas: ['doble(2) == 4'] });
+    const c = python.comparar(muda, muda, e);
+    prueba('Una función sin return → "no devuelve nada", aunque enseñe el resultado', !c.ok && /`doble` no devuelve nada/.test(c.mensaje) && /`return`/.test(c.detalle), JSON.stringify(c));
+  }
+  // PY-10: archivos CSV, librerías ya cargadas y vista del archivo en el enunciado
+  {
+    const r = await python.ejecutar("import pandas as pd\ndf = pd.read_csv('ventas_tiendas.csv', sep=';')\nprint(df.shape)\ndf.head(2)", { archivos: ['ventas_tiendas.csv'] });
+    prueba('Un ejercicio puede leer un CSV, y el DataFrame de la última línea sale como tabla', r.salida === '(6, 4)\n' && /<table/.test(r.valorHtml ?? ''), JSON.stringify(r));
+    prueba('Se sabe qué librerías están ya cargadas', !python.faltaLibreria(['pandas']) && python.faltaLibreria(['pandas', 'sklearn']) === 'sklearn');
+    const { leerArchivo } = await import('./js/tema.js');
+    const a = await leerArchivo('ventas_tiendas.csv', 3);
+    prueba('El enunciado enseña el CSV por dentro, con su separador', a.lineas.length === 3 && a.total === 7 && a.lineas[0] === 'tienda;ciudad;ventas;devoluciones', JSON.stringify(a));
+    const b = await leerArchivo('clientes_crm.csv');
+    prueba('… también si está guardado en latin-1 (con sus eñes y tildes)', b.lineas[1] === 'Peña Hostelería;Logroño;14', JSON.stringify(b));
+  }
+  // PY-13: cada ejecución empieza con la carpeta limpia y con los CSV del ejercicio como estaban.
+  {
+    const archivos = ['ventas_tiendas.csv'];
+    const a = await python.ejecutar("import pandas as pd\nt = pd.DataFrame({'a': [1, 2]})\nt.to_csv('nuevo.csv', index=False)\nt.to_csv('ventas_tiendas.csv', index=False)", { archivos, pruebas: ["pd.read_csv('nuevo.csv').shape == (2, 1)"] });
+    prueba('Un ejercicio puede guardar un CSV, y las comprobaciones leerlo', !a.error && a.pruebas[0]?.ok, JSON.stringify(a));
+    const b = await python.ejecutar("import pandas as pd\nprint(pd.read_csv('ventas_tiendas.csv', sep=';').shape)", { archivos, pruebas: ["pd.read_csv('nuevo.csv').shape == (2, 1)"] });
+    prueba('Lo que guardas no queda para la siguiente ejecución', b.pruebas[0]?.error?.tipo === 'FileNotFoundError', JSON.stringify(b.pruebas));
+    prueba('… y si has pisado un CSV de la app, vuelve a estar como al principio', b.salida === '(6, 4)\n', JSON.stringify(b));
+  }
+  // PY-9: _error(funcion, datos) da el error que lanza una función, o None si no lanza ninguno.
+  {
+    const r = await python.ejecutar("def validar(edad):\n    print('Miro', edad)\n    if edad < 18:\n        raise Exception('es menor')\n    return True\n\nvalidar(20)", { pruebas: ["_error(validar, 15) == 'Exception: es menor'", '_error(validar, 20) is None', "_error(validar, 'x').startswith('TypeError')", '_error(validar, 15) is None'] });
+    prueba('_error(funcion, datos) da el error que lanza la función, o None', r.pruebas[0].ok && r.pruebas[1].ok && r.pruebas[2].ok && !r.pruebas[3].ok, JSON.stringify(r.pruebas));
+    prueba('_error() no se mezcla con tu salida', r.salida === 'Miro 20\n', JSON.stringify(r.salida));
+    // PY-19: dos avisos de Python en inglés que saldrían mezclados con tu salida.
+    const sinR = await python.ejecutar("import re\nprint(re.sub('\\D', '', 'a1b2'))");
+    prueba('Un patrón sin la r delante funciona y no ensucia la salida', !sinR.error && sinR.salida === '12\n', JSON.stringify(sinR.salida));
+    // PY-21: Spearman usa SciPy por dentro, y se descarga aunque el código no lo importe.
+    const spearman = await python.ejecutar("import pandas as pd\nprint(pd.Series([1, 2, 3]).corr(pd.Series([1, 5, 90]), method='spearman'))");
+    prueba('corr(method="spearman") funciona sin importar SciPy', !spearman.error && Number(spearman.salida) > 0.999, spearman.error?.titulo ?? spearman.salida);
+    // PY-22: la primera vez que se usa K-Means, una pieza interna avisa en inglés, y saldría mezclado con tu salida.
+    const grupos = await python.ejecutar("import pandas as pd\nfrom sklearn.cluster import KMeans\nd = pd.DataFrame({'n': [1, 2, 90, 91]})\ng = KMeans(n_clusters=2, random_state=0, n_init=10).fit_predict(d)\nprint(g[0] == g[1], g[1] == g[2])");
+    prueba('K-Means funciona y no ensucia la salida', !grupos.error && grupos.salida === 'True False\n', grupos.error?.titulo ?? JSON.stringify(grupos.salida));
+    // PY-23: sin ningún aviso, la precisión es 0 entre 0, y scikit-learn lo cuenta en inglés.
+    const vago = await python.ejecutar("from sklearn.metrics import precision_score, f1_score\nprint(precision_score([1, 0], [0, 0]), f1_score([1, 0], [0, 0]))");
+    prueba('La precisión de un modelo que nunca avisa es 0 y no ensucia la salida', !vago.error && vago.salida === '0.0 0.0\n', vago.error?.titulo ?? JSON.stringify(vago.salida));
+    const enElSitio = await python.ejecutar("import pandas as pd\nd = pd.DataFrame({'n': [1, None]})\nd['n'].fillna(0, inplace=True)\nprint(d['n'].isna().sum())");
+    prueba('df["x"].fillna(…, inplace=True) avisa en español de que la tabla no cambia', /^Aviso \(línea 3\)[^\n]*NO cambia[^\n]*\n1\n$/.test(enElSitio.salida), JSON.stringify(enElSitio.salida));
+  }
+  // PY-15: gráficos. Se enseña la imagen, se corrige lo que hay dentro y nada queda para la siguiente ejecución.
+  {
+    const { compararGraficos, avisos } = await import('./js/graficos.js');
+    const PLT = 'import matplotlib.pyplot as plt\n';
+    const dibuja = (codigo, pruebas = []) => python.ejecutar(PLT + codigo, { pruebas });
+    const BARRAS = "plt.bar(['Sur', 'Norte'], [5, 8])\nplt.title('Ventas')\nplt.xlabel('Zona')\nplt.ylabel('Euros')\n";
+    const barras = await dibuja(BARRAS + 'plt.show()', ["_g(0).tipo == 'barras'", "_g(0).barras == [['Sur', 5], ['Norte', 8]]", "_g(0).titulo == 'Ventas'", '_g(0).lim_y[0] == 0']);
+    prueba('Un gráfico sale como imagen, y las comprobaciones miran lo que hay dentro con _g(0)', !barras.error && barras.graficos.length === 1 && /^data:image\/png/.test(barras.graficos[0].src) && barras.pruebas.every((p) => p.ok), JSON.stringify({ ...barras, graficos: barras.graficos.length }));
+    const sinShow = await dibuja(BARRAS);
+    prueba('Sin plt.show() también sale, como en Colab', sinShow.graficos.length === 1 && compararGraficos(sinShow, barras, true) === null);
+    const pisado = await dibuja("plt.bar(['a'], [1])\nplt.title = 'x'\nplt.show()");
+    prueba('plt.title = … → avisa de que es una función', /`plt\.title = …`[\s\S]*paréntesis/.test(avisos(pisado).join()), avisos(pisado).join());
+    const despues = await dibuja(BARRAS + 'plt.show()');
+    prueba('… y la siguiente ejecución vuelve a tener su plt.title, sin gráficos de antes', !despues.error && despues.graficos.length === 1 && despues.ejes[0].titulo === 'Ventas', despues.error?.titulo);
+    const vacia = await dibuja("plt.plot([1, 2], [3, 4])\nplt.legend()\nplt.show()");
+    prueba('Leyenda sin label → avisa', /leyenda está \*\*vacía\*\*/.test(avisos(vacia).join()), avisos(vacia).join());
+    prueba('plt.show sin paréntesis → avisa', /faltan los paréntesis/.test(avisos({ codigo: 'plt.show' }).join()) && !avisos({ codigo: 'plt.show()' }).length);
+    const lineas = "plt.plot(['L', 'M', 'X'], [1, 2, 3], label='A')\nplt.plot(['L', 'M', 'X'], [3, 1, 2], label='B')\n";
+    const historia = await dibuja("plt.hist([1, 2, 2, 3, 9], bins=4)");
+    const nube = await dibuja('plt.scatter([1, 2, 3], [7, 9, 8])');
+    const casos = [ // [nombre, código, gráfico esperado, opciones, patrón del mensaje (o null si tiene que valer)]
+      ['Barras tumbadas (barh) → bien', "plt.barh(['Sur', 'Norte'], [5, 8])\nplt.title('ventas')\nplt.xlabel('Zona')\nplt.ylabel('Euros')", barras, true, null],
+      ['Sin dibujar nada → lo dice', "plt.figure()\nplt.title('Ventas')", barras, true, /no dibuja ningún gráfico/],
+      ['Líneas en vez de barras → dice el tipo que se pide', "plt.plot(['Sur', 'Norte'], [5, 8])", barras, true, /un gráfico de líneas y se pide un gráfico de barras/],
+      ['Una barra con otro valor → dice cuál', "plt.bar(['Sur', 'Norte'], [5, 9])", barras, true, /La barra `Norte` no mide lo que toca/],
+      ['Una barra de menos → dice cuántas', "plt.bar(['Sur'], [5])", barras, true, /Hay 1 barra y deberían ser 2/],
+      ['Barras en otro orden, cuando cuenta', "plt.bar(['Norte', 'Sur'], [8, 5])", barras, { orden: true }, /otro orden/],
+      ['Sin título', "plt.bar(['Sur', 'Norte'], [5, 8])", barras, true, /falta el título/],
+      ['Otro título', "plt.bar(['Sur', 'Norte'], [5, 8])\nplt.title('Hola')", barras, true, /El título no es el que se pide/],
+      ['Otro título, cuando es libre → bien', BARRAS.replace("'Ventas'", "'El Norte gana'"), barras, { tituloLibre: true }, null],
+      ['Ejes sin nombre', "plt.bar(['Sur', 'Norte'], [5, 8])\nplt.title('Ventas')\nplt.xlabel('Zona')", barras, true, /Falta el nombre del eje de la izquierda/],
+      ['Nombres de los ejes cambiados', "plt.bar(['Sur', 'Norte'], [5, 8])\nplt.title('Ventas')\nplt.xlabel('Euros')\nplt.ylabel('Zona')", barras, true, /nombres de los ejes están cambiados/],
+      ['Dos gráficos en vez de uno', BARRAS + 'plt.show()\n' + BARRAS, barras, true, /Se pide 1 gráfico y salen 2/],
+      ['Falta una línea', "plt.plot(['L', 'M', 'X'], [1, 2, 3], label='A')", await dibuja(lineas + 'plt.legend()'), true, /Hay 1 línea y deberían ser 2/],
+      ['Falta la leyenda', lineas, await dibuja(lineas + 'plt.legend()'), true, /Falta la leyenda/],
+      ['Los puntos de una línea en otro orden', "plt.plot(['M', 'L', 'X'], [2, 1, 3])", await dibuja("plt.plot(['L', 'M', 'X'], [1, 2, 3])"), true, /otro orden/],
+      ['Los nombres de la leyenda, cruzados', lineas.replace("'A'", "'Z'").replace("'B'", "'A'").replace("'Z'", "'B'") + 'plt.legend()', await dibuja(lineas + 'plt.legend()'), true, /señala otra línea/],
+      ['Histograma con otro número de tramos', "plt.hist([1, 2, 2, 3, 9])", historia, true, /10 barras y se piden 4/],
+      ['Histograma con otros datos', "plt.hist([1, 2, 2, 3], bins=4)", historia, true, /datos que tocan/],
+      ['Dispersión con los ejes cambiados', 'plt.scatter([7, 9, 8], [1, 2, 3])', nube, true, /Los ejes están cambiados/],
+      ['Los mismos puntos en otro orden → bien', 'plt.scatter([3, 1, 2], [8, 7, 9])', nube, true, null],
+      ['Circular sin nombres', 'plt.pie([1, 3])', await dibuja("plt.pie([1, 3], labels=['a', 'b'])"), true, /porciones no tienen nombre/],
+    ];
+    for (const [nombre, codigo, esperado, opciones, patron] of casos) {
+      const r = await dibuja(codigo);
+      const c = compararGraficos(r, esperado, opciones);
+      prueba(`Gráficos: ${nombre}`, !r.error && (patron ? !!c && patron.test(c.mensaje) : c === null), r.error?.titulo ?? c?.mensaje);
+    }
+    const f = await dibuja("def pintar(datos):\n    plt.plot(datos)\n    plt.show()\n\npintar([1, 2])", ['len(_dibuja(pintar, [5, 6])) == 1', "_dibuja(pintar, [5, 6])[0].lineas[0]['y'] == [5, 6]"]);
+    prueba('_dibuja(funcion, datos) mira lo que dibuja una función, sin añadirlo a tus gráficos', f.graficos.length === 1 && f.pruebas.every((p) => p.ok), JSON.stringify(f.pruebas));
+    const SNS = "import pandas as pd\nimport seaborn as sns\nd = pd.DataFrame({'zona': ['a', 'a', 'a', 'a', 'b', 'b'], 'v': [1, 2, 3, 40, 5, 6]})\n";
+    const caja = await dibuja(SNS + "sns.boxplot(data=d, x='zona', y='v', showfliers=False)", ["_g(0).tipo == 'cajas'", "_g(0).x == 'zona'"]);
+    prueba('Seaborn se descarga y dibuja', !caja.error && caja.graficos.length === 1 && caja.pruebas.every((p) => p.ok), caja.error?.titulo ?? JSON.stringify(caja.pruebas));
+    const conAtipicos = compararGraficos(await dibuja(SNS + "sns.boxplot(data=d, x='zona', y='v')"), caja, true);
+    prueba('Gráficos: caja con los atípicos, cuando se pide sin ellos', /valores atípicos/.test(conAtipicos?.mensaje ?? ''), conAtipicos?.mensaje);
+    // Una sola caja: Matplotlib le pone de nombre "1" y Seaborn, ninguno (PY-19).
+    const unaCaja = await dibuja(SNS + "sns.boxplot(data=d, y='v')\nplt.ylabel('Valor')");
+    const conPlt = compararGraficos(await dibuja("plt.boxplot([1, 2, 3, 40, 5, 6])\nplt.ylabel('Valor')"), unaCaja, true);
+    prueba('Gráficos: una caja suelta vale igual con Matplotlib que con Seaborn', !unaCaja.error && conPlt === null, conPlt?.mensaje);
+    const otraCaja = compararGraficos(await dibuja("plt.boxplot([1, 2, 3])\nplt.ylabel('Valor')"), unaCaja, true);
+    prueba('Gráficos: una caja suelta con otros datos no vale', /no está hecha con los datos/.test(otraCaja?.mensaje ?? ''), otraCaja?.mensaje);
+    const deSeaborn = await dibuja("import seaborn as sns\nsns.barplot(x=['Sur', 'Norte'], y=[5, 8])\nplt.title('Ventas')\nplt.xlabel('Zona')\nplt.ylabel('Euros')");
+    prueba('Gráficos: vale igual con Seaborn que con Matplotlib', compararGraficos(deSeaborn, barras, true) === null, compararGraficos(deSeaborn, barras, true)?.mensaje);
+    // Un eje de fechas se lee como fechas: vale igual aunque la figura mida otra cosa y salgan otras marcas (PY-24).
+    const FECHAS = "import pandas as pd\nf = pd.date_range(start='2026-01-01', periods=9, freq='D')\n";
+    const conFechas = await dibuja(FECHAS + 'plt.figure(figsize=(9, 3))\nplt.plot(f, [1, 2, 3, 4, 5, 6, 7, 8, 9])', ["_g(0).lineas[0]['x'][0] == '01/01/2026'"]);
+    prueba('Un eje de fechas se lee como fechas', !conFechas.error && conFechas.pruebas[0]?.ok, conFechas.error?.titulo ?? JSON.stringify(conFechas.ejes));
+    const estrecho = compararGraficos(await dibuja(FECHAS + 'plt.figure(figsize=(3, 3))\nplt.plot(f, [1, 2, 3, 4, 5, 6, 7, 8, 9])\nplt.xticks(rotation=45)'), conFechas, true);
+    prueba('Gráficos: las mismas fechas en una figura más estrecha → bien', estrecho === null, estrecho?.mensaje);
+    const otroDia = compararGraficos(await dibuja(FECHAS + 'plt.plot(f, [1, 2, 3, 4, 5, 6, 7, 8, 1])'), conFechas, true);
+    prueba('Gráficos: un día con otro valor → dice la fecha', /09\/01\/2026/.test(otroDia?.detalle ?? ''), otroDia?.detalle);
+    const ventana = await python.ejecutar("import pandas as pd\nprint(pd.Series([1, 2, 3]).rolling(2))");
+    prueba('rolling sin decir qué calcular → lo explica', /qué calcular en cada ventana/.test(python.comparar(ventana, { salida: '1.5\n' }, {}).mensaje));
+    // Dos estilos con el mismo nombre se pisan: el de Estadísticas aplastaba los gráficos de Python.
+    const css = await (await fetch('estilos.css')).text();
+    prueba('Los gráficos tienen un solo estilo `.grafico`, sin altura fija', css.match(/^\.grafico \{[^}]*/gm)?.length === 1 && /height: auto/.test(css.match(/^\.grafico \{[^}]*/m)[0]));
+    // PY-17: violines y mapas de calor.
+    const violin = await dibuja(SNS + "sns.violinplot(data=d, x='zona', y='v')", ["_g(0).tipo == 'violines'", "[v['mediana'] for v in _g(0).violines] == [2.5, 5.5]"]);
+    prueba('Un violín se resume por grupos, con su mediana', !violin.error && violin.pruebas.every((p) => p.ok), violin.error?.titulo ?? JSON.stringify(violin.ejes));
+    const mapa = await dibuja("import pandas as pd, seaborn as sns\nt = pd.DataFrame({'Lun': [1, 2, 3], 'Mar': [4, 5, 6]}, index=['8h', '12h', '19h'])\nsns.heatmap(t, annot=True)", ["_g(0).tipo == 'mapa'", "_g(0).mapa['columnas'] == ['Lun', 'Mar']"]);
+    prueba('Un mapa de calor es un solo gráfico: su barra de colores no cuenta', !mapa.error && mapa.ejes.length === 1 && mapa.pruebas.every((p) => p.ok), mapa.error?.titulo ?? JSON.stringify(mapa.ejes));
+    const MAPA = "import pandas as pd\nimport seaborn as sns\nt = pd.DataFrame({'Lun': [1, 2, 3], 'Mar': [4, 5, 6]}, index=['8h', '12h', '19h'])\n";
+    for (const [nombre, codigo, esperado, patron] of [
+      ['Violín tumbado y con otro color → bien', SNS + "sns.violinplot(data=d, y='zona', x='v', color='red')", violin, null],
+      ['Caja en vez de violín → dice el tipo', SNS + "sns.boxplot(data=d, x='zona', y='v')", violin, /un diagrama de caja y se pide un diagrama de violín/],
+      ['Violín sin filtrar los datos → dice cuál', SNS + "sns.violinplot(data=d[d.v < 40], x='zona', y='v')", violin, /El violín `a` no está hecho con los datos/],
+      ['Violín con otros grupos', SNS + "sns.violinplot(y=d['v'])", violin, /Los violines no son los que se piden/],
+      ['Mapa con otra paleta → bien', MAPA + "sns.heatmap(t, annot=True, cmap='Blues')", mapa, null],
+      ['Mapa sin números', MAPA + 'sns.heatmap(t)', mapa, /Faltan los números/],
+      ['Mapa girado', MAPA + 'sns.heatmap(t.T, annot=True)', mapa, /filas y las columnas del mapa están cambiadas/],
+      ['Mapa con una casilla distinta → dice cuál', MAPA + "t.loc['12h', 'Mar'] = 9\nsns.heatmap(t, annot=True)", mapa, /no tienen los números que tocan/],
+      ['Mapa con menos filas', MAPA + 'sns.heatmap(t.iloc[0:2], annot=True)', mapa, /2 filas y 2 columnas/],
+    ]) {
+      const r = await dibuja(codigo);
+      const c = compararGraficos(r, esperado, { ejesLibres: true });
+      prueba(`Gráficos: ${nombre}`, !r.error && (patron ? !!c && patron.test(c.mensaje) : c === null), r.error?.titulo ?? c?.mensaje);
+    }
+    // PY-26: un árbol de decisión se compara casilla a casilla.
+    const ARBOL = "import pandas as pd\nfrom sklearn import tree\nX = pd.DataFrame({'meses': [1, 2, 8, 9, 10, 11], 'visitas': [1, 1, 1, 7, 8, 9]})\ny = ['Sí', 'Sí', 'Sí', 'No', 'No', 'Sí']\nm = tree.DecisionTreeClassifier(max_depth=1, random_state=42).fit(X, y)\n";
+    const DIBUJO = 'tree.plot_tree(m, feature_names=X.columns, class_names=m.classes_, filled=True)';
+    const arbol = await dibuja(ARBOL + DIBUJO, ["_g(0).tipo == 'arbol'", 'len(_g(0).arbol) == 3']);
+    prueba('Un árbol de decisión se resume por casillas', !arbol.error && arbol.pruebas.every((p) => p.ok), arbol.error?.titulo ?? JSON.stringify(arbol.ejes));
+    prueba('… y la lista que devuelve plot_tree en la última línea no se enseña', arbol.valor === null, arbol.valor);
+    for (const [nombre, codigo, patron] of [
+      ['Árbol sin colores y con otro tamaño → bien', ARBOL + "plt.figure(figsize=(9, 3))\ntree.plot_tree(m, feature_names=list(X.columns), class_names=['No', 'Sí'])", null],
+      ['Árbol más profundo → dice cuántas casillas', ARBOL.replace('max_depth=1', 'max_depth=3') + DIBUJO, /casillas y debería tener 3/],
+      ['Árbol sin nombres de columna', ARBOL + 'tree.plot_tree(m, class_names=m.classes_)', /no se ve qué columna/],
+      ['Árbol sin las respuestas', ARBOL + 'tree.plot_tree(m, feature_names=X.columns)', /no se ve qué contesta/],
+      ['Árbol con las respuestas al revés', ARBOL + "tree.plot_tree(m, feature_names=X.columns, class_names=['Sí', 'No'])", /respuestas del árbol están cambiadas/],
+      ['Árbol con los nombres de columna cambiados', ARBOL + "tree.plot_tree(m, feature_names=['visitas', 'meses'], class_names=m.classes_)", /nombres de las columnas no son/],
+    ]) {
+      const r = await dibuja(codigo);
+      const c = compararGraficos(r, arbol, true);
+      prueba(`Gráficos: ${nombre}`, !r.error && (patron ? !!c && patron.test(c.mensaje) : c === null), r.error?.titulo ?? c?.mensaje);
+    }
+    const conLista = await python.ejecutar(ARBOL + 'print(m.predict([[1, 1]]))');
+    prueba('Predecir con una lista de números no ensucia la salida', !conLista.error && conLista.salida === "['Sí']\n", conLista.error?.titulo ?? JSON.stringify(conLista.salida));
+    for (const [nombre, codigo, patron] of [
+      ['Mapa de calor con una columna de texto', "import pandas as pd\nimport seaborn as sns\nsns.heatmap(pd.DataFrame({'dia': ['L', 'M'], 'n': [1, 2]}))", /solo pinta números/],
+      ['plt.heatmap', 'plt.heatmap([[1, 2]])', /`heatmap` es de Seaborn/],
+    ]) {
+      const r = await dibuja(codigo);
+      prueba(`Error traducido: ${nombre}`, patron.test(r.error?.titulo ?? ''), r.error?.titulo);
+    }
+    const orden = python.comparar({ ...barras, pruebas: [{ ok: false }, { ok: false }] }, barras, { grafico: true, pruebas: [['_g(0).x == 1', 'detalle'], ['a == 1', 'variable']] });
+    prueba('Al corregir, primero tus variables y después el gráfico', orden.mensaje === 'variable', orden.mensaje);
+  }
+  const P = (salida, extra = {}) => ({ salida, valor: null, error: null, pruebas: [], ...extra });
+  const casosPy = [
+    ['Misma salida → bien', P('a\nb\n'), P('a\nb'), {}, true],
+    ['Sin print → "no muestra nada"', P(''), P('5\n'), {}, false, /no muestra nada/],
+    ['Solo cambia una mayúscula → "Casi"', P('Hola\n'), P('hola\n'), {}, false, /Casi/],
+    ['Líneas en otro orden → lo dice', P('b\na\n'), P('a\nb\n'), {}, false, /otro orden/],
+    ['Sale 5.0 en vez de 5 → explica la división', P('5.0\n'), P('5\n'), {}, false, /decimal/],
+    ['Una comprobación falla → su mensaje', P('', { pruebas: [{ ok: false }] }), P(''), { pruebas: [['x == 1', 'x tiene que valer 1']] }, false, /x tiene que valer 1/],
+    ['Solo cambian espacios dobles (print(\'Total: \', x)) → bien', P('Total:  5\n'), P('Total: 5\n'), {}, true],
+    ['La variable entre comillas → "sale la palabra"', P('Hola nombre\n', { nombres: ['nombre'] }), P('Hola Ana\n'), {}, false, /Sale la palabra `nombre`/],
+    ['Un método sin paréntesis (texto.lower) → lo dice', P('<built-in method lower of str object at 0x10a8>\n'), P('gmail.com\n'), {}, false, /Faltan los paréntesis del método/],
+    ['df.head sin paréntesis → lo dice', P('<bound method NDFrame.head of    a\n0  1>\n'), P('   a\n0  1\n'), {}, false, /Faltan los paréntesis del método/],
+    ['groupby sin ninguna cuenta → pide decir qué calcular', P('<pandas.api.typing.SeriesGroupBy object at 0x38c2960>\n'), P('zona\nSur    5\n'), {}, false, /Falta decir qué calcular en cada grupo/],
+    ['Sale None (lista = lista.sort()) → lo explica', P('Ordenadas: None\n'), P('Ordenadas: [6, 9]\n'), {}, false, /Sale `None` \(nada\)/],
+    ['El print final dentro del bucle → lo dice', P('Total: 5\nTotal: 9\nTotal: 12\n'), P('Total: 12\n'), {}, false, /sale más de una vez/],
+    ['Más líneas de la cuenta que no son el print final → mensaje normal', P('Ana\nEva\nPau\n'), P('Ana\nPau\n'), {}, false, /no muestra lo que se pedía/],
+    ['Una función sin paréntesis (print(area)) → lo dice', P('<function area at 0x1370200>\n'), P('15\n'), {}, false, /Faltan los paréntesis de la función/],
+    ['Un f-string sin la f → lo dice', P('Hola {nombre}\n', { nombres: ['nombre'] }), P('Hola Ana\n'), {}, false, /Falta la `f`/],
+    ['Un diccionario en la salida no se confunde con un f-string sin f', P("{'media': 8}\n"), P("{'media': 9}\n"), {}, false, /no muestra lo que se pedía/],
+    ['Falta la función → pide el nombre', P('', { pruebas: [{ ok: false, error: { tipo: 'NameError', mensaje: "name 'suma' is not defined" } }] }), P(''), { pruebas: [['suma(1,2)==3', 'mal']] }, false, /No encuentro `suma`/],
+  ];
+  for (const [nombre, u, esperado, e, debeSerOk, patron] of casosPy) {
+    const c = python.comparar(u, esperado, e);
+    prueba(nombre, c.ok === debeSerOk && (!patron || patron.test(c.mensaje)), c.mensaje);
+  }
+  {
+    const c = python.comparar(P('', { nombres: ['edad', 'print'] }), P('23\n'), {});
+    const n = python.comparar(P('None\n', { codigo: 't = t.dropna(inplace=True)\nprint(t)' }), P('5\n'), {});
+    prueba('Sale None por guardar un inplace=True → lo explica', !n.ok && /Con `inplace=True`/.test(n.detalle), n.detalle);
+    prueba('print = edad (no muestra nada) → explica que print ya no es la función', !c.ok && /deja de ser la función/.test(c.detalle), c.detalle);
+    const r = await python.ejecutar("# Un comentario\nx = 1  # otro", { pruebas: ["_codigo.count('#') == 2"] });
+    prueba('Las comprobaciones pueden mirar el código escrito (_codigo), p. ej. los comentarios', r.pruebas[0]?.ok === true, JSON.stringify(r.pruebas));
+  }
+
+  } // fin del trozo 3
+
+  if (toca(4)) {
+  seccion('Motor de Python: un bucle infinito');
+  const bucle = await python.ejecutar("i = 0\nwhile i < 10:\n    print(i)");
+  prueba('Un bucle infinito se corta y avisa', /tarda demasiado/.test(bucle.error?.titulo ?? ''), JSON.stringify(bucle.error));
+  const trasBucle = await python.ejecutar("print('sigo vivo')");
+  prueba('Después de cortar un bucle, Python sigue funcionando', trasBucle.salida === 'sigo vivo\n');
+  } // fin del trozo 4
+
+  if (toca(1)) {
+  // ---------- 4. Progreso: racha, repaso espaciado, estadísticas y copia ----------
+  seccion('Progreso (con fechas simuladas; tu progreso real no se toca)');
+  const copia = localStorage.getItem('progreso-v1');
+  try {
+    localStorage.removeItem('progreso-v1');
+    const id = 'sql-02/e4';
+    progreso.registrar(id, 'mal', { nivel: 3, hoy: '2026-01-05' });
+    let e = progreso.cargar().ejercicios[id];
+    prueba('Fallar lo mete en el repaso de mañana', e.repaso?.paso === 0 && e.repaso.proximo === '2026-01-06', JSON.stringify(e.repaso));
+    progreso.registrar(id, 'bien', { nivel: 3, hoy: '2026-01-05' });
+    e = progreso.cargar().ejercicios[id];
+    prueba('Acertarlo el mismo día no adelanta el repaso', e.repaso?.proximo === '2026-01-06');
+    prueba('Toca repasarlo el día 6 y no el 5', progreso.pendientesRepaso(progreso.cargar(), '2026-01-06').includes(id) && !progreso.pendientesRepaso(progreso.cargar(), '2026-01-05').length);
+    progreso.registrar(id, 'bien', { hoy: '2026-01-06' });
+    prueba('Acertar el repaso → vuelve en 3 días', progreso.cargar().ejercicios[id].repaso?.proximo === '2026-01-09');
+    progreso.registrar(id, 'bien', { hoy: '2026-01-09' });
+    prueba('… y después en 7 días', progreso.cargar().ejercicios[id].repaso?.proximo === '2026-01-16');
+    progreso.registrar(id, 'mal', { hoy: '2026-01-16' });
+    prueba('Fallar un repaso → vuelve a 1 día', progreso.cargar().ejercicios[id].repaso?.proximo === '2026-01-17' && progreso.cargar().ejercicios[id].repaso.paso === 0);
+    for (const [hoy] of [['2026-01-17'], ['2026-01-20'], ['2026-01-27'], ['2026-02-10']]) progreso.registrar(id, 'bien', { hoy });
+    prueba('Tras acertar el de 14 días, sale del repaso', !progreso.cargar().ejercicios[id].repaso, JSON.stringify(progreso.cargar().ejercicios[id].repaso));
+    progreso.registrar('sql-02/e5', 'solucion', { nivel: 3, hoy: '2026-02-10' });
+    prueba('Ver la solución también lo mete en el repaso', progreso.cargar().ejercicios['sql-02/e5'].repaso?.proximo === '2026-02-11');
+    progreso.registrar('sql-02/e6', 'bien', { nivel: 3, hoy: '2026-02-11' });
+    progreso.registrar('sql-02/e1', 'bien', { nivel: 1, hoy: '2026-02-12' });
+    let p = progreso.cargar();
+    prueba('Racha de 3 días seguidos (10, 11 y 12)', progreso.rachaActual(p, '2026-02-12') === 3, JSON.stringify(p.racha));
+    prueba('La racha se pierde si un día no practicas', progreso.rachaActual(p, '2026-02-14') === 0);
+    prueba('Ejercicios hechos hoy (12/02): 1', progreso.hechosHoy(p, '2026-02-12') === 1);
+    const s = progreso.estadisticas(p, TEMAS, '2026-02-12');
+    prueba('Estadísticas: 8 semanas, la última empieza en lunes (09/02)', s.semanas.length === 8 && s.semanas[7].desde === '2026-02-09', s.semanas[7].desde);
+    prueba('Estadísticas: % por nivel (nivel 3 con fallos, nivel 1 al 100 %)', s.nivel[3].pct < 100 && s.nivel[1].pct === 100, JSON.stringify(s.nivel));
+    prueba('Estadísticas: tema más débil = sql-02', s.debiles[0]?.id === 'sql-02');
+    progreso.ponerObjetivo(15);
+    const exportado = progreso.exportar();
+    localStorage.removeItem('progreso-v1');
+    progreso.importar(exportado);
+    p = progreso.cargar();
+    prueba('Exportar e importar recupera el progreso', p.objetivo === 15 && p.ejercicios[id].ok && p.racha.dias === 3);
+    let error = '';
+    try { progreso.importar('{"hola": 1}'); } catch (err) { error = err.message; }
+    prueba('Importar un archivo que no es de la app da un error claro', /no es un progreso/.test(error), error);
+  } finally {
+    copia === null ? localStorage.removeItem('progreso-v1') : localStorage.setItem('progreso-v1', copia);
+  }
+
+  } // fin del trozo 1
+  } // fin de la parte "motores"
+
+  // ---------- 5. Contenido de cada tema ----------
+  for (const meta of TEMAS.filter((t) => t.archivo && (!parte || t.itinerario === parte)).filter((t, i) => i % trozos === trozo - 1)) {
+    const { default: tema } = await import(`./contenido/${meta.archivo}`);
+    seccion(`Tema ${meta.id} · ${meta.titulo}`);
+    const ej = tema.ejercicios;
+    const esPy = meta.itinerario === 'python';
+    for (const regla of REGLAS[meta.tipo](tema, meta)) prueba(...regla);
+    const minirretos = (tema.explicacion.ejemplos ?? []).map((e) => e.minireto).filter(Boolean);
+    if (minirretos.length) prueba('Todos los minirretos tienen pregunta y respuesta', minirretos.every((m) => m.pregunta && m.respuesta));
+    prueba('Los ids de los ejercicios no se repiten', new Set(ej.map((e) => e.id)).size === ej.length);
+    prueba(`Mini-test de 5 preguntas (${tema.test.length})`, tema.test.length === 5);
+    prueba(`Chuleta de 5 a 8 bullets (${tema.chuleta.bullets.length})`, tema.chuleta.bullets.length >= 5 && tema.chuleta.bullets.length <= 8);
+    for (const q of tema.test) prueba(`Test: "${q.pregunta.slice(0, 50)}…" tiene respuesta válida`, q.correcta >= 0 && q.correcta < q.opciones.length && !!q.explicacion);
+    if (!esPy) for (const q of tema.test.filter((q) => q.codigoPregunta)) prueba(`Test: "${q.pregunta.slice(0, 40)}…" enseña los datos`, !!q.datos);
+    for (const v of tema.videos ?? [tema.video]) prueba('El vídeo tiene fecha de comprobación (o está pendiente)', !v || v.pendiente || (/^\d{4}-\d{2}-\d{2}$/.test(v.comprobado) && /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}(&t=\d+s?)?$/.test(v.url)), v?.url);
+
+    for (const e of tema.explicacion.ejemplos ?? []) {
+      const r = esPy ? await python.ejecutar(e.codigo, { archivos: e.archivos }) : await sql.ejecutar(e.sql, e.base || tema.base);
+      prueba(`Pruébalo "${e.titulo}" se ejecuta`, !r.error, r.error?.titulo);
+    }
+    if (esPy) { await probarPython(tema, meta); continue; }
+
+    for (const e of ej) {
+      const n = `${e.id} (nivel ${e.nivel}, ${e.tipo})`;
+      if (e.tipo === 'test') {
+        prueba(`${n}: la respuesta correcta existe y cada opción explica por qué`,
+          e.correcta >= 0 && e.correcta < e.opciones.length && e.opciones.every((o) => o.porque));
+        if (e.codigo && /\bFROM\b/i.test(e.codigo)) prueba(`${n}: enseña la tabla de la que sale la respuesta`, !!e.datos);
+        continue;
+      }
+      const base = e.base || tema.base;
+      prueba(`${n}: tiene 2 pistas y explicación línea a línea`, e.pistas?.length === 2 && e.explicacion?.length > 0);
+      const opciones = { tablas: e.tablas }; // ejercicios que cambian la base (tema 15): se corrige cómo quedan esas tablas
+      const solucion = await sql.ejecutar(e.solucion, base, opciones);
+      if (solucion.error) { prueba(`${n}: la solución se ejecuta`, false, solucion.error.titulo); continue; }
+      if (e.tablas) {
+        prueba(`${n}: la solución cambia las tablas que se corrigen (${e.tablas.join(', ')})`, e.tablas.every((t) => solucion.cambios.some((c) => c.tabla === t)), JSON.stringify(solucion.cambios.map((c) => c.tabla)));
+        const nada = await sql.ejecutar('SELECT 1 AS nada', base, opciones);
+        prueba(`${n}: no hacer nada NO se da por bueno`, !sql.corregirEjercicio(nada, solucion, e, 'SELECT 1 AS nada').ok);
+      }
+      if (e.columnas) prueba(`${n}: la solución usa los nombres de columna pedidos`, solucion.columnas.map((x) => x.toLowerCase()).join('|') === e.columnas.map((x) => x.toLowerCase()).join('|'), solucion.columnas.join(', '));
+      if (e.ordenImporta) prueba(`${n}: pide un orden y la solución usa ORDER BY`, /order\s+by/i.test(e.solucion));
+      prueba(`${n}: la solución se da por buena a sí misma (${solucion.filas.length} filas)`, sql.corregirEjercicio(solucion, solucion, e, e.solucion).ok);
+      // Un ejercicio que cambia la base puede no acabar en un SELECT; si lo hace, también tiene que devolver filas.
+      if (!e.tablas || !solucion.sinTabla) prueba(`${n}: la solución devuelve alguna fila`, solucion.filas.length > 0);
+      if (e.tipo === 'huecos') {
+        const relleno = e.plantilla.replace(/\[\[(.*?)\]\]/g, '$1');
+        const r = await sql.ejecutar(relleno, base, opciones);
+        prueba(`${n}: la plantilla con las respuestas da la solución`, !r.error && sql.corregirEjercicio(r, solucion, e, relleno).ok, r.error?.titulo);
+      }
+      for (const otra of e.tambienValen ?? []) {
+        const r = await sql.ejecutar(otra, base, opciones);
+        const c = r.error ? null : sql.corregirEjercicio(r, solucion, e, otra);
+        prueba(`${n}: también vale "${otra.replace(/\s+/g, ' ').slice(0, 60)}…"`, !!c?.ok, r.error?.titulo ?? c?.mensaje);
+      }
+      if (e.codigoConError) {
+        const r = await sql.ejecutar(e.codigoConError, base, opciones);
+        prueba(`${n}: el código con error NO se da por bueno`, !!r.error || !sql.corregirEjercicio(r, solucion, { tablas: e.tablas }, e.codigoConError).ok);
+      }
+    }
+  }
+
+  // Ejercicios de Python: la solución pasa sus propias comprobaciones y los códigos con error no.
+  async function probarPython(tema, meta) {
+    for (const x of [...tema.ejercicios, ...tema.test].filter((x) => x.dibujo)) { // los gráficos que se enseñan en un enunciado (PY-15)
+      const r = await python.ejecutar(x.dibujo, { archivos: x.archivos });
+      prueba(`${x.id ?? 'Mini-test'}: el gráfico del enunciado se dibuja`, !r.error && r.graficos.length > 0, r.error?.titulo);
+    }
+    for (const e of tema.ejercicios) {
+      const n = `${e.id} (nivel ${e.nivel}, ${e.tipo})`;
+      if (e.tipo === 'test') {
+        prueba(`${n}: la respuesta correcta existe y cada opción explica por qué`,
+          e.correcta >= 0 && e.correcta < e.opciones.length && e.opciones.every((o) => o.porque));
+        // En un tema de teoría, `codigo` es una tabla dibujada: no se ejecuta (sus reglas comprueban que quepa en el móvil).
+        if (e.codigo && meta.tipo !== 'teoria') {
+          const r = await python.ejecutar(e.codigo, { archivos: e.archivos });
+          prueba(`${n}: el código del enunciado se ejecuta`, !r.error, r.error?.titulo);
+        }
+        continue;
+      }
+      prueba(`${n}: tiene 2 pistas y explicación línea a línea`, e.pistas?.length === 2 && e.explicacion?.length > 0);
+      const pruebas = (e.pruebas ?? []).map(([x]) => x);
+      const sol = await python.ejecutar(e.solucion, { pruebas, archivos: e.archivos });
+      if (sol.error) { prueba(`${n}: la solución se ejecuta`, false, sol.error.titulo + ' · ' + sol.error.texto); continue; }
+      const c = python.comparar(sol, sol, e);
+      prueba(`${n}: la solución pasa sus comprobaciones`, c.ok, c.mensaje);
+      prueba(`${n}: se comprueba algo (salida o pruebas)`, !!sol.salida.trim() || pruebas.length > 0);
+      if (e.grafico) prueba(`${n}: la solución dibuja algún gráfico`, sol.ejes.length > 0 && sol.graficos.length > 0);
+      if (e.salida) prueba(`${n}: "Lo que tiene que salir" coincide con la salida de la solución`, e.salida.trim() === sol.salida.trim(), sol.salida);
+      if (e.codigoInicial) prueba(`${n}: la solución empieza por el código inicial`, e.solucion.startsWith(e.codigoInicial.trimEnd()));
+      const malos = [];
+      if (e.tipo === 'huecos') {
+        const relleno = e.plantilla.replace(/\[\[(.*?)\]\]/g, '$1');
+        const r = await python.ejecutar(relleno, { pruebas, archivos: e.archivos });
+        prueba(`${n}: la plantilla con las respuestas pasa`, python.comparar(r, sol, e).ok, r.error?.titulo ?? python.comparar(r, sol, e).mensaje);
+      }
+      for (const otra of e.tambienValen ?? []) {
+        const r = await python.ejecutar(otra, { pruebas, archivos: e.archivos });
+        const c2 = python.comparar(r, sol, e);
+        prueba(`${n}: también vale "${otra.replace(/\s+/g, ' ').slice(0, 60)}…"`, c2.ok, r.error?.titulo ?? c2.mensaje);
+      }
+      if (e.codigoConError) malos.push(['el código con error', e.codigoConError]);
+      if (e.codigoInicial) malos.push(['el código inicial sin tocar', e.codigoInicial]);
+      for (const [nombre, codigo] of malos) {
+        const r = await python.ejecutar(codigo, { pruebas, archivos: e.archivos });
+        prueba(`${n}: ${nombre} NO se da por bueno`, !python.comparar(r, sol, e).ok);
+      }
+    }
+  }
+
+  document.getElementById('resumen').innerHTML = mal
+    ? `<span style="color:var(--mal)">✗ ${mal} pruebas fallan</span> · ${ok} bien`
+    : `<span style="color:var(--ok)">✓ Las ${ok} pruebas están bien</span>`;
+  document.title = (mal ? '✗ ' : '✓ ') + document.title;
+</script>
+</body>
+</html>
