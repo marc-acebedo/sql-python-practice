@@ -196,7 +196,7 @@ function vigilarVideos(cont) {
     const enlace = img.closest('.video');
     const revisar = () => {
       if (img.naturalWidth > 120) return enlace.classList.add('con-miniatura');
-      if (img.naturalWidth) enlace.parentElement.querySelector('[data-video-caido]').hidden = false;
+      if (img.naturalWidth) enlace.parentElement.hidden = true; // ya no está: fuera el recuadro entero
     };
     if (img.complete) revisar();
     img.addEventListener('load', revisar); // sin conexión no salta: se queda el icono, y el enlace sigue ahí
@@ -204,8 +204,7 @@ function vigilarVideos(cont) {
 }
 
 function htmlVideo(v) {
-  if (!v) return '';
-  if (v.pendiente) return `<section class="tarjeta bloque"><p class="peq" style="margin:0">🎬 Vídeo de apoyo: pendiente (no se ha podido comprobar ninguno todavía).</p></section>`;
+  if (!v || v.pendiente) return ''; // sin vídeo no se enseña nada
   return `
     <section class="tarjeta bloque">
       <a class="video" href="${esc(v.url)}" target="_blank" rel="noopener">
@@ -215,8 +214,6 @@ function htmlVideo(v) {
           <span class="peq">${esc(v.canal)} · ${esc(v.duracion)} · ${esc(v.idioma)} · comprobado el ${new Date(v.comprobado).toLocaleDateString('es')}</span>
         </span>
       </a>
-      <p class="aviso-datos" data-video-caido hidden>Parece que este vídeo ya no está en YouTube.
-        <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(`${v.titulo} ${v.canal}`)}" target="_blank" rel="noopener">Buscar uno parecido</a></p>
       ${v.nota ? `<p class="peq" style="margin:10px 0 0">${md(v.nota)}</p>` : ''}
     </section>`;
 }

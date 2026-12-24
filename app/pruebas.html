@@ -115,6 +115,10 @@
       if (tema === teoria) prueba(`… sin el botón de las tablas ni nada que ejecutar`, !caja.querySelector('.boton-esquema, [data-ejecutar]'));
       if (tema === caso && pantalla === 'practica') prueba('… y dice qué paso es', /Paso 1 de 6 · Contar 0/.test(caja.textContent));
     }
+    const recuadros = async (video) => { const caja = document.createElement('div'); await pintarTema(caja, { ...teoria, video }, 'aprende', '1'); return caja.querySelectorAll('.tarjeta').length; };
+    const sinVideo = await recuadros(undefined);
+    prueba('Tema con el vídeo pendiente → no sale ningún recuadro', await recuadros({ pendiente: true }) === sinVideo);
+    prueba('Tema con vídeo → sale su recuadro', await recuadros({ titulo: 'V', canal: 'C', url: 'https://www.youtube.com/watch?v=A9TOuDZTPDU', duracion: '1:00', idioma: 'Español', comprobado: '2026-01-01' }) === sinVideo + 1);
   }
 
   // ---------- 1. El corrector, con casos conocidos ----------

@@ -30,8 +30,33 @@ export function pintarIndicadores() {
     <a class="indicador hoy" href="#/estadisticas" title="Ejercicios de hoy / objetivo diario (ver estadísticas)">
       <span class="anillo" style="--pct:${pct}"></span> <b>${hoy}</b>/${p.objetivo}<span class="solo-ancho">&nbsp;hoy</span>
     </a>
-    <a class="indicador" href="#/estadisticas" title="Estadísticas y ajustes" aria-label="Estadísticas y ajustes">📊</a>`;
+    <a class="indicador ajustes" href="#/estadisticas" title="Estadísticas y ajustes" aria-label="Estadísticas y ajustes">📊</a>
+    <button class="indicador" id="boton-modo" type="button"></button>`;
+  pintarBotonModo();
 }
+
+// ---------- Modo claro u oscuro ----------
+// El modo se guarda en <html data-modo="..."> y estilos.css cambia los colores. Al abrir la página lo pone index.html.
+const raiz = document.documentElement;
+function pintarBotonModo() {
+  const boton = document.getElementById('boton-modo');
+  const otro = raiz.dataset.modo === 'oscuro' ? 'claro' : 'oscuro';
+  boton.textContent = otro === 'claro' ? '☀️' : '🌙';
+  boton.title = `Cambiar a modo ${otro}`;
+  boton.setAttribute('aria-label', boton.title);
+}
+document.getElementById('indicadores').addEventListener('click', (e) => {
+  if (!e.target.closest('#boton-modo')) return;
+  raiz.dataset.modo = raiz.dataset.modo === 'oscuro' ? 'claro' : 'oscuro';
+  escribir('modo', raiz.dataset.modo);
+  pintarBotonModo();
+});
+// Si el dispositivo cambia de modo (por ejemplo, al anochecer) y no has elegido uno, la app lo sigue.
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+  if (leer('modo')) return;
+  raiz.dataset.modo = e.matches ? 'oscuro' : 'claro';
+  pintarBotonModo();
+});
 
 // ---------- Pantalla de inicio ----------
 async function pintarInicio() {
