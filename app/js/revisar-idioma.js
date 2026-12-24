@@ -3,6 +3,8 @@
 // soloTextos(tema) devuelve la "plantilla" de un tema: la forma que tiene que tener su archivo en inglés, con los textos
 // en español donde hay que traducir y null donde no hay nada que traducir (código, datos…).
 
+import { md } from './util.js';
+
 const conTexto = (s) => (typeof s === 'string' && /\p{L}{2,}/u.test(s.replace(/`[^`]*`/g, '')) ? s : null);
 const limpiar = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null
   && !(Array.isArray(v) && v.every((x) => x === null))));
@@ -67,7 +69,7 @@ export function revisar(tema, en) {
       if (n.length) problemas.push(`${donde}: cifras distintas (${n.join(' · ')})`);
       const resto = quedaEspanol(x);
       if (resto) problemas.push(`${donde}: parece que queda español ("${resto}")`);
-      if ((x.match(/\*\*/g) ?? []).length % 2) problemas.push(`${donde}: hay una negrita sin cerrar`);
+      if (md(x).replace(/<code>.*?<\/code>/gs, '').includes('**')) problemas.push(`${donde}: hay una negrita sin cerrar`);
     } else if (Array.isArray(es)) {
       if (!Array.isArray(x) || x.length !== es.length) { problemas.push(`${donde}: tiene ${x?.length ?? 0} elementos y tendría que tener ${es.length}`); return; }
       es.forEach((e, i) => mirar(e, x[i], `${donde}[${i}]`));
