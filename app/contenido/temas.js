@@ -16,9 +16,9 @@ export const ETAPAS = {
 
 export const TEMAS = [
   // ---------- SQL ----------
-  { id: 'sql-01', itinerario: 'sql', etapa: 1, tipo: 'teoria', titulo: 'Bases de datos relacionales', tituloEn: 'Relational databases', archivo: 'sql-01.js' },
-  { id: 'sql-02', itinerario: 'sql', etapa: 1, tipo: 'practica', titulo: 'SELECT y WHERE', tituloEn: 'SELECT and WHERE', archivo: 'sql-02.js' },
-  { id: 'sql-03', itinerario: 'sql', etapa: 1, tipo: 'practica', titulo: 'Ordenar, limitar, alias y DISTINCT', tituloEn: 'Sorting, limiting, aliases and DISTINCT', archivo: 'sql-03.js' },
+  { id: 'sql-01', itinerario: 'sql', etapa: 1, tipo: 'teoria', titulo: 'Bases de datos relacionales', tituloEn: 'Relational databases', archivo: 'sql-01.js', enIngles: true },
+  { id: 'sql-02', itinerario: 'sql', etapa: 1, tipo: 'practica', titulo: 'SELECT y WHERE', tituloEn: 'SELECT and WHERE', archivo: 'sql-02.js', enIngles: true },
+  { id: 'sql-03', itinerario: 'sql', etapa: 1, tipo: 'practica', titulo: 'Ordenar, limitar, alias y DISTINCT', tituloEn: 'Sorting, limiting, aliases and DISTINCT', archivo: 'sql-03.js', enIngles: true },
   { id: 'sql-04', itinerario: 'sql', etapa: 1, tipo: 'practica', titulo: 'Filtros con texto y nulos', tituloEn: 'Filtering text and nulls', archivo: 'sql-04.js' },
   { id: 'sql-05', itinerario: 'sql', etapa: 1, tipo: 'practica', titulo: 'Funciones y fechas', tituloEn: 'Functions and dates', archivo: 'sql-05.js' },
   { id: 'sql-06', itinerario: 'sql', etapa: 1, tipo: 'practica', titulo: 'Funciones de agregado', tituloEn: 'Aggregate functions', archivo: 'sql-06.js' },
