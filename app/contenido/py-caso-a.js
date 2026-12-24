@@ -467,7 +467,7 @@ print(f"Cuotas perdidas: {perdido} € al mes, el {parte} %")`,
         ['parte == 31.4', '`parte` tendría que valer 31.4: lo perdido entre la suma de las cuotas de **todos** los clientes, por 100.'],
       ],
       pistas: [
-        'Son tres preguntas: cuántos, cómo son y cuánto dinero. Para la tabla, mira el segundo ejemplo de Aprende: `agg` con un nombre para cada columna.',
+        'Son tres preguntas: cuántos, cómo son y cuánto dinero. Para la tabla, mira el segundo ejemplo de «El caso»: `agg` con un nombre para cada columna.',
         '`df.groupby("Churn").agg(clientes=("customerID", "count"), antiguedad=("tenure", "mean"), cuota=("MonthlyCharges", "mean")).round(1)`. El dinero: filtra `df["baja"] == 1` y suma `MonthlyCharges`.',
       ],
       explicacion: [
@@ -663,7 +663,7 @@ plt.show()`,
         ["any(eje == 'y' and abs(v - 26.3) < 0.05 for eje, v in _g(0).referencias)", 'Falta la línea horizontal de la media: `plt.axhline(y=media)`, antes de `plt.show()`.'],
       ],
       pistas: [
-        'Los dos porcentajes son la misma cuenta: agrupar y hacer la media de `baja`. Lo nuevo son los tramos: mira el primer ejemplo de Aprende y piensa qué pasa con el 0.',
+        'Los dos porcentajes son la misma cuenta: agrupar y hacer la media de `baja`. Lo nuevo son los tramos: mira el primer ejemplo de «El caso» y piensa qué pasa con el 0.',
         '`pd.cut(df["tenure"], bins=[-1, 12, 24, 48, 72], labels=nombres)`. Después, `(df.groupby("tramo", observed=True)["baja"].mean() * 100).round(1)`. La línea: `plt.axhline(y=media)`.',
       ],
       explicacion: [
@@ -759,7 +759,7 @@ plt.show()`,
         ['barata == 41.1 and cara == 40.6', '`barata` tendría que valer 41.1, y `cara`, 40.6. Es la media de `baja`, por 100, de los clientes de `fibra` a cada lado del corte.'],
       ],
       pistas: [
-        'Es la misma cuenta dos veces: primero con todos mezclados y después **dentro de cada tipo** de internet. El tercer ejemplo de Aprende hace justo eso.',
+        'Es la misma cuenta dos veces: primero con todos mezclados y después **dentro de cada tipo** de internet. El tercer ejemplo de «El caso» hace justo eso.',
         '`pd.crosstab(df["InternetService"], df["Churn"], values=df["MonthlyCharges"], aggfunc="mean").round(1)`. En la fibra: `fibra[fibra["MonthlyCharges"] <= corte]["baja"].mean() * 100`, y lo mismo con `>`.',
       ],
       explicacion: [

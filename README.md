@@ -1,6 +1,6 @@
 # SQL & Python practice app
 
-A browser-based app to **practise SQL and Python every day**, from zero to real-world analyst tasks. I built it on my own while studying the Master in Data Analytics for Business (UPF Barcelona School of Management), to practise beyond the classroom. The interface and the content are in **Spanish**.
+A browser-based app to **practise SQL and Python every day**, from zero to real-world analyst tasks. I built it on my own while studying the Master in Data Analytics for Business (UPF Barcelona School of Management), to practise beyond the classroom. The interface and the content are in **Spanish and English** (there is a button to switch); the names in the practice data stay in Spanish.
 
 **Live demo:** https://marc-acebedo.github.io/sql-python-practice/
 
@@ -11,7 +11,7 @@ A browser-based app to **practise SQL and Python every day**, from zero to real-
 - **Two learning paths, SQL and Python**, each split into topics that build on each other.
 - Every topic has the same structure: *what it is for* (a business use case), a short explanation in bullet points with runnable examples, 8–12 exercises at five levels (warm-up quiz, fill in the blanks, write from scratch, fix the bug, challenge), a cheat sheet and a final 5-question quiz.
 - Most exercises ask you to **write the code from scratch**, with increasing difficulty.
-- **Automatic correction with useful feedback**: instead of "wrong", the app explains what failed (*"your query returns 12 rows and it should return 9: check the filter"*). Error messages from PostgreSQL and Python are translated into plain Spanish, with a hint about what usually causes them.
+- **Automatic correction with useful feedback**: instead of "wrong", the app explains what failed (*"your query returns 12 rows and it should return 9: check the filter"*). Error messages from PostgreSQL and Python are explained in plain language, with a hint about what usually causes them.
 
 ![A corrected SQL exercise: your result next to the expected one, with the differences highlighted](docs/ejercicio-corregido.jpg)
 

@@ -200,7 +200,7 @@ print(f"Entre las cinco: {pct_cinco} %")`,
         ['pct_cinco == 95.3', '`pct_cinco` tendría que valer 95.3: los anuncios de las cinco primeras, entre los 811, por 100.'],
       ],
       pistas: [
-        'Son tres maneras de preguntar "¿hay algo raro?". Para la tercera, mira el segundo ejemplo de Aprende: hay que decir en qué columnas te fijas. Son 40, así que no las escribas: sácalas de `df.columns`.',
+        'Son tres maneras de preguntar "¿hay algo raro?". Para la tercera, mira el segundo ejemplo de «El caso»: hay que decir en qué columnas te fijas. Son 40, así que no las escribas: sácalas de `df.columns`.',
         '`otras = list(df.columns)` y `otras.remove("Total_applicants")`. Después, `df.duplicated(subset=otras).sum()`. Las empresas: `df["Company_Name"].value_counts()`, y su `.head(5).sum()` entre `df.shape[0]`.',
       ],
       explicacion: [
@@ -613,7 +613,7 @@ for titulo in de_ia["Designation"].unique():
         ['pct == 0.6', '`pct` tendría que valer 0.6: los 4 puestos entre los 706 anuncios, por 100.'],
       ],
       pistas: [
-        'Lee los títulos de la lista y busca dónde están las letras "ai" en cada uno. Después, mira el primer ejemplo de Aprende: la diferencia entre buscar en un texto y buscar en una lista de palabras.',
+        'Lee los títulos de la lista y busca dónde están las letras "ai" en cada uno. Después, mira el primer ejemplo de «El caso»: la diferencia entre buscar en un texto y buscar en una lista de palabras.',
         'La línea que falta es `palabras = titulo.upper().split()`, y el `return` busca en `palabras`. Si te quedan 3, falta el de la barra: `.replace("/", " ")` antes de `.split()`.',
       ],
       explicacion: [
@@ -722,7 +722,7 @@ print(f"No tienen columna: {sin_columna}")`,
         ["list(sin_columna) == ['SAP', '.NET', 'Oracle']", '`sin_columna` tendría que ser `["SAP", ".NET", "Oracle"]`. Pasa cada familia a mayúsculas y mira si **no** está en `df.columns`.'],
       ],
       pistas: [
-        'La función es la del tercer ejemplo de Aprende, con otras claves. El resumen es un `agg` con nombres, después de quitar "Otras". Para lo último, recorre `resumen.index` y pregunta por cada nombre.',
+        'La función es la del tercer ejemplo de «El caso», con otras claves. El resumen es un `agg` con nombres, después de quitar "Otras". Para lo último, recorre `resumen.index` y pregunta por cada nombre.',
         'En la función: `for clave in claves:`, `if clave in titulo:`, `return claves[clave]`. En `agg`: `empresas=("Company_Name", "nunique")` y `solicitudes=("Total_applicants", "median")`. Y `if nombre.upper() not in df.columns:`.',
       ],
       explicacion: [

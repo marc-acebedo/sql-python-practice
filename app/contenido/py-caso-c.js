@@ -622,7 +622,7 @@ print(candidatos.groupby("channel_type")["Youtuber"].count().sort_values(ascendi
         ["list(candidatos['vistas_video']) == sorted(candidatos['vistas_video'], reverse=True)", 'A `candidatos` le falta el orden: de más a menos `vistas_video`. Guarda el resultado de `sort_values`.'],
       ],
       pistas: [
-        'El orden importa: primero quién puede jugar (país y vídeos), después la división y al final el corte. Mira el primer ejemplo de Aprende: si divides antes de filtrar, un canal parado se cuela arriba.',
+        'El orden importa: primero quién puede jugar (país y vídeos), después la división y al final el corte. Mira el primer ejemplo de «El caso»: si divides antes de filtrar, un canal parado se cuela arriba.',
         '`df["Country"].isin(paises)` y `videos_30d >= 4`. Al guardar `activos`, añade `.copy()`, porque le vas a crear una columna. El nombre del líder: `activos.loc[activos["views_30d"].idxmax()]["Youtuber"]`.',
       ],
       explicacion: [
@@ -828,7 +828,7 @@ plt.show()`,
         ["tabla.iloc[0]['canal'] == 'Vaivén Lecciones'", 'Al ordenar `tabla` por `coste_normal`, el primero tendría que ser Vaivén Lecciones. ¿Has guardado el resultado de `sort_values`?'],
       ],
       pistas: [
-        'Primero resume los meses, para tener una fila por canal, y después une. Es el segundo ejemplo de Aprende. Para el gráfico, un bucle con los dos nombres: en cada vuelta, filtra y dibuja una línea.',
+        'Primero resume los meses, para tener una fila por canal, y después une. Es el segundo ejemplo de «El caso». Para el gráfico, un bucle con los dos nombres: en cada vuelta, filtra y dibuja una línea.',
         '`meses.groupby("canal").agg(normal=("vistas_video", "median")).reset_index()`. En el bucle: `suyo = meses[meses["canal"] == canal]` y `plt.plot(suyo["mes"], suyo["vistas_video"], label=canal)`. El `plt.legend()`, después del bucle.',
       ],
       explicacion: [
@@ -941,7 +941,7 @@ print(planes)`,
         ["[float(n) for n in planes['coste_mil']] == [14.7, 34.3]", '`coste_mil` tendría que ser 14.7 y 34.3: el gasto del plan entre **sus** vistas, por 1000. No es la media de los costes de cada canal.'],
       ],
       pistas: [
-        'La función es la del tercer ejemplo de Aprende, pero recibe una tabla. No ordena nada: el orden se lo das tú al llamarla, y por eso sirve para los dos planes.',
+        'La función es la del tercer ejemplo de «El caso», pero recibe una tabla. No ordena nada: el orden se lo das tú al llamarla, y por eso sirve para los dos planes.',
         '`for canal, precio in zip(ordenada["canal"], ordenada["precio"]):`. Dentro: `if precio <= dinero:`, el `append` y la resta. Para los totales de un plan: `tabla[tabla["canal"].isin(lista)]`, y sumas `precio` y `normal`.',
       ],
       explicacion: [

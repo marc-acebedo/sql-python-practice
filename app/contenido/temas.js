@@ -65,7 +65,7 @@ export const TEMAS = [
   { id: 'py-26', itinerario: 'python', etapa: 2, tipo: 'practica', titulo: 'Primer modelo de Machine Learning', tituloEn: 'Your first Machine Learning model', archivo: 'py-26.js', enIngles: true },
   { id: 'py-27', itinerario: 'python', etapa: 2, tipo: 'teoria', titulo: 'KPIs e implantación de IA', tituloEn: 'KPIs and rolling out AI', archivo: 'py-27.js', enIngles: true },
   { id: 'py-caso-a', itinerario: 'python', etapa: 3, tipo: 'caso', titulo: 'EDA completo: Telco Customer Churn', tituloEn: 'Full EDA: Telco Customer Churn', archivo: 'py-caso-a.js', enIngles: true },
-  { id: 'py-caso-b', itinerario: 'python', etapa: 3, tipo: 'caso', titulo: 'Ofertas de LinkedIn', tituloEn: 'LinkedIn job posts', archivo: 'py-caso-b.js' },
-  { id: 'py-caso-c', itinerario: 'python', etapa: 3, tipo: 'caso', titulo: 'Canales de YouTube', tituloEn: 'YouTube channels', archivo: 'py-caso-c.js' },
-  { id: 'py-caso-e', itinerario: 'python', etapa: 3, tipo: 'caso', titulo: 'Detección de cáncer de mama', tituloEn: 'Breast cancer detection', archivo: 'py-caso-e.js' },
+  { id: 'py-caso-b', itinerario: 'python', etapa: 3, tipo: 'caso', titulo: 'Ofertas de LinkedIn', tituloEn: 'LinkedIn job posts', archivo: 'py-caso-b.js', enIngles: true },
+  { id: 'py-caso-c', itinerario: 'python', etapa: 3, tipo: 'caso', titulo: 'Canales de YouTube', tituloEn: 'YouTube channels', archivo: 'py-caso-c.js', enIngles: true },
+  { id: 'py-caso-e', itinerario: 'python', etapa: 3, tipo: 'caso', titulo: 'Detección de cáncer de mama', tituloEn: 'Breast cancer detection', archivo: 'py-caso-e.js', enIngles: true },
 ];
