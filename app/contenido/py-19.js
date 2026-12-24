@@ -31,6 +31,7 @@ export default {
     ],
     operadoresTitulo: 'Qué hacer con un hueco, según el tipo de dato',
     operadoresColumnas: ['Tipo de dato', 'Lo normal'],
+    operadoresTexto: true, // la tabla lleva palabras, no solo código: también se traducen
     operadores: [
       { op: 'Número, sin valores raros', significa: 'Rellenar con la **media**', ejemplo: 'La altura' },
       { op: 'Número, con valores raros', significa: 'Rellenar con la **mediana**: los raros no la mueven', ejemplo: 'El sueldo' },

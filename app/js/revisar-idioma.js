@@ -10,7 +10,7 @@ const textos = (lista) => lista?.map(conTexto);
 const segundos = (lista) => lista?.map((par) => (Array.isArray(par) ? conTexto(par[1]) : null)); // [código, texto]
 
 export function soloTextos(tema) {
-  const ex = tema.explicacion, teoria = tema.tipo === 'teoria';
+  const ex = tema.explicacion, tablaDeTexto = tema.tipo === 'teoria' || ex.operadoresTexto;
   const video = (v) => (!v || v.pendiente ? null : limpiar({ duracion: conTexto(v.duracion?.replace(/\bmin\b/, '')) && v.duracion, nota: conTexto(v.nota) }));
   return limpiar({
     aviso: conTexto(tema.aviso),
@@ -22,7 +22,7 @@ export function soloTextos(tema) {
       sintaxis: ex.sintaxis?.map((s) => conTexto(s.nota)),
       operadoresTitulo: conTexto(ex.operadoresTitulo),
       operadoresColumnas: textos(ex.operadoresColumnas),
-      operadores: ex.operadores?.map((o) => (teoria ? [conTexto(o.significa), conTexto(o.ejemplo), conTexto(o.op)] : conTexto(o.significa))),
+      operadores: ex.operadores?.map((o) => (tablaDeTexto ? [conTexto(o.significa), conTexto(o.ejemplo), conTexto(o.op)] : conTexto(o.significa))),
       ejemplos: ex.ejemplos?.map((e) => limpiar({ titulo: conTexto(e.titulo), comentarios: textos(e.comentarios),
         minireto: e.minireto && limpiar({ pregunta: conTexto(e.minireto.pregunta), respuesta: conTexto(e.minireto.respuesta) }) })),
       erroresTipicos: textos(ex.erroresTipicos),

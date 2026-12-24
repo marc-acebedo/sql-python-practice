@@ -29,6 +29,7 @@ export default {
     ],
     operadoresTitulo: 'Las piezas del beneficio, con el pedido 10250 de ejemplo',
     operadoresColumnas: ['Pieza', 'Cómo se calcula', 'Pedido 10250'],
+    operadoresTexto: true, // la tabla lleva palabras, no solo código: también se traducen
     operadores: [
       { op: 'ventas', significa: '`quantity * D.unit_price * (1 - discount)`: lo que pagó el cliente.', ejemplo: '1552.60' },
       { op: 'por precio', significa: '`quantity * (P.unit_price - D.unit_price)`: lo que se pierde por cobrar menos que el catálogo.', ejemplo: '454.25' },

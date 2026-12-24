@@ -31,6 +31,7 @@ export default {
     ],
     operadoresTitulo: 'Falta un dato: qué pones',
     operadoresColumnas: ['Método', 'Qué hace', 'Cuándo'],
+    operadoresTexto: true, // la tabla lleva palabras, no solo código: también se traducen
     operadores: [
       { op: 'interpolate()', significa: 'Una línea recta entre los dos vecinos', ejemplo: 'Cambia poco a poco' },
       { op: 'ffill()', significa: 'Repite el último conocido', ejemplo: 'Vale hasta que cambia' },

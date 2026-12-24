@@ -27,6 +27,7 @@ export default {
     ],
     operadoresTitulo: 'Los días de un pedido, con el 10777 de ejemplo',
     operadoresColumnas: ['Dato', 'Qué es', 'Pedido 10777'],
+    operadoresTexto: true, // la tabla lleva palabras, no solo código: también se traducen
     operadores: [
       { op: 'order_date', significa: 'El día en que el cliente hizo el pedido.', ejemplo: '1997-12-15' },
       { op: 'shipped_date', significa: 'El día en que salió del almacén. Vacía (`NULL`) si aún no ha salido.', ejemplo: '1998-01-21' },

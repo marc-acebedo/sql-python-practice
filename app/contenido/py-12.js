@@ -33,6 +33,7 @@ export default {
     ],
     operadoresTitulo: 'En SQL y en pandas',
     operadoresColumnas: ['Escribes', 'Qué te da'],
+    operadoresTexto: true, // la tabla lleva palabras, no solo código: también se traducen
     operadores: [
       { op: 'df["x"].isnull()', significa: '`True` donde hay un hueco. Es el `IS NULL`', ejemplo: 'df[df["x"].isnull()]' },
       { op: 'df["x"].count()', significa: 'cuántos datos hay, sin contar los huecos. Es `COUNT(x)`', ejemplo: '52' },

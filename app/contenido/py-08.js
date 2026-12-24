@@ -30,6 +30,7 @@ export default {
     ],
     operadoresTitulo: 'Cuatro formas de mezclar texto y variables',
     operadoresColumnas: ['Forma', 'Cómo funciona'],
+    operadoresTexto: true, // la tabla lleva palabras, no solo código: también se traducen
     operadores: [
       { op: 'Comas', significa: 'la que has usado hasta ahora; pone un espacio entre cada cosa, y solo sirve en el `print`', ejemplo: 'print("Hola", nombre)' },
       { op: 'f-string', significa: 'la más cómoda: la variable va en su sitio, y admite cuentas dentro de las llaves', ejemplo: 'f"Hola {nombre}"' },

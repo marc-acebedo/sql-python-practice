@@ -32,6 +32,7 @@ export default {
     ],
     operadoresTitulo: 'Qué es cada cosa y cuándo la quieres',
     operadoresColumnas: ['Nombre', 'Qué es', 'Cuándo'],
+    operadoresTexto: true, // la tabla lleva palabras, no solo código: también se traducen
     operadores: [
       { op: 'Accuracy', significa: 'Aciertos entre el total', ejemplo: 'Clases parecidas' },
       { op: 'Precisión', significa: '`VP / (VP + FP)`: avisos que eran de verdad', ejemplo: 'Una falsa alarma sale cara' },

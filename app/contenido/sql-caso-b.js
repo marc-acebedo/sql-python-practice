@@ -27,6 +27,7 @@ export default {
     ],
     operadoresTitulo: 'Las medidas del caso, con Margaret de ejemplo',
     operadoresColumnas: ['Medida', 'Cómo se calcula', 'Margaret'],
+    operadoresTexto: true, // la tabla lleva palabras, no solo código: también se traducen
     operadores: [
       { op: 'pedidos', significa: '`COUNT(*)` en `orders`: una fila por pedido.', ejemplo: '156' },
       { op: 'clientes', significa: '`COUNT(DISTINCT customer_id)`: cada cliente, una vez.', ejemplo: '75' },

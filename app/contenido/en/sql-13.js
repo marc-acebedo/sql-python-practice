@@ -1,0 +1,153 @@
+// SQL 13 in English: only the texts. The rest (code, data, correct answers) comes from ../sql-13.js.
+export default {
+  paraQue: "Management asks for the top 3 products of **each** category, and customer service, for each buyer's **latest** order. With `ORDER BY` and `LIMIT` you only get one top for the whole table. With a **ranking** you number the rows inside each group, without losing the detail of any. It's one of the things analysts use most at work, and an interview classic.",
+  explicacion: {
+    bullets: [
+      "A **window function** works something out by looking at several rows, but it **doesn't merge them**: each row is still there, with one more column.",
+      "That's the difference from `GROUP BY`, which **squashes** each group into a single row.",
+      "You recognise it by the `OVER( … )`. Inside you say **which rows it looks at** and **in what order**.",
+      "`ORDER BY` inside the `OVER`: who goes first. With `DESC`, the highest value takes position 1.",
+      "`PARTITION BY` inside the `OVER`: the ranking **starts again at 1** in each group. If you leave it out, there's a single ranking for the whole table.",
+      "`ROW_NUMBER()`, `RANK()` and `DENSE_RANK()` have **empty** brackets. They only differ in **ties**.",
+      "The `ORDER BY` in the `OVER` hands out the positions, but it **doesn't sort the result**. For that, another `ORDER BY` at the end of the query.",
+      "Positions are worked out **after** the `WHERE`. To keep the top 3, put the ranking in a **CTE** and the filter outside.",
+    ],
+    sintaxis: ["The usual columns. No row is lost.", "The function that gives the positions. The brackets are empty.", "Opens the window: this is where you explain how to hand out the positions.", "A separate ranking for each city. It's optional, and goes before the `ORDER BY`.", "The highest amount, position 1.", "Closes the window and names the new column.", "The table."],
+    operadoresTitulo: "The three functions, with two tied in second place",
+    operadoresColumnas: ["Function", "What it does in a tie"],
+    operadores: ["Never repeats: each row, a different number. For **numbering** or keeping **just one** row.", "Repeats the position and then **skips**. Like at the Olympics: two silvers and no bronze.", "Repeats the position and **doesn't skip**. For counting price levels, for example."],
+    ejemplos: [
+      {
+        titulo: "A ranking for the whole table",
+        comentarios: ["You get all **10 rows** of the table, each with its position. With a `GROUP BY` you'd have lost the detail.", "Irene Zubia and Sara Ibáñez tie at 900: both are **third**, and the next one, Marina Soler, is fifth.", "The last `ORDER BY` is only there to make it easy to read. There you can use the alias `puesto`."],
+        minireto: { pregunta: "Write `PARTITION BY ciudad` inside the `OVER`, before the `ORDER BY`. How many position 1s will there be?", respuesta: "**Two**, one per city: Leire Goñi in Bilbao (1500) and Teo Barrios in Valencia (1600)." },
+      },
+      {
+        titulo: "The three functions, side by side",
+        comentarios: ["Look at the two 900s in Bilbao: `ROW_NUMBER` gives them **2 and 3**; the other two functions, **2 and 2**.", "And now the next row, the 600 one: `RANK` skips to **4** and `DENSE_RANK` carries on with **3**.", "When they reach Valencia, all three start again at 1: that's the `PARTITION BY`."],
+        minireto: { pregunta: "In all three, change `ORDER BY importe DESC` to `ORDER BY importe DESC, cliente`. What happens to the three columns?", respuesta: "They become **the same**. Breaking ties by name means there are no ties left, and without ties the three functions do the same." },
+      },
+      {
+        titulo: "Keeping the first of each group: ranking in a CTE",
+        comentarios: ["**Step 1:** the CTE gives the 77 products their position, category by category.", "**Step 2:** outside, `puesto` is already a normal column and can be filtered. **8** are left, one per category.", "With `MAX(unit_price)` and `GROUP BY category_id` you'd know the highest price, but **not the name** of the product."],
+        minireto: { pregunta: "Change `puesto = 1` to `puesto <= 2`. How many rows come out?", respuesta: "**16**: two for each of the 8 categories. For a top 10 you'd only have to change that number." },
+      },
+      {
+        titulo: "A ranking of totals: GROUP BY and window together",
+        comentarios: ["The `GROUP BY` works first: one row per employee, with their total. **Then** the positions are handed out among those 9 rows.", "That's why `COUNT(*)` goes inside the `OVER`: it sorts by the total.", "Peacock has 156 orders and is in the lead; Buchanan, with 42, closes the list."],
+        minireto: { pregunta: "Inside the `OVER`, change `COUNT(*)` to `pedidos`. Will it work?", respuesta: "No: the aliases of the `SELECT` don't exist there yet. Either you repeat the `COUNT(*)`, or you work out `pedidos` first in a CTE." },
+      },
+    ],
+    erroresTipicos: [
+      "Filtering the position in the same `SELECT` (`WHERE puesto <= 3`). It gives an error: the `WHERE` goes before the ranking. Use a CTE.",
+      "Forgetting the `PARTITION BY`: you get a single ranking for the whole table, with no error to warn you.",
+      "Using `ROW_NUMBER` when ties matter: one of the tied rows is left out of the top, and you don't decide **which**.",
+      "Putting the `ORDER BY` before the `PARTITION BY` inside the `OVER`. First it's split into groups and then sorted.",
+    ],
+  },
+  videos: [{ nota: "It uses MySQL; window functions are written the same in PostgreSQL. The part on sums and running totals belongs to the next topic." }],
+  ejercicios: {
+    e1: {
+      enunciado: "The Bilbao shop sorts its orders by amount to decide which to prepare first. Look at the table and the query. Which position does **Pablo Otero**, the one with 600, get?",
+      opciones: [
+        [null, "The two 900 orders share position 2. `RANK` skips 3, so Pablo Otero is 4: there are **three** orders ahead."],
+        [null, "`DENSE_RANK` would give that, as it leaves no gaps. `RANK` counts how many are ahead, and there are three."],
+        [null, "Position 2 is for the two 900 orders, which tie."],
+        [null, "There are only three orders ahead: one of 1500 and two of 900. Position 5 is for the 400 one."],
+      ],
+    },
+    e2: {
+      enunciado: "Customer service is going to call each buyer to ask about their **latest** order: one call per customer and not one more. Some placed **two orders on that same day**. You're going to sort by date and keep position 1. Which function guarantees **a single row** per customer?",
+      opciones: [
+        [null, "It never repeats a number, so there's only one 1 per customer. And if you add the order number to the `ORDER BY`, you also decide which one stays."],
+        [null, "The two orders from the same day would tie in position 1 and that customer would get two calls."],
+        [null, "It also repeats the position in ties: you'd get two rows with a 1. It only differs from `RANK` in what comes next."],
+        [null, "It counts rows, it doesn't number them. You'd know how many orders each customer has, but not which is the latest."],
+      ],
+    },
+    e3: {
+      contexto: "Marketing wants to send each customer a voucher on their **fifth order**. For that you need to know what number each order is.",
+      enunciado: "Number the orders **of each customer** in `orders`: the first one they placed is 1, the next one 2, and with another customer it starts again. If they placed two on the same day, the one with the lower `order_id` goes first. Complete the query.",
+      pistas: ["In order, you need: the function that numbers without repeating, the word that opens the window, what separates the groups and what decides who goes first.", "The last two gaps are **two words** each, and both end in `BY`."],
+      explicacion: ["The customer, the order and its date.", "`ROW_NUMBER` numbers, `PARTITION BY customer_id` starts again with each customer and `ORDER BY order_date, order_id` puts them from oldest to most recent.", "You get all **830** orders, none is lost. ALFKI reaches 6 and SAVEA, 31."],
+      errores: ["Writing `PARTITION BY order_id`: each order would be its own group, and they'd all get a 1."],
+    },
+    e4: {
+      enunciado: "Logistics will check the transport invoices for **Spain** by hand and wants to start with the most expensive. From `orders`, with `ship_country` equal to `Spain`, get `order_id`, `freight` and `puesto` (1, for the highest freight). Show the list **from position 1 to the last**.",
+      pistas: ["It's a single ranking for the whole list, so you don't need `PARTITION BY`. The country filter is a normal `WHERE`.", "`RANK() OVER(ORDER BY freight DESC) AS puesto`. And at the end of the query, another `ORDER BY` to show it sorted."],
+      explicacion: ["The order and what it cost to ship.", "The highest freight, position 1. With no ties, the three functions would give the same.", "The orders.", "It filters **before** handing out the positions: the ranking is only among orders from Spain.", "Sorts what you see. There are 23 orders, and the **top 3** add up to 380 of the 862 in freight: 44%. Checking three invoices covers almost half the spending."],
+      errores: ["Trusting the `ORDER BY` in the `OVER` to sort the result too. Sometimes it matches, but PostgreSQL doesn't guarantee it."],
+    },
+    e5: {
+      contexto: "The warehouse has room for just one lorry a day and wants to know, in each category, **which product is most urgent to restock**.",
+      enunciado: "Make a ranking of products **within each category**, from the one with the **fewest** units (`units_in_stock`) to the one with the most. If two have the same, they share a position, and the next one gets the number that follows, **without gaps**. Get `category_name` (in `categories`), `product_name`, `units_in_stock` and `urgencia`.",
+      pistas: ['"Within each category" is the `PARTITION BY`. "Without gaps" tells you which of the three functions to use. And think about who has to be number 1.', "`DENSE_RANK() OVER(PARTITION BY P.category_id ORDER BY P.units_in_stock)`, without `DESC`. The category's name comes with a `JOIN` to `categories`."],
+      explicacion: ["The category, the product and what's left.", "One ranking per category. Without `DESC`, 1 is the one with the least. In a tie it repeats the position and doesn't skip.", "The 77 products.", "For the category's name.", "The shared key. In meat there are **three** products at 0, all three in position 1, and Tourtière, with 21, is 2. With `RANK` it would be 4. Before ordering anything, check whether they're still on sale: those three are withdrawn."],
+      errores: ["Using `RANK`: in drinks, sweets, dairy and meat there are ties, and the positions skip.", "Adding `DESC`: number 1 would be the product with a full warehouse."],
+    },
+    e6: {
+      contexto: "A shipment of 150 can be cheap in one country and very expensive in another. Finance wants to complain to the carriers, starting in each country with the order that **goes furthest over the norm**.",
+      enunciado: "With a CTE, work out the average `freight` of each `ship_country`. Then get `ship_country`, `order_id`, `exceso` (the order's `freight` minus the average of **its** country, with 2 decimals) and `puesto`: a ranking by country where **1 is the one furthest over**. Ties share a position and there are no gaps.",
+      pistas: ["The CTE has one row per country with its `AVG(freight)`. Join it to `orders` by `ship_country` and you can subtract.", "Inside the `OVER` you can sort by a calculation: `ORDER BY O.freight - M.media DESC`. The alias `exceso` doesn't work there."],
+      explicacion: ["First step: the norm in each country.", "The country and its average freight.", "All the orders.", "One row per country: 21.", "End of the CTE.", "Each order, one by one.", "How far it goes over the average. If negative, it cost less than the norm.", "The **largest** excess, position 1. The subtraction is repeated because the alias doesn't exist inside the `OVER`.", "The orders.", "Next to each one…", "…its country's average. In Portugal the winner is 11007: it cost 152.74 more than the norm. The second is only 39.50 over."],
+      errores: ["Leaving the `ORDER BY` without `DESC`: position 1 would be the country's cheapest shipment."],
+    },
+    e7: {
+      enunciado: "HR wants to see how each employee's position changes from one year to the next, according to the **orders** they handle. Get `anio` (from `order_date`), `last_name` (in `employees`), `pedidos` and `puesto`: a **separate ranking for each year**, with 1 for whoever has the most orders. If two tie, they share a position and the next number **is skipped**.",
+      pistas: ["Two steps. First, a CTE with one row per year and employee, and their orders. Then, the ranking on that table, which starts again each year.", "CTE: `EXTRACT(YEAR FROM order_date) AS anio, employee_id, COUNT(*) AS pedidos`. Outside: `RANK() OVER(PARTITION BY P.anio ORDER BY P.pedidos DESC)`."],
+      explicacion: ["First step: counting.", "The year, the employee and how many orders they handled.", "The orders.", "One row per year and employee: 27.", "End of the CTE. From here on, `anio` and `pedidos` are normal columns and work inside the `OVER`.", "What HR will see.", "One ranking per year. In 1996, Buchanan and King tie at 7 and the next one is 9.", "The temporary table.", "For the last name.", "Peacock is number 1 all three years. Fuller goes up from 5 to 3, and Callahan goes down from 3 to 5. The **position** can be compared even though 1998 ends in May; the number of orders can't."],
+      errores: ["Forgetting the `PARTITION BY`: 1997 is the only complete year and its employees would take almost all the top positions."],
+    },
+    e8: {
+      enunciado: "The team for **France** is going to call each customer about their **latest order**, to find out if it arrived safely and if they want to order again. Get **one row per customer** with `company_name` (in `customers`, with `country` equal to `France`), `order_id` and `order_date`. If they placed two orders on the last day, keep the one with the higher `order_id`.",
+      pistas: ["Number each customer's orders, from newest to oldest, inside a CTE. Outside, keep number 1.", "Inside the `OVER` there are two columns in the sort: `ORDER BY O.order_date DESC, O.order_id DESC`. The second breaks the tie between orders on the same day."],
+      explicacion: ["First step: numbering the orders.", "What the caller needs.", "For each customer, the most recent order gets the 1. With the same date, the higher `order_id` wins.", "The orders.", "For the name and the country.", "The shared key.", "Only the customers from France.", "End of the CTE.", "There's no need to show the position any more.", "The numbered list.", "**10** customers are left. La corne d'abondance placed two orders on 24 March and comes out only once, with 10973. Vins et alcools Chevalier hasn't bought since November: that call is the most urgent."],
+      errores: ["Using `RANK` sorting only by date: La corne d'abondance comes out twice.", "Writing `MAX(order_date)` with `GROUP BY`: you have the date, but not the order number."],
+    },
+    e9: {
+      enunciado: "Purchasing is negotiating with the shippers and wants to have the **3 most expensive shipments of each one** ready. The ranking is well thought out, but the query gives an error. Run it, read the message and fix it: at what point are the positions worked out? The same 4 columns have to come out.",
+      pistas: ["The `WHERE` runs before the `SELECT`: when it filters, the `puesto` column doesn't exist yet. You need two steps.", "Put the whole query, except the `WHERE`, in `WITH ranking AS ( … )`. Then, `SELECT … FROM ranking WHERE puesto <= 3`."],
+      explicacion: ["**The fix:** the ranking, inside a CTE.", "The shipper, the order and its freight.", "One ranking per shipper. It was fine.", "The orders.", "For the shipper's name.", "The shared key.", "End of the CTE: `puesto` has already been worked out.", "The columns the task asks for.", "The temporary table.", "Now you can filter. You get **9** shipments, 3 per shipper. The most expensive is Federal Shipping's (1007.64), and all three of United Package's are above 800: there's more to negotiate there."],
+      errores: ["Changing the `WHERE` to `LIMIT 3`: you get 3 rows in total, not 3 for each shipper."],
+    },
+    e10: {
+      enunciado: "The Christmas catalogue includes, from each category, the products with the **4 highest prices**. The query gives no error, but the drinks manager complains: they have **four** drinks at 18 and only one appears in the list. Look at the table. What does the function do with ties? Fix it so they all get in.",
+      pistas: ["`ROW_NUMBER` gives the four drinks at 18 the numbers 4, 5, 6 and 7. Which ones pass the filter?", "You only have to change the name of the function, to one that gives the **same** position to the ones that cost the same."],
+      explicacion: ["The CTE was well set up.", "The columns of the catalogue.", '**The fix.** The four drinks at 18 share position 4. As the task asks for "the 4 prices", the function that counts distinct prices is `DENSE_RANK`.', "The 77 products.", "End of the CTE.", "What gets printed.", "The temporary table.", "It goes from 32 products to **35**. With `RANK` you get the same here, because the tie is right at the last position; with a tie higher up, they'd give different lists."],
+      errores: ["Raising the filter to `puesto <= 7`: the drinks get in, but so do extra products in the other categories."],
+    },
+    e11: {
+      contexto: "The finance director suspects that some employees **close sales by giving discounts**. If you compare the euros given away, whoever sells most always looks bad. The fair way is to look at **what part of what they sell** each one gives away.",
+      enunciado: "For each employee, work out what they would have charged without discounts (`bruto`: the sum of `quantity * unit_price`) and what they have discounted (the sum of `quantity * unit_price * discount`), with `order_details`. Get `last_name`, `bruto` (rounded **with no decimals**), `pct_descuento` (the discounted amount divided by the gross, from 0 to 100 and with 2 decimals) and `puesto` (1, for the one who discounts the highest percentage), from position 1 to the last.",
+      pistas: ["First, a CTE with **one row per employee**: `order_details` joined to `orders`, and two sums, the gross and the discounted amount.", "Outside, join the CTE to `employees` for the last name. The percentage is `V.descontado / V.bruto * 100`, and that same division goes inside the `OVER(ORDER BY … DESC)`."],
+      explicacion: ["First step: each employee's two sums.", "Who handled the order.", "What they would have charged without discounts.", "What they've given away. `discount` is 0.05, 0.10…", "The order lines.", "To know whose each order is.", "The shared key.", "One row per employee: 9.", "End of the CTE.", "The employee.", "`ROUND` without a second number removes the decimals.", "Out of every €100, how much they give away.", "It sorts by the percentage, not by the euros.", "The sums.", "For the last name.", "The shared key.", "King discounts **11.84%**; the rest, between 4.81 and 8.97. In euros, the one who gives away the most is Peacock (17297), but that's from selling the most: by percentage, Peacock is third. **What you'd tell the finance director:** talk to King before jumping to conclusions. They may be handling the customers who already had an agreed discount."],
+      errores: ["Sorting by the euros discounted: Peacock comes out first, and that's unfair.", "Averaging `discount` with `AVG`: a 25% on a €10 line would weigh the same as on a 10000 one."],
+    },
+    e12: {
+      contexto: "The warehouse has few shelves next to the loading door, and wants to put what moves most there. As each category is stored in its own area, an overall top is no use: you need the **top 3 of each one**. What counts here is the boxes picked, not the money.",
+      enunciado: "With the orders from **1997**, get the 3 products with the most **units** sold (`quantity`) in each category: `category_name`, `product_name`, `unidades` and `puesto`. If two tie for the last position, **both** have to get in.",
+      pistas: ["Three steps: 1) each product's units in 1997; 2) its position within the category; 3) keep positions 1 to 3. The first two go in CTEs.", "The first step joins `orders` (the date), `order_details` (`quantity`) and `products` (the category). In the second, `RANK() OVER(PARTITION BY U.category_id ORDER BY U.unidades DESC)`: ties get in."],
+      explicacion: ["Step 1: counting units.", "Each product, its category and how many were sold.", "The date is here.", "Here, the quantity.", "The shared key.", "Here, the category.", "The shared key.", "Just one year, and a complete one.", "One row per product: 77.", "Comma: another CTE is coming.", "Step 2: the positions.", "What's going to be shown.", "One ranking per category. Ties share a position.", "Reads the previous CTE.", "For the category's name.", "The shared key.", "The last one, no comma.", "Step 3: the result.", "The table with the positions.", "You get **25** and not 24: Gula Malacca and Sirop d'érable tie at 396 in condiments. **What you'd tell the warehouse:** those 25 products, a third of the catalogue, are half the units that move (12843 of 25489). With them next to the door, half of what gets picked is close at hand."],
+      errores: ["Using `ROW_NUMBER`: you get 24 rows and one of the two tied condiments disappears without warning.", "Counting lines with `COUNT(*)` instead of adding up `quantity`: a line can have 1 unit or 100."],
+    },
+  },
+  chuleta: {
+    bullets: [
+      "Ranking: `RANK() OVER(PARTITION BY grupo ORDER BY valor DESC) AS puesto`.",
+      "A window **adds a column** and keeps every row. `GROUP BY` squashes them.",
+      "`PARTITION BY`: starts again at 1 in each group. Without it, a single ranking for everything.",
+      "Ties: `ROW_NUMBER` **1, 2, 3, 4** · `RANK` **1, 2, 2, 4** · `DENSE_RANK` **1, 2, 2, 3**.",
+      "A single row per group (the latest order): `ROW_NUMBER` with another column in the `ORDER BY` to break ties.",
+      "Top N of each group: ranking in a **CTE** and, outside, `WHERE puesto <= 3`. Never in the same `SELECT`.",
+      "Ranking of totals: `RANK() OVER(ORDER BY COUNT(*) DESC)` with its `GROUP BY`. Aliases don't work inside the `OVER`.",
+      "The `ORDER BY` in the `OVER` hands out positions. To **see** the list sorted, another one at the end.",
+    ],
+  },
+  test: [
+    { pregunta: "The `products` table has 77 products in 8 categories. How many rows does a `SELECT` with `RANK() OVER(PARTITION BY category_id ORDER BY unit_price DESC)` return, without `WHERE` or `GROUP BY`?", explicacion: "A window function doesn't merge rows: each product stays in its own, with its position next to it. You'd get the 8 rows with a `GROUP BY category_id`." },
+    { pregunta: "Look at each city's orders. How many rows does this query return?", explicacion: "Three get in for Bilbao: the 1500 one and the **two** at 900, which share position 2. For Valencia, two: 1600 and 800. With `ROW_NUMBER` there would have been 4." },
+    { pregunta: "Four products cost 50, 40, 40 and 30. The positions come out as 1, 2, 2 and 4. Which function was used?", opciones: ["RANK", "DENSE_RANK", "ROW_NUMBER", "Any of the three"], explicacion: "`RANK` repeats the position in the tie and then skips: the one at 30 has three ahead of it, so it's 4. `DENSE_RANK` would give 1, 2, 2, 3 and `ROW_NUMBER`, 1, 2, 3, 4." },
+    { pregunta: "You want each customer's 3 orders with the highest amount. Where does the condition `puesto <= 3` go?", opciones: ["In the WHERE of the query that reads the ranking CTE", "In the WHERE of the same query that works out the ranking", "In the HAVING of the same query that works out the ranking", "Inside the OVER, after the ORDER BY"], explicacion: "The `WHERE` and the `HAVING` are worked out before the windows, when there are no positions yet. That's why the ranking goes in a CTE (or in a subquery) and the filter, outside." },
+    { pregunta: "You write `RANK() OVER(ORDER BY freight DESC)` and don't add any other `ORDER BY`. What's certain?", opciones: ["The positions are right, but the rows can come out in any order", "The rows always come out from position 1 to the last", "It gives an error: the final ORDER BY is missing", "Every row has position 1"], explicacion: "The `ORDER BY` in the `OVER` only hands out the positions. If the list has to be shown sorted, add `ORDER BY puesto` at the end of the query." },
+  ],
+};

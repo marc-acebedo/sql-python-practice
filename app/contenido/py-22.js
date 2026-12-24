@@ -31,6 +31,7 @@ export default {
     ],
     operadoresTitulo: 'Cuál uso',
     operadoresColumnas: ['Situación', 'Qué va mejor'],
+    operadoresTexto: true, // la tabla lleva palabras, no solo código: también se traducen
     operadores: [
       { op: 'Un ranking de 0 a 100', significa: '**Normalizar**: el resultado tiene un suelo y un techo', ejemplo: 'Puntuar proveedores' },
       { op: 'Hay que estar entre 0 y 1', significa: '**Normalizar**', ejemplo: 'Lo pide el modelo' },

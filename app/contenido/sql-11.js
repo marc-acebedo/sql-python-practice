@@ -29,6 +29,7 @@ export default {
     ],
     operadoresTitulo: '¿Qué devuelve la de dentro? Según eso, va en un sitio o en otro',
     operadoresColumnas: ['La de dentro devuelve', 'Dónde se pone'],
+    operadoresTexto: true, // la tabla lleva palabras, no solo código: también se traducen
     operadores: [
       { op: 'un valor', significa: 'WHERE o HAVING, con = > <', ejemplo: 'WHERE Edad > (SELECT AVG(Edad) …)' },
       { op: 'una lista', significa: 'WHERE, con IN o NOT IN', ejemplo: 'WHERE customer_id IN (SELECT customer_id …)' },

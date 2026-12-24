@@ -30,6 +30,7 @@ export default {
     ],
     operadoresTitulo: 'Las formas que verás en un histograma',
     operadoresColumnas: ['Forma', 'Qué quiere decir'],
+    operadoresTexto: true, // la tabla lleva palabras, no solo código: también se traducen
     operadores: [
       { op: 'Normal', significa: 'Una **campana**: lo habitual está en el centro y se reparte igual a los dos lados. La media sirve', ejemplo: 'La altura' },
       { op: 'Uniforme', significa: '**Plana**: todos los valores salen más o menos lo mismo', ejemplo: 'Tirar un dado' },

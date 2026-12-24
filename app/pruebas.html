@@ -1285,7 +1285,7 @@
     prueba('Tiene título en inglés', !!meta.tituloEn);
     if (meta.enIngles) {
       const { default: en } = await import(`./contenido/en/${meta.archivo}`);
-      const problemas = revisar(tema, en);
+      const problemas = revisar({ ...meta, ...tema }, en); // con su tipo: en teoría y en los casos hay más textos
       prueba('En inglés: están todos los textos, con el mismo código y las mismas cifras', !problemas.length, problemas.slice(0, 8).join(' | '));
       const junto = traducirTema(tema, en), sinTocar = (t) => JSON.stringify(t.ejercicios.map((e) => [e.id, e.solucion, e.plantilla, e.codigoConError, e.codigoInicial, e.datos, e.salida, e.correcta, e.pruebas?.map((p) => p[0]), e.explicacion?.map((x) => x[0])]));
       prueba('En inglés: los ejercicios, las soluciones y los datos son los mismos', sinTocar(junto) === sinTocar(tema));

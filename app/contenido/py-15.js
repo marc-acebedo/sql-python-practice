@@ -31,6 +31,7 @@ export default {
     ],
     operadoresTitulo: 'Qué gráfico responde a cada pregunta',
     operadoresColumnas: ['Escribes', 'La pregunta'],
+    operadoresTexto: true, // la tabla lleva palabras, no solo código: también se traducen
     operadores: [
       { op: 'plt.bar(x, y)', significa: '**¿Quién más y quién menos?** Comparar grupos: tiendas, productos, canales', ejemplo: 'sns.barplot' },
       { op: 'plt.plot(x, y)', significa: '**¿Cómo ha ido cambiando?** Algo a lo largo del tiempo', ejemplo: 'sns.lineplot' },

@@ -26,6 +26,7 @@ export default {
     ],
     operadoresTitulo: 'Para qué se usa CASE',
     operadoresColumnas: ['Uso', 'Qué hace'],
+    operadoresTexto: true, // la tabla lleva palabras, no solo código: también se traducen
     operadores: [
       { op: 'Etiquetas', significa: 'pone un texto según la condición', ejemplo: "WHEN unit_price >= 50 THEN 'Caro'" },
       { op: 'True / False', significa: 'marca si se cumple o no (sin comillas)', ejemplo: "WHEN DATE_PART('month', order_date) = 12 THEN True ELSE False" },

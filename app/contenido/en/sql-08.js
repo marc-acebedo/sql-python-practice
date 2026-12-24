@@ -14,7 +14,13 @@ export default {
     sintaxis: ["Starts the column with conditions.", "If the condition is met, the row gets this label. There can be several WHENs.", "If no WHEN is met (optional; without it, NULL).", "Closes the CASE (required) and gives the column its name."],
     operadoresTitulo: "What CASE is used for",
     operadoresColumnas: ["Use", "What it does"],
-    operadores: ["gives a text depending on the condition", "marks whether it's met or not (without quotes)", "several WHENs, from the most demanding to the least", "GROUP BY on the alias of the CASE", "adds 1 for each row that meets it"],
+    operadores: [
+      ["gives a text depending on the condition", "WHEN unit_price >= 50 THEN 'Caro'", "Labels"],
+      ["marks whether it's met or not (without quotes)", "WHEN DATE_PART('month', order_date) = 12 THEN True ELSE False", "True / False"],
+      ["several WHENs, from the most demanding to the least", "WHEN Edad >= 60 THEN '60+' WHEN Edad >= 40 THEN '40-59'", "Ranges"],
+      ["GROUP BY on the alias of the CASE", "GROUP BY rango", "Count by segment"],
+      ["adds 1 for each row that meets it", "SUM(CASE WHEN shipped_date > required_date THEN 1 ELSE 0 END)", "Count if it's met"],
+    ],
     ejemplos: [
       {
         titulo: "Who is retiring soon?",

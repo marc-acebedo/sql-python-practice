@@ -33,6 +33,7 @@ export default {
     ],
     operadoresTitulo: 'Las cinco fases de un proyecto',
     operadoresColumnas: ['Fase', 'Qué haces', 'En el gimnasio'],
+    operadoresTexto: true, // la tabla lleva palabras, no solo código: también se traducen
     operadores: [
       { op: '1 · Hipótesis', significa: 'Escribes qué quieres adivinar y para qué', ejemplo: '¿Quién se irá?' },
       { op: '2 · Datos', significa: 'Juntas casos de los que ya sabes el final', ejemplo: '400 socios' },

@@ -30,6 +30,7 @@ export default {
     ],
     operadoresTitulo: 'Qué hacer con cada columna',
     operadoresColumnas: ['Columna', 'Cómo se codifica'],
+    operadoresTexto: true, // la tabla lleva palabras, no solo código: también se traducen
     operadores: [
       { op: 'Binaria', significa: '0 y 1, con `map` o con `==`', ejemplo: 'Con o sin leche' },
       { op: 'Ordinal', significa: '0, 1, 2… en **su** orden, con `map`', ejemplo: 'La talla' },

@@ -31,6 +31,7 @@ export default {
     ],
     operadoresTitulo: 'El tipo de dato decide qué puedes calcular',
     operadoresColumnas: ['Tipo', 'Cómo se resume'],
+    operadoresTexto: true, // la tabla lleva palabras, no solo código: también se traducen
     operadores: [
       { op: 'Numérica continua', significa: 'Admite decimales. Media, mediana, desviación, histograma y caja', ejemplo: 'Un precio' },
       { op: 'Numérica discreta', significa: 'Va de uno en uno. Lo mismo, y también la moda', ejemplo: 'Hijos: 0, 1, 2' },

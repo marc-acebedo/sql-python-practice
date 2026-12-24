@@ -31,6 +31,7 @@ export default {
     ],
     operadoresTitulo: 'Cómo leer los números',
     operadoresColumnas: ['Número', 'Qué quiere decir'],
+    operadoresTexto: true, // la tabla lleva palabras, no solo código: también se traducen
     operadores: [
       { op: 'r = 1 o −1', significa: 'Los puntos forman una **recta perfecta**. En la vida real, sospecha: puede ser la misma columna dos veces', ejemplo: 'Metros y pies' },
       { op: 'r de 0,6 o más', significa: 'Relación **clara**. También vale −0,6 o menos', ejemplo: 'Metros y precio' },
