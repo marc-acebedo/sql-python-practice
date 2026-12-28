@@ -378,7 +378,74 @@ function pistaFilas(usuario, esperado, sql, solucion) {
   if (nu === 2 * ne && mismaColumna('<').test(bueno) && !mismaColumna('<|>').test(mio) && mismaColumna('<>|!=').test(mio)) {
     return tr('Sale el doble de filas: cada pareja está **dos veces**, primero A con B y después B con A. Al unir la tabla consigo misma, usa `<` en vez de `<>`.', 'You get twice as many rows: each pair is there **twice**, first A with B and then B with A. When you join the table to itself, use `<` instead of `<>`.');
   }
-  return null;
+  if (nu === ne || usuario.columnas.length !== esperado.columnas.length) return null;
+  return (nu < ne ? pistaJoin(mio, bueno) : null) ?? pistaHaving(sql, solucion ?? '', nu > ne);
+}
+
+// Faltan filas y la solución usa LEFT, RIGHT o FULL JOIN, pero la consulta del alumno solo tiene JOIN normales.
+function pistaJoin(mio, bueno) {
+  const externo = /\b(left|right|full)\s+(?:outer\s+)?join\b/i;
+  if (!externo.test(bueno) || externo.test(mio) || !/\bjoin\b/i.test(mio)) return null;
+  if (/\bnot\s+(in|exists)\b|\bexcept\b|\bunion\b/i.test(mio)) return null; // busca las filas sin pareja de otra manera
+  // Las tablas se nombran si son las dos primeras que une la solución y el alumno también las usa.
+  const m = bueno.match(/\bfrom\s+(\w+)(?:\s+(?:as\s+)?(?!left\b|right\b|full\b)\w+)?\s+(left|right)\s+(?:outer\s+)?join\s+(\w+)/i);
+  const [entera, otra] = !m ? [] : m[2].toLowerCase() === 'left' ? [m[1], m[3]] : [m[3], m[1]];
+  const usa = (tabla, delante) => new RegExp(`\\b(?:${delante})\\s+${tabla}\\b`, 'i').test(mio);
+  if (!m || !usa(entera, 'from|join') || !usa(otra, 'from|join')) {
+    const tipo = /\bfull\s+(?:outer\s+)?join\b/i.test(bueno) ? 'FULL JOIN' : 'LEFT JOIN';
+    return tr(`Faltan las filas que no tienen pareja en la otra tabla: un \`JOIN\` normal solo deja las que tienen pareja en las dos. ¿Has probado \`${tipo}\`?`, `The rows with no match in the other table are missing: a plain \`JOIN\` only keeps the ones with a match in both. Have you tried \`${tipo}\`?`);
+  }
+  // LEFT JOIN conserva la tabla del FROM: si el alumno ha empezado por la otra, hay que decírselo.
+  const orden = usa(entera, 'from') ? ['', ''] : [`, con \`${entera}\` en el \`FROM\``, `, with \`${entera}\` in the \`FROM\``];
+  return tr(`Faltan las filas de \`${entera}\` que no tienen pareja en \`${otra}\`: un \`JOIN\` normal solo deja las que tienen pareja en las dos tablas. ¿Has probado \`LEFT JOIN\`${orden[0]}?`, `The rows of \`${entera}\` with no match in \`${otra}\` are missing: a plain \`JOIN\` only keeps the ones with a match in both tables. Have you tried \`LEFT JOIN\`${orden[1]}?`);
+}
+
+// Sobran o faltan grupos y la solución los filtra con HAVING: ¿el fallo está ahí, en el WHERE o en los dos?
+function pistaHaving(sql, solucion, sobran) {
+  const suyo = clausulas(solucion, 'having')[0], mio = clausulas(sql, 'having')[0];
+  if (!suyo) return null;
+  const otroWhere = clausulas(sql, 'where').join() !== clausulas(solucion, 'where').join();
+  const yWhere = otroWhere ? tr(' Revisa también el `WHERE`, que quita filas antes de agrupar.', ' Check the `WHERE` too: it removes rows before grouping.') : '';
+  if (!mio) {
+    // Con más SELECT que la solución, puede que filtre los grupos desde fuera, con un WHERE: también vale.
+    const selects = (t) => quitarTextos(t).match(/\bselect\b/gi)?.length ?? 0;
+    if (!sobran || !/\bgroup\s+by\b/i.test(quitarTextos(sql)) || selects(sql) > selects(solucion)) return null;
+    return tr('Salen grupos que no tocan: falta filtrarlos. Las condiciones sobre un `COUNT`, un `SUM` o un `AVG` van en el `HAVING`, después del `GROUP BY`.', 'Some groups should not be there: you still have to filter them. Conditions on a `COUNT`, a `SUM` or an `AVG` go in the `HAVING`, after the `GROUP BY`.') + yWhere;
+  }
+  // COUNT(*) >= 51 y COUNT(*) > 50 son lo mismo: si solo cambia la forma de escribirlo, el fallo no está en el HAVING.
+  const a = comparacion(mio), b = comparacion(suyo);
+  const igual = (c, texto) => (c && /^count\(/.test(c.que) && Number.isInteger(c.n) ? `${c.que}${c.signo[0]}${c.signo[1] ? c.n + (c.signo[0] === '>' ? -1 : 1) : c.n}` : texto);
+  if (igual(a, mio) === igual(b, suyo)) return null;
+  if (a && b && a.que === b.que && a.n === b.n && a.signo[0] === b.signo[0]) {
+    const [con, sin] = [`\`${a.signo[0]}= ${a.n}\``, `\`${a.signo[0]} ${a.n}\``];
+    return tr(`Revisa el \`HAVING\`: ¿el límite entra o no? ${con} incluye el ${a.n} y ${sin} no.`, `Check the \`HAVING\`: is the limit itself included or not? ${con} includes ${a.n} and ${sin} doesn't.`) + yWhere;
+  }
+  return (sobran
+    ? tr('Revisa el `HAVING`: está dejando pasar grupos que no tocan. Mira la función, el signo y el límite.', "Check the `HAVING`: it's letting through groups it shouldn't. Look at the function, the sign and the limit.")
+    : tr('Revisa el `HAVING`: deja fuera grupos que sí tocan. Mira la función, el signo y el límite.', 'Check the `HAVING`: it leaves out groups that should be there. Look at the function, the sign and the limit.')) + yWhere;
+}
+
+// Lo que va detrás de cada WHERE (o de cada HAVING), escrito siempre igual para poder compararlo: en minúsculas,
+// sin espacios, comentarios ni alias de tabla, y con COUNT(1) como COUNT(*). Los textos van en números: así no confunden.
+function clausulas(sql, nombre) {
+  const t = sql.replace(/'(?:[^']|'')*'|--[^\n]*|\/\*[\s\S]*?\*\//g, (x) => (x[0] === "'" ? `'${[...x].map((l) => l.codePointAt(0)).join('_')}'` : ' ')).toLowerCase();
+  return [...t.matchAll(new RegExp(`\\b${nombre}\\b`, 'g'))].map((m) => {
+    const resto = t.slice(m.index + nombre.length);
+    let nivel = 0, fin = 0;
+    for (; fin < resto.length; fin++) {
+      if (resto[fin] === '(') nivel++;
+      else if (resto[fin] === ')' && --nivel < 0) break;
+      else if (!nivel && (resto[fin] === ';' || /^\b(group|having|order|limit|union|window)\b/.test(resto.slice(fin)) && !/\w/.test(resto[fin - 1] ?? ' '))) break;
+    }
+    return resto.slice(0, fin).replace(/\b[a-z_]\w*\.(?=\w)/g, '').replace(/\s+/g, ' ').replace(/ ?([^\w' ]) ?/g, '$1').replace(/\bcount\(1\)/g, 'count(*)').trim();
+  });
+}
+// 'count(*)>50' → { que: 'count(*)', signo: '>', n: 50 }. También al revés ('50<count(*)'). Si es otra cosa, null.
+function comparacion(texto) {
+  const m = texto.match(/^([a-z]+\([^<>=]*\))([<>]=?)(\d+(?:\.\d+)?)$/);
+  if (m) return { que: m[1], signo: m[2], n: Number(m[3]) };
+  const r = texto.match(/^(\d+(?:\.\d+)?)([<>]=?)([a-z]+\([^<>=]*\))$/);
+  return r && { que: r[3], signo: (r[2][0] === '<' ? '>' : '<') + r[2].slice(1), n: Number(r[1]) };
 }
 
 // Cuando el resultado no dice qué falla, solo queda una pista general. Entonces se mira qué lleva la solución que no lleva la consulta del alumno.

@@ -284,6 +284,44 @@
     }
   }
 
+  // ¿El fallo está en el JOIN, en el HAVING o en el WHERE? Con los ejercicios de verdad, en español y en inglés.
+  {
+    const temas = {};
+    for (const t of ['sql-07', 'sql-09', 'sql-11', 'sql-12']) temas[t] = (await import(`./contenido/${t}.js`)).default;
+    const sinLeft = [/LEFT JOIN/g, 'JOIN'], filtro = /filtro|filter/i;
+    // [nombre, tema, ejercicio, qué se cambia en la solución, qué dice en español, qué dice en inglés, qué NO puede decir]
+    const casosParte = [
+      ['Distribuidores con JOIN → LEFT JOIN', 'sql-09', 'e12', [sinLeft], /filas de `shippers` que no tienen pareja en `orders`[\s\S]*¿Has probado `LEFT JOIN`\?/, /rows of `shippers` with no match in `orders`[\s\S]*Have you tried `LEFT JOIN`\?/, filtro],
+      ['… empezando por orders → además, qué tabla va en el FROM', 'sql-09', 'e12', [['FROM shippers S\nLEFT JOIN orders O', 'FROM orders O\nINNER JOIN shippers S']], /`LEFT JOIN`, con `shippers` en el `FROM`\?/, /`LEFT JOIN`, with `shippers` in the `FROM`\?/, filtro],
+      ['Clientes sin pedidos con JOIN (0 filas) → LEFT JOIN', 'sql-09', 'e10', [sinLeft], /filas de `customers` que no tienen pareja en `orders`/, /rows of `customers` with no match in `orders`/, /tildes|accents/],
+      ['Países sin clientes con JOIN → LEFT JOIN', 'sql-09', 'e11', [sinLeft], /filas de `suppliers` que no tienen pareja en `customers`/, /rows of `suppliers` with no match in `customers`/, filtro],
+      ['Meses sin clientes nuevos con JOIN y otros nombres en las CTE → LEFT JOIN, sin nombrar tablas', 'sql-12', 'e11', [sinLeft, [/totales/g, 'mis_meses']], /pareja en la otra tabla[\s\S]*`LEFT JOIN`/, /no match in the other table[\s\S]*`LEFT JOIN`/, /totales|nuevos_mes/],
+      ['LEFT JOIN bien y un WHERE de más → habla del filtro, no del JOIN', 'sql-09', 'e12', [['GROUP BY', "WHERE O.ship_country = 'France' GROUP BY"]], /filtro es demasiado estricto/, /filter is too strict/, /JOIN/],
+      ['JOIN y falta una columna → habla de las columnas', 'sql-09', 'e12', [sinLeft, [', COUNT(O.order_id) AS pedidos', ''], ['pedidos DESC, ', '']], /faltan columnas/, /missing columns/, /JOIN/],
+      ['HAVING >= 50 en vez de > 50 → el límite', 'sql-07', 'e8', [['> 50', '>= 50']], /Revisa el `HAVING`[\s\S]*`>= 50` incluye el 50 y `> 50` no/, /Check the `HAVING`[\s\S]*`>= 50` includes 50 and `> 50` doesn't/, /WHERE/],
+      ['… escrito al revés y con COUNT(1) → el límite', 'sql-07', 'e8', [['HAVING COUNT(*) > 50', 'HAVING 50 <= COUNT(1)']], /`>= 50` incluye el 50/, /`>= 50` includes 50/, /WHERE/],
+      ['HAVING con otro número → el HAVING', 'sql-07', 'e7', [['> 50', '> 5']], /`HAVING`: está dejando pasar grupos/, /`HAVING`: it's letting through groups/, /WHERE/],
+      ['HAVING demasiado estricto (0 filas) → el HAVING', 'sql-07', 'e7', [['> 50', '> 5000']], /`HAVING`: deja fuera grupos/, /`HAVING`: it leaves out groups/, /WHERE|tildes|accents/],
+      ['HAVING contra la media con el signo al revés → el HAVING', 'sql-11', 'e8', [['(P.unit_price) >', '(P.unit_price) <']], /Revisa el `HAVING`/, /Check the `HAVING`/, /WHERE/],
+      ['Sin HAVING → falta filtrar los grupos', 'sql-07', 'e8', [['HAVING COUNT(*) > 50', '']], /falta filtrarlos[\s\S]*`HAVING`/, /still have to filter them[\s\S]*`HAVING`/, /WHERE/],
+      ['HAVING y WHERE distintos → revisar los dos', 'sql-11', 'e11', [['> 5\n', '> 1\n'], ['* 2', '* 3']], /`HAVING`[\s\S]*también el `WHERE`/, /`HAVING`[\s\S]*the `WHERE` too/, /tildes|accents/],
+      ['HAVING bien y WHERE mal → habla del WHERE', 'sql-11', 'e11', [['* 2', '* 1']], /`WHERE`/, /`WHERE`/, /HAVING/],
+      ['HAVING igual de bueno (>= 6 por > 5) y WHERE mal → habla del WHERE', 'sql-11', 'e11', [['> 5\n', '>= 6\n'], ['* 2', '* 1']], /`WHERE`/, /`WHERE`/, /HAVING/],
+      ['Filtrar los grupos desde fuera, con WHERE → habla del WHERE', 'sql-07', 'e8', [[/^[\s\S]*$/, 'SELECT * FROM (SELECT product_id, COUNT(*) AS n FROM order_details GROUP BY product_id) t WHERE n >= 50']], /`WHERE`/, /`WHERE`/, /HAVING/],
+    ];
+    for (const [nombre, t, id, cambios, enEs, enEn, no] of casosParte) {
+      const e = temas[t].ejercicios.find((x) => x.id === id), base = e.base || temas[t].base;
+      const consulta = cambios.reduce((s, [a, b]) => s.replace(a, b), e.solucion);
+      const [r, buena] = [await sql.ejecutar(consulta, base), await sql.ejecutar(e.solucion, base)];
+      for (const [idioma, patron] of [['es', enEs], ['en', enEn]]) {
+        ponerIdioma(idioma);
+        const c = r.error ? { ok: false, detalle: r.error.titulo } : sql.corregirEjercicio(r, buena, e, consulta);
+        prueba(`${nombre} (${t} ${id}, ${idioma})`, !c.ok && patron.test(c.detalle) && !no.test(c.detalle), c.detalle ?? c.mensaje);
+      }
+      ponerIdioma('es');
+    }
+  }
+
   // UNION en vez de UNION ALL y al revés (tema 10), con datos reales.
   {
     const conUnion = 'SELECT country FROM customers UNION SELECT country FROM suppliers';
