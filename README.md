@@ -1,6 +1,6 @@
 # SQL & Python practice app
 
-A browser-based app to **practise SQL and Python every day**, from zero to real-world analyst tasks. I built it on my own while studying the Master in Data Analytics for Business (UPF Barcelona School of Management), to practise beyond the classroom. The interface and the content are in **Spanish and English** (there is a button to switch); the names in the practice data stay in Spanish.
+A browser-based app to **practise SQL and Python every day**, from zero to real-world analyst tasks. I built it with Claude Code while studying the Master in Data Analytics for Business (UPF Barcelona School of Management), to practise beyond the classroom: I decide the content and structure and review the work; the code is written by the AI. The interface and the content are in **Spanish and English** (there is a button to switch); the names in the practice data stay in Spanish.
 
 **Live demo:** https://marcacebedo.com/sql-python-practice/
 
