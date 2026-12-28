@@ -2,7 +2,7 @@
 
 A browser-based app to **practise SQL and Python every day**, from zero to real-world analyst tasks. I built it on my own while studying the Master in Data Analytics for Business (UPF Barcelona School of Management), to practise beyond the classroom. The interface and the content are in **Spanish and English** (there is a button to switch); the names in the practice data stay in Spanish.
 
-**Live demo:** https://marc-acebedo.github.io/sql-python-practice/
+**Live demo:** https://marcacebedo.com/sql-python-practice/
 
 ![Home screen: daily streak, today's goal and the map of topics](docs/inicio.jpg)
 
