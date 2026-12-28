@@ -287,7 +287,7 @@
   // ¿El fallo está en el JOIN, en el HAVING o en el WHERE? Con los ejercicios de verdad, en español y en inglés.
   {
     const temas = {};
-    for (const t of ['sql-07', 'sql-09', 'sql-11', 'sql-12']) temas[t] = (await import(`./contenido/${t}.js`)).default;
+    for (const t of ['sql-02', 'sql-03', 'sql-07', 'sql-09', 'sql-10', 'sql-11', 'sql-12', 'sql-13']) temas[t] = (await import(`./contenido/${t}.js`)).default;
     const sinLeft = [/LEFT JOIN/g, 'JOIN'], filtro = /filtro|filter/i;
     // [nombre, tema, ejercicio, qué se cambia en la solución, qué dice en español, qué dice en inglés, qué NO puede decir]
     const casosParte = [
@@ -308,6 +308,30 @@
       ['HAVING bien y WHERE mal → habla del WHERE', 'sql-11', 'e11', [['* 2', '* 1']], /`WHERE`/, /`WHERE`/, /HAVING/],
       ['HAVING igual de bueno (>= 6 por > 5) y WHERE mal → habla del WHERE', 'sql-11', 'e11', [['> 5\n', '>= 6\n'], ['* 2', '* 1']], /`WHERE`/, /`WHERE`/, /HAVING/],
       ['Filtrar los grupos desde fuera, con WHERE → habla del WHERE', 'sql-07', 'e8', [[/^[\s\S]*$/, 'SELECT * FROM (SELECT product_id, COUNT(*) AS n FROM order_details GROUP BY product_id) t WHERE n >= 50']], /`WHERE`/, /`WHERE`/, /HAVING/],
+      // Sobran filas: ¿ON, GROUP BY, LIMIT, DISTINCT o WHERE?
+      ['ON que siempre se cumple → el ON', 'sql-09', 'e3', [[/ON .*/, 'ON 1 = 1']], /Revisa el `ON`[\s\S]*\*\*siempre\*\*/, /Check the `ON`[\s\S]*\*\*always\*\*/, /WHERE/],
+      ['ON que compara una columna consigo misma → el ON', 'sql-09', 'e3', [[/ON .*/, 'ON C.customer_id = C.customer_id']], /Revisa el `ON`[\s\S]*\*\*siempre\*\*/, /Check the `ON`[\s\S]*\*\*always\*\*/, /WHERE/],
+      ['ON con otra clave → el ON', 'sql-09', 'e9', [[/ON .*/, 'ON O.ship_via < E.employee_id']], /Revisa el `ON`[\s\S]*misma clave/, /Check the `ON`[\s\S]*same key/, /WHERE/],
+      ['Dos tablas con coma y sin unirlas → el ON', 'sql-09', 'e3', [[/JOIN customers C\n.*/, ', customers C']], /Revisa el `ON`/, /Check the `ON`/, /WHERE/],
+      ['GROUP BY con una columna de más → el GROUP BY', 'sql-07', 'e3', [[/GROUP BY (.*)/, 'GROUP BY $1, supplier_id']], /Revisa el `GROUP BY`[\s\S]*más columnas/, /Check the `GROUP BY`[\s\S]*more columns/, /WHERE/],
+      ['… y si las filas salen iguales → cada grupo sale partido', 'sql-03', 'e8', [['DISTINCT ', ''], ['ORDER BY', 'GROUP BY city, customer_id ORDER BY']], /\*\*partido\*\*[\s\S]*`GROUP BY`/, /\*\*split\*\*[\s\S]*`GROUP BY`/, /WHERE/],
+      ['Sin LIMIT → el LIMIT', 'sql-03', 'e10', [[/LIMIT \d+/, '']], /no tiene `LIMIT`/, /has no `LIMIT`/, /WHERE/],
+      ['LIMIT con otro número → el número del LIMIT', 'sql-03', 'e11', [[/LIMIT \d+/, 'LIMIT 9']], /número del `LIMIT`: dejas pasar 9/, /number in the `LIMIT`: you let 9/, /WHERE/],
+      ['Sin DISTINCT → las filas salen repetidas', 'sql-03', 'e8', [['DISTINCT ', '']], /\*\*repetidas\*\*[\s\S]*`SELECT DISTINCT`/, /\*\*repeated\*\*[\s\S]*`SELECT DISTINCT`/, /WHERE/],
+      ['Sin una condición del WHERE → el WHERE', 'sql-09', 'e3', [[/WHERE.*/, '']], /Falta una condición en el `WHERE`/, /condition is missing in the `WHERE`/, /`ON`/],
+      ['OR en vez de AND → los AND y los OR', 'sql-02', 'e8', [[' AND ', ' OR ']], /`AND` y los `OR` del `WHERE`/, /`AND`s and `OR`s in the `WHERE`/, /`ON`/],
+      ['El mismo filtro escrito de otra manera y sin LIMIT → solo el LIMIT', 'sql-07', 'e11', [[/WHERE.*/, 'WHERE order_date + 20 < shipped_date'], [/LIMIT \d+/, '']], /no tiene `LIMIT`/, /has no `LIMIT`/, /WHERE/],
+      ['Otro planteamiento y no se sabe el fallo → no culpa a ninguna parte', 'sql-11', 'e6', [[/^[\s\S]*$/, 'SELECT DISTINCT C.company_name, C.phone FROM customers C JOIN orders O ON C.customer_id = O.customer_id AND O.shipped_date >= O.required_date JOIN employees E ON E.employee_id = O.employee_id']], /Elige una y compárala con el enunciado/, /Pick one and compare it with the question/, /`/],
+      // Salen las filas justas, pero con otros datos: ¿función, columna, ORDER BY…?
+      ['MAX en vez de COUNT → la función', 'sql-07', 'e3', [['COUNT(*)', 'MAX(1)']], /Usas `MAX`\. ¿Es la función/, /You use `MAX`\. Is it the function/, /WHERE/],
+      ['SUM en vez de AVG → la función', 'sql-07', 'e4', [['AVG(', 'SUM(']], /Usas `SUM`\. ¿Es la función/, /You use `SUM`\. Is it the function/, /WHERE/],
+      ['La función bien y otra columna dentro → la columna', 'sql-07', 'e4', [[/AVG\(\w+/, 'AVG(units_in_stock']], /columna correcta\? La función `AVG` está bien/, /right column\? The function `AVG` is fine/, /WHERE/],
+      ['Otra columna en el SELECT → dice cuál saca', 'sql-09', 'e3', [['O.order_date', 'O.required_date']], /Donde se pide `order_date`, tú sacas `required_date`/, /asked for `order_date`, you return `required_date`/, /WHERE/],
+      ['Distribuidores con COUNT(*) tras el LEFT JOIN → por qué sale 1', 'sql-09', 'e12', [['COUNT(O.order_id)', 'COUNT(*)']], /\*\*1\*\* en vez de con \*\*0\*\*[\s\S]*la otra tabla/, /\*\*1\*\* instead of \*\*0\*\*[\s\S]*the other table/, /WHERE/],
+      ['… y también si cuenta una columna de shippers', 'sql-09', 'e12', [['COUNT(O.order_id)', 'COUNT(S.shipper_id)']], /\*\*1\*\* en vez de con \*\*0\*\*/, /\*\*1\*\* instead of \*\*0\*\*/, /WHERE/],
+      ['LIMIT con el ORDER BY al revés → el sentido', 'sql-03', 'e10', [[/ DESC/, '']], /`LIMIT` se queda[\s\S]*Revisa el sentido/, /`LIMIT` keeps[\s\S]*Check the direction/, /WHERE/],
+      ['Primer puesto con el orden del OVER al revés → el OVER', 'sql-13', 'e8', [[/ DESC/g, '']], /dentro del `OVER`/, /inside the `OVER`/, /WHERE/],
+      ['Un cálculo distinto que no se reconoce → no culpa a ninguna parte', 'sql-07', 'e3', [['COUNT(*)', 'COUNT(*) + 1']], /primera fila que no coincide/, /first row that doesn't match/, /`/],
     ];
     for (const [nombre, t, id, cambios, enEs, enEn, no] of casosParte) {
       const e = temas[t].ejercicios.find((x) => x.id === id), base = e.base || temas[t].base;

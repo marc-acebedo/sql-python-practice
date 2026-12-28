@@ -5,6 +5,7 @@
 //   un DELETE o un DROP nunca estropean los datos para el siguiente ejercicio.
 
 import { tr } from './idioma.js';
+import { bloques, agregados, ventanas, nombres } from './partes-sql.js';
 
 const PGLITE_URL = 'https://cdn.jsdelivr.net/npm/@electric-sql/pglite@0.6.3/dist/index.js';
 
@@ -362,7 +363,192 @@ export function corregirEjercicio(usuario, esperado, ejercicio, sql) {
   const c = comparar(usuario, esperado, { ordenImporta: !!ejercicio.ordenImporta, sql });
   const deFilas = c.ok || usuario.sinTabla ? null : pistaFilas(usuario, esperado, sql, ejercicio.solucion);
   if (deFilas) return { ...c, detalle: deFilas };
-  return PISTAS_GENERALES().includes(c.detalle) ? { ...c, detalle: pistaSegunSolucion(sql, ejercicio.solucion) ?? c.detalle } : c;
+  const general = c.detalle;
+  if (PISTAS_GENERALES().includes(general)) c.detalle = pistaSegunSolucion(sql, ejercicio.solucion) ?? general;
+  if (c.detalle === general && ejercicio.solucion && [PISTA_COLUMNA(), PISTA_SOBRAN()].includes(general)) {
+    c.detalle = pistaCausa(usuario, esperado, sql, [ejercicio.solucion, ...ejercicio.tambienValen ?? []]) ?? general;
+  }
+  if (c.detalle === PISTA_SOBRAN()) c.detalle = pistaSegunSolucion(sql, ejercicio.solucion) ?? c.detalle;
+  return c;
+}
+
+// Sobran filas, o salen las justas pero con otros datos: se comparan las dos consultas parte por parte para decir cuál falla.
+// Si falla una, su pista; si pueden ser varias, se nombran todas; si no se sabe, null (y queda la pista general, que no culpa a ninguna).
+// Un ejercicio puede tener varias respuestas buenas: se usa la que más se parece a la consulta del alumno.
+function pistaCausa(usuario, esperado, sql, respuestas) {
+  return respuestas.map((r) => compararPartes(usuario, esperado, sql, r)).reduce((a, b) => (b.diferencias < a.diferencias ? b : a)).pista;
+}
+
+// Devuelve { diferencias, pista }. Una diferencia es dudosa si puede ser otra manera de escribir lo mismo
+// (`a - b > 20` y `a > b + 20`): cuenta para saber cuánto se parecen las consultas, pero no se culpa a esa parte.
+function compararPartes(usuario, esperado, sql, solucion) {
+  const mios = bloques(sql), buenos = bloques(solucion);
+  if (!mios.length || !buenos.length) return { diferencias: Infinity, pista: null };
+  const sobran = usuario.filas.length > esperado.filas.length;
+  const n = esperado.filas.length;
+  const [mio, bueno] = [mios, buenos].map((bs) => bs.filter((b) => b.fuera).pop() ?? bs[bs.length - 1]); // el SELECT principal
+  // Con otros SELECT u otros JOIN, la consulta está planteada de otra manera: solo valen los indicios que no dependen de eso.
+  const mismaForma = mios.map((b) => b.tablas).join() === buenos.map((b) => b.tablas).join();
+  const pares = mismaForma ? mios.map((m, i) => [m, buenos[i]]) : [];
+  const distintos = (a, b) => [...a].sort().join('\u0001') !== [...b].sort().join('\u0001');
+  const parejas = sobran ? emparejarPorPosicion(usuario, esperado) : completarPareja(emparejarPorContenido(usuario, esperado), usuario, esperado);
+  const malas = sobran ? [] : emparejarPorContenido(usuario, esperado).map((p, j) => (p === null ? j : -1)).filter((j) => j >= 0);
+  const misAgregados = agregados(sql), susAgregados = agregados(solucion);
+  const segura = (pista) => ({ diferencias: mismaForma ? 0 : 1000, pista });
+  const ranking = /\b(row_number|rank|dense_rank)\s*\(/i.test(quitarTextos(sql));
+
+  // ---------- Indicios seguros: se ven en el resultado ----------
+  const repetidas = sobran && new Set(usuario.filas.map(claveFila)).size === n;
+  if (repetidas && mio.group) {
+    return segura(tr('Cada grupo sale **partido** en varias filas iguales: tu `GROUP BY` lleva alguna columna de más. Deja solo las que forman el grupo que se pide.', 'Each group comes out **split** into several identical rows: your `GROUP BY` has a column too many. Keep only the ones that make up the group you were asked for.'));
+  }
+  if (repetidas && buenos.some((b) => b.distinct) && mios.filter((m) => m.distinct).length < buenos.filter((b) => b.distinct).length) {
+    return segura(tr('Las filas son las buenas, pero salen **repetidas**. Para que cada una salga una sola vez, usa `SELECT DISTINCT`.', 'The rows are the right ones, but they are **repeated**. To get each one only once, use `SELECT DISTINCT`.'));
+  }
+  // Tras un LEFT JOIN, quien no tiene pareja sale con 1 en vez de con 0.
+  const cuentaVacias = malas.some((j) => {
+    const us = usuario.filas.map((f) => Number(f[parejas[j]])), es = esperado.filas.map((f) => Number(f[j]));
+    const orden = (vs) => vs.sort((a, b) => a - b).join();
+    return es.includes(0) && !us.includes(0) && orden(us) === orden(es.map((x) => x || 1));
+  });
+  if (cuentaVacias && mios.some((m) => m.externo) && misAgregados.some((a) => a.f === 'count')) {
+    return segura(tr('Quien no tiene pareja sale con **1** en vez de con **0**: tras un `LEFT JOIN` conserva una fila, con los datos de la otra tabla vacíos, y tu `COUNT` la cuenta. Cuenta una columna de **la otra tabla**: `COUNT(columna)` no cuenta los `NULL`.', 'Anyone with no match gets **1** instead of **0**: after a `LEFT JOIN` they keep one row, with the other table\'s data empty, and your `COUNT` counts it. Count a column from **the other table**: `COUNT(column)` doesn\'t count `NULL`s.'));
+  }
+  if (mios.some((m) => m.onVacio)) {
+    return segura(tr('Revisa el `ON`: tal como está se cumple **siempre**, así que cada fila se junta con todas las de la otra tabla. Tiene que comparar la clave de una tabla con la de la otra.', 'Check the `ON`: as it stands it is **always** true, so each row is joined with every row in the other table. It has to compare the key of one table with the key of the other.'));
+  }
+
+  // Con las primeras filas ya bien, solo falta cortar ahí.
+  const limites = [mios, buenos].map((bs) => bs.map((b) => b.limit).filter(Boolean));
+  const faltaLimit = () => tr(`Se piden solo ${n} filas y tu consulta no tiene \`LIMIT\`: ordena y quédate con las primeras.`, `You were asked for only ${n} rows and your query has no \`LIMIT\`: sort them and keep the first ones.`);
+  const sinLimit = sobran && limites[1].length > 0 && !limites[0].length && !ranking;
+  if (sinLimit && usuario.filas.slice(0, n).every((f, k) => claveFila(f) === claveFila(esperado.filas[k]))) return segura(faltaLimit());
+
+  // ---------- Diferencias entre las dos consultas ----------
+  const causas = [];
+  let dudosas = 0;
+  // ¿Solo cambian los números, los textos o el signo? Entonces es la misma condición, con otro límite.
+  const esqueleto = (c) => c.replace(/'[^']*'|\b\d+(\.\d+)?\b/g, '#').replace(/<>|[<>]=?|=/g, '?');
+  const inventados = new Set([...mios, ...buenos].flatMap((b) => b.columnas.map((c) => c.alias).filter(Boolean)));
+  const reales = (expr) => nombres(expr).filter((x) => !inventados.has(x));
+  const otraCosa = (as, bs) => esqueleto([...as].sort().join('&')) === esqueleto([...bs].sort().join('&')) || distintos(new Set(as.flatMap(reales)), new Set(bs.flatMap(reales)));
+  const causa = (parte, es, en) => { if (!causas.some((c) => c.parte === parte)) causas.push({ parte, texto: tr(es, en) }); };
+
+  // LIMIT, y el ORDER BY que decide qué filas entran en él.
+  if (sinLimit) {
+    causa('LIMIT', faltaLimit(), faltaLimit());
+  } else if (sobran && pares.some(([m, b]) => b.limit && !m.limit) && !ranking) {
+    causa('LIMIT', 'Falta un `LIMIT`: la solución corta las filas en más de un sitio, y tu consulta deja una de las partes entera.', 'A `LIMIT` is missing: the rows have to be cut in more than one place, and your query leaves one of the parts whole.');
+  } else if (sobran) {
+    const otro = (mismaForma ? pares : [[mio, bueno]]).find(([m, b]) => b.limit && /^\d+$/.test(m.limit ?? '') && m.limit !== b.limit)?.[0].limit;
+    if (otro) causa('LIMIT', `Revisa el número del \`LIMIT\`: dejas pasar ${otro} filas.`, `Check the number in the \`LIMIT\`: you let ${otro} rows through.`);
+  }
+  const bajan = (bs) => bs.filter((b) => b.order?.[0].desc).length;
+  const otroSentido = bajan(mios) !== bajan(buenos); // en un UNION, las dos partes pueden ir al revés
+  for (const [m, b] of sobran ? [] : pares) {
+    if (!b.limit || !m.limit || !b.order) continue;
+    const [x, y] = [m.order?.[0], b.order[0]];
+    if (!x) causa('ORDER BY', 'Falta el `ORDER BY`: sin él, el `LIMIT` se queda con unas filas cualesquiera.', 'The `ORDER BY` is missing: without it, `LIMIT` keeps just any rows.');
+    else if (x.expr === y.expr && x.desc !== y.desc && otroSentido) causa('ORDER BY', 'El `LIMIT` se queda con las primeras filas, y el `ORDER BY` decide cuáles son. Revisa el sentido: `DESC` va de mayor a menor y `ASC`, de menor a mayor.', '`LIMIT` keeps the first rows, and the `ORDER BY` decides which ones those are. Check the direction: `DESC` goes from highest to lowest and `ASC` from lowest to highest.');
+    else if (distintos(nombres(x.expr), nombres(y.expr))) causa('ORDER BY', 'El `LIMIT` se queda con las primeras filas, y el `ORDER BY` decide cuáles son. Revisa por qué columna ordenas.', '`LIMIT` keeps the first rows, and the `ORDER BY` decides which ones those are. Check which column you sort by.');
+  }
+
+  // ON y WHERE. Una condición vale igual en los dos sitios, así que primero se quitan las que tienen las dos consultas.
+  // De las que quedan, las que comparan dos columnas para unir tablas son cosa del ON, y las demás, del WHERE.
+  const une = (c) => /^[a-z_]\w*(=|<>|[<>]=?)[a-z_]\w*$/.test(c);
+  const iguala = (c) => une(c) && /\w=\w/.test(c);
+  const reparto = (bs, otras) => {
+    const sueltas = (cs) => cs.filter((c) => !otras.includes(c));
+    const [on, where] = [sueltas(bs.flatMap((b) => b.on)), sueltas(bs.flatMap((b) => b.where))];
+    return { on: [...on.filter(une), ...where.filter(iguala)], where: [...on.filter((c) => !une(c)), ...where.filter((c) => !iguala(c))] };
+  };
+  const todas = (bs) => bs.flatMap((b) => [...b.on, ...b.where]);
+  if (mismaForma) {
+    const yo = reparto(mios, todas(buenos)), sol = reparto(buenos, todas(mios));
+    if (sol.on.length && mios.some((m) => m.une)) causa('ON', 'Revisa el `ON`: tiene que comparar la clave de una tabla con **esa misma clave** en la otra. Si no, cada fila se junta con filas que no le tocan.', 'Check the `ON`: it has to compare the key of one table with **that same key** in the other. Otherwise each row is joined with rows that aren\'t its own.');
+    // Las mismas condiciones, pero con un OR donde va un AND (o al revés).
+    const cuantos = (b, palabra) => b.filtro.match(new RegExp(`\\b${palabra}\\b`, 'g'))?.length ?? 0;
+    const cambiados = pares.find(([m, b]) => cuantos(m, 'or') !== cuantos(b, 'or') && cuantos(m, 'or') + cuantos(m, 'and') === cuantos(b, 'or') + cuantos(b, 'and'));
+    if (cambiados) {
+      causa('WHERE', 'Revisa los `AND` y los `OR` del `WHERE`: con `AND` se tienen que cumplir **las dos** condiciones; con `OR` basta con una. Si mezclas los dos, usa paréntesis.', 'Check the `AND`s and `OR`s in the `WHERE`: with `AND`, **both** conditions must be met; with `OR`, one is enough. If you mix them, use brackets.');
+    } else if ((yo.where.length || sol.where.length) && yo.where.length && sol.where.length && !otraCosa(yo.where, sol.where)) dudosas++;
+    else if (yo.where.length || sol.where.length) {
+      if (sobran && !yo.where.length) causa('WHERE', 'Falta una condición en el `WHERE`: pasan filas que no tocan. En rojo, las filas que sobran.', 'A condition is missing in the `WHERE`: rows that shouldn\'t be there get through. The extra rows are in red.');
+      else if (sobran) causa('WHERE', 'Revisa el filtro (`WHERE`): está dejando pasar filas que no tocan. En rojo, las filas que sobran.', "Check the filter (`WHERE`): it's letting through rows it shouldn't. The extra rows are in red.");
+      else causa('WHERE', 'Revisa el filtro (`WHERE`): no deja pasar las mismas filas que se piden.', "Check the filter (`WHERE`): it doesn't let through the rows you were asked for.");
+    }
+  } else if (sobran && buenos.some((b) => b.having) && !mios.some((m) => m.having) && mio.where.length + mios[0].where.length) {
+    causa('WHERE', 'Filtras los grupos desde fuera, con un `WHERE`: revisa ahí el signo y el límite.', 'You filter the groups from outside, with a `WHERE`: check the sign and the limit there.');
+  } else if (buenos.some((b) => b.where.length) && !mios.some((m) => m.where.length || m.having) && todas(mios).every(iguala)) {
+    causa('WHERE', 'Tu consulta no tiene ningún filtro, y aquí hace falta: añade un `WHERE`.', 'Your query has no filter, and here you need one: add a `WHERE`.');
+  }
+
+  // GROUP BY: qué columnas forman cada grupo. En el SELECT de fuera, además, tiene que notarse en las columnas sin agregado.
+  const claves = bueno.columnas.map((c, j) => (/\b(count|sum|avg|min|max)\(/.test(c.expr) ? -1 : j)).filter((j) => j >= 0);
+  let soloGrupos = false; // están los grupos que se piden y ninguno más, solo que partidos: el filtro está bien
+  const seNota = () => {
+    if (!claves.length || claves.length === bueno.columnas.length) return true;
+    if (!sobran) return claves.some((j) => malas.includes(j));
+    const grupos = (filas, donde) => new Set(filas.map((f) => claveFila(donde.map((i) => f[i]))));
+    const [suyos, tuyos] = [grupos(esperado.filas, claves), grupos(usuario.filas, claves.map((j) => parejas[j]))];
+    soloGrupos = suyos.size === n && tuyos.size === n && [...tuyos].every((g) => suyos.has(g));
+    return suyos.size === n && tuyos.size < usuario.filas.length;
+  };
+  for (const [m, b] of pares) {
+    if (!m.group || !b.group || !distintos(new Set(m.group), new Set(b.group))) continue;
+    // Agrupar por el nombre o por su clave da lo mismo. Solo es seguro si hay columnas de más o de menos.
+    const [deMas, deMenos] = [m.group.filter((g) => !b.group.includes(g)), b.group.filter((g) => !m.group.includes(g))];
+    if ((deMas.length && deMenos.length) || (b === bueno && !seNota())) { dudosas++; continue; }
+    if (deMas.length) causa('GROUP BY', 'Revisa el `GROUP BY`: agrupas por más columnas de las que se piden, y sale una fila por cada **combinación** de todas ellas.', 'Check the `GROUP BY`: you group by more columns than you were asked for, and you get one row for each **combination** of all of them.');
+    else causa('GROUP BY', 'Revisa el `GROUP BY`: falta alguna columna, y se juntan en un mismo grupo filas que van separadas.', 'Check the `GROUP BY`: a column is missing, and rows that should be separate end up in the same group.');
+  }
+  if (soloGrupos && causas.some((c) => c.parte === 'GROUP BY')) return segura(causas.find((c) => c.parte === 'GROUP BY').texto);
+  const otroHaving = pares.find(([m, b]) => m.having && b.having && m.having !== b.having);
+  if (!sobran && otroHaving && !otraCosa([otroHaving[0].having], [otroHaving[1].having])) dudosas++;
+  else if (!sobran && otroHaving) {
+    causa('HAVING', 'Revisa el `HAVING`: no se queda con los grupos que se piden. Mira la función, el signo y el límite.', "Check the `HAVING`: it doesn't keep the groups you were asked for. Look at the function, the sign and the limit.");
+  }
+  const [misOver, susOver] = [ventanas(sql), ventanas(solucion)];
+  const otroOver = misOver.length === susOver.length ? misOver.findIndex((v, i) => v !== susOver[i]) : -1;
+  const [ov, os] = [misOver[otroOver], susOver[otroOver]].map((v) => v ?? '');
+  const sinSentido = (v) => v.replace(/ desc\b/g, '');
+  if (otroOver >= 0 && sinSentido(ov) !== sinSentido(os) && /partition by/.test(ov) === /partition by/.test(os)) dudosas++;
+  else if (otroOver >= 0) {
+    causa('OVER', 'Revisa lo que va dentro del `OVER`: el `ORDER BY` decide el orden de las filas (y si es `ASC` o `DESC`), y el `PARTITION BY`, dónde se vuelve a empezar.', 'Check what goes inside the `OVER`: the `ORDER BY` decides the order of the rows (and whether it is `ASC` or `DESC`), and the `PARTITION BY`, where it starts again.');
+  }
+
+  // La función y lo que lleva dentro. SUM(CASE … 1 … 0) y COUNT(CASE …) son dos formas de lo mismo: no cuentan como diferencia.
+  const quitar = (a, b) => b.reduce((r, x) => { const i = r.indexOf(x); return i < 0 ? r : r.filter((_, k) => k !== i); }, a);
+  const [fm, fb] = [misAgregados, susAgregados].map((as) => as.map((a) => a.f));
+  const [deMas, deMenos] = [[...new Set(quitar(fm, fb))], [...new Set(quitar(fb, fm))]];
+  const formaDeContar = [deMas[0], deMenos[0]].sort().join() === 'count,sum' && /\b(case|filter)\b/i.test(quitarTextos(sql + solucion));
+  if (deMas.length === 1 && deMenos.length === 1 && fm.length === fb.length && !formaDeContar) {
+    causa(deMas[0].toUpperCase(), `Usas \`${deMas[0].toUpperCase()}\`. ¿Es la función que se pide? \`COUNT\` cuenta filas, \`SUM\` suma los valores, \`AVG\` hace la media, y \`MIN\` y \`MAX\` dan el más bajo y el más alto.`, `You use \`${deMas[0].toUpperCase()}\`. Is it the function you need? \`COUNT\` counts rows, \`SUM\` adds up the values, \`AVG\` gives the average, and \`MIN\` and \`MAX\` give the lowest and the highest.`);
+  } else if (fm.join() === fb.join()) {
+    const i = misAgregados.findIndex((a, k) => {
+      const [x, y] = [a.dentro, susAgregados[k].dentro].map(reales);
+      return x.length && y.length && distintos(x, y) && (a.f !== 'count' || /^distinct\b/.test(a.dentro));
+    });
+    const f = i >= 0 && misAgregados[i].f.toUpperCase();
+    if (f) causa(f, `¿Has elegido la columna correcta? La función \`${f}\` está bien: revisa lo que va **dentro** del paréntesis.`, `Did you choose the right column? The function \`${f}\` is fine: check what goes **inside** the brackets.`);
+  }
+  // Una columna tal cual, sin cálculo, que no es la que se pide.
+  if (mio.columnas.length === usuario.columnas.length && bueno.columnas.length === esperado.columnas.length) {
+    for (const j of malas) {
+      const [x, y] = [mio.columnas[parejas[j]]?.expr, bueno.columnas[j].expr];
+      if (x !== y && [x, y].every((e) => /^[a-z_]\w*$/.test(e ?? '') && !inventados.has(e))) {
+        causa('SELECT', `¿Has elegido la columna correcta? Donde se pide \`${esperado.columnas[j]}\`, tú sacas \`${x}\`.`, `Did you choose the right column? Where you were asked for \`${esperado.columnas[j]}\`, you return \`${x}\`.`);
+      }
+    }
+  }
+
+  const diferencias = mismaForma ? causas.length + dudosas : 1000;
+  if (causas.length === 1) return { diferencias, pista: causas[0].texto };
+  if (causas.length) {
+    const partes = causas.map((c) => `\`${c.parte}\``), ultima = partes.pop();
+    return { diferencias, pista: tr(`Hay más de una parte que revisar: ${partes.join(', ')} y ${ultima}. Cambia una, vuelve a comprobar y mira si el resultado se acerca.`, `There is more than one part to check: ${partes.join(', ')} and ${ultima}. Change one, check again and see if the result gets closer.`) };
+  }
+  return { diferencias, pista: repetidas ? tr('Las filas buenas están, pero salen **repetidas**. Mira de dónde vienen las copias: en un `JOIN`, una fila sale tantas veces como parejas tiene.', 'The right rows are there, but they are **repeated**. See where the copies come from: in a `JOIN`, a row comes out as many times as it has matches.') : null };
 }
 
 // Faltan o sobran filas por algo que la solución lleva y la consulta del alumno no (caso real D):
@@ -449,7 +635,8 @@ function comparacion(texto) {
 }
 
 // Cuando el resultado no dice qué falla, solo queda una pista general. Entonces se mira qué lleva la solución que no lleva la consulta del alumno.
-const PISTA_COLUMNA = () => tr('¿Has elegido la columna correcta? Si las filas son otras, revisa el filtro.', 'Did you choose the right column? If the rows are different, check the filter.');
+const PISTA_COLUMNA = () => tr('Busca la primera fila que no coincide y sigue ese valor hacia atrás: ¿de qué columna o cálculo sale, y con qué filas?', 'Find the first row that doesn\'t match and trace that value back: which column or calculation does it come from, and which rows go into it?');
+const PISTA_SOBRAN = () => tr('En rojo, las filas que sobran. Elige una y compárala con el enunciado: ¿por qué no debería salir?', 'The extra rows are in red. Pick one and compare it with the question: why shouldn\'t it be there?');
 const PISTA_CALCULO = () => tr('Revisa el cálculo de esa columna: la función (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`), la columna que va dentro y el filtro del `WHERE`.', 'Check how that column is calculated: the function (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`), the column inside it and the `WHERE` filter.');
 const PISTAS_GENERALES = () => [PISTA_COLUMNA(), PISTA_CALCULO()];
 const PISTA_PARTITION = () => tr('Estás comparando filas de grupos distintos: la primera de un grupo mira la última de otro. Añade `PARTITION BY` dentro del `OVER`, antes del `ORDER BY`.', 'You are comparing rows from different groups: the first row of one group looks at the last row of another. Add `PARTITION BY` inside the `OVER`, before the `ORDER BY`.');
@@ -564,7 +751,7 @@ export function comparar(usuario, esperado, { ordenImporta = false, sql = '' } =
         detalle: tr('Suele pasar cuando el valor del filtro no está escrito igual que en la tabla: mayúsculas, tildes o espacios. Mira los datos reales en el panel de tablas.', "This usually happens when the value in the filter isn't written the same way as in the table: capitals, accents or spaces. Look at the real data in the tables panel.") };
     }
     let detalle = fu > fe
-      ? tr('Revisa el filtro (`WHERE`): está dejando pasar filas que no tocan. En rojo, las filas que sobran.', "Check the filter (`WHERE`): it's letting through rows it shouldn't. The extra rows are in red.")
+      ? PISTA_SOBRAN()
       : tr('El filtro es demasiado estricto: deja fuera filas que sí tocan. En naranja, las filas que faltan.', 'The filter is too strict: it leaves out rows that should be there. The missing rows are in orange.');
     // Se pide un solo resultado (un total, una media…) y salen muchas filas.
     if (fe === 1 && fu > 1) {
